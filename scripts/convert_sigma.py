@@ -13,7 +13,7 @@ from query_artifacts import GENERATED_QUERY_ARTIFACT_FILENAMES  # noqa: E402
 from sigma_converter.agentic import (
     FieldMappings, agentic_fields, agentic_metadata, agentic_source_key, agentic_sources, source_predicate,
 )
-from sigma_converter.modifiers import modifier_error, string_pattern, windash_values
+from sigma_converter.modifiers import modifier_error, regex_search_pattern, string_pattern, windash_values
 from sigma_converter.maintenance import (  # noqa: E402
     print_stats as _print_stats,
     query_syntax_issues,
@@ -361,7 +361,7 @@ def map_field(field_name, field_map):
     return field_map.get(field_name, field_name)
 
 
-def parse_selection(selection, field_map, *, sigma_escapes=False):
+def parse_selection(selection, field_map, *, sigma_escapes=False, agentic=False):
     """Parse a single Sigma selection block into an OCL query fragment."""
     query_parts = []
 
@@ -372,7 +372,7 @@ def parse_selection(selection, field_map, *, sigma_escapes=False):
     if isinstance(selection, list):
         list_parts = []
         for item in selection:
-            parsed = parse_selection(item, field_map, sigma_escapes=sigma_escapes)
+            parsed = parse_selection(item, field_map, sigma_escapes=sigma_escapes, agentic=agentic)
             if parsed:
                 list_parts.append(f"({parsed})")
         return f"({' or '.join(list_parts)})" if list_parts else ""
@@ -433,10 +433,8 @@ def parse_selection(selection, field_map, *, sigma_escapes=False):
             clauses = [f"{oci_field} like '*{_escape_like_value(v)}'" for v in values]
             query_parts.append(_join_clauses(clauses, require_all))
         elif operator == 're':
-            # OCI Log Analytics uses ``matches`` for regex search, not the
-            # SQL-style ``REGEX MATCH`` operator emitted by other Sigma
-            # backends. See OCL grammar: ``<field> matches '<pattern>'``.
-            values = value if isinstance(value, list) else [value]
+            if agentic:
+                values = [regex_search_pattern(v) for v in values]
             clauses = [f"{oci_field} matches '{_escape_like_value(v)}'" for v in values]
             query_parts.append(_join_clauses(clauses, require_all))
         elif _is_pipe_name_field(key_base, oci_field):
@@ -493,7 +491,7 @@ def _expand_wildcard_selections(condition_str, detection):
     return wildcard_re.sub(_replace, condition_str)
 
 
-def parse_condition(condition_str, detection, field_map, *, sigma_escapes=False):
+def parse_condition(condition_str, detection, field_map, *, sigma_escapes=False, agentic=False):
     """Parse a Sigma condition string, replacing selection references with OCL.
 
     Handles patterns like:
@@ -525,7 +523,8 @@ def parse_condition(condition_str, detection, field_map, *, sigma_escapes=False)
         elif token in ('(', ')'):
             result_parts.append(token)
         elif token in detection and token != 'condition':
-            result_parts.append(f"({parse_selection(detection[token], field_map, sigma_escapes=sigma_escapes)})")
+            selection = parse_selection(detection[token], field_map, sigma_escapes=sigma_escapes, agentic=agentic)
+            result_parts.append(f"({selection})")
         else:
             # Skip leftover quantifier keywords from unexpanded patterns
             if lower in ('1', 'all', 'of') or (lower.isdigit()):
@@ -619,7 +618,7 @@ def convert_rule(rule_path, field_map, logsource_map, *, agentic=False):
     # Parse condition using the improved tokenizer
     sigma_escapes = rule.get('sigma_value_escapes') is True
     try:
-        query_body = parse_condition(condition, detection, field_map, sigma_escapes=sigma_escapes)
+        query_body = parse_condition(condition, detection, field_map, sigma_escapes=sigma_escapes, agentic=agentic)
     except ValueError as exc:
         print(f"WARN: {rule_path}: {exc}", file=sys.stderr)
         return None

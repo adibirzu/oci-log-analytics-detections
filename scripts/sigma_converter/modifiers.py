@@ -2,6 +2,7 @@
 
 import re
 from itertools import product
+from re import _parser as regex_parser
 
 MATCH = frozenset({"contains", "startswith", "endswith", "re"})
 COMPARISON = frozenset({"gt", "gte", "lt", "lte", "exists"})
@@ -9,6 +10,8 @@ SUPPORTED = MATCH | COMPARISON | {"all", "windash"}
 DASHES = "-/–—―"
 DASH_PREFIX = re.compile(r"(?<!\S)[-/](?=[^\s/-])")
 VALUE_TOKEN = re.compile(r"\\[\\*?]|[*?]|.", re.DOTALL)
+REGEX_PROLOGUE = re.compile(r"\(\?[aiLmsux]+\)|\(\?#(?:\\.|[^)\\])*\)")
+REGEX_VERBOSE_SPACE = re.compile(r"(?:[ \t\n\r\v\f]|\#[^\n]*)*")
 
 
 def modifier_error(tokens):
@@ -58,3 +61,49 @@ def string_pattern(value, operator):
     if prefix or suffix or "*" in tokens:
         return "like", f"{'*' if prefix else ''}{literal}{'*' if suffix else ''}"
     return "=", literal
+
+
+def has_edge_anchor(parsed, flags, *, start, anchors):
+    if not parsed:
+        return False
+    operator, value = parsed[0 if start else -1]
+    if operator == regex_parser.AT:
+        line_anchor = regex_parser.AT_BEGINNING if start else regex_parser.AT_END
+        return value in anchors and not (value == line_anchor and flags & re.MULTILINE)
+    if operator == regex_parser.SUBPATTERN:
+        _, add_flags, remove_flags, body = value
+        return has_edge_anchor(body, (flags | add_flags) & ~remove_flags, start=start, anchors=anchors)
+    if operator == regex_parser.BRANCH:
+        return all(has_edge_anchor(branch, flags, start=start, anchors=anchors) for branch in value[1])
+    return False
+
+
+def regex_search_pattern(pattern):
+    """Preserve Sigma search behavior when OCL matches consumes the whole field."""
+    try:
+        parsed = regex_parser.parse(pattern, 0)
+    except (TypeError, re.error) as exc:
+        raise ValueError(f"invalid agentic Sigma regex: {exc}") from exc
+    flags = parsed.state.flags
+    starts = has_edge_anchor(parsed, flags, start=True,
+                             anchors={regex_parser.AT_BEGINNING, regex_parser.AT_BEGINNING_STRING})
+    ends = has_edge_anchor(parsed, flags, start=False, anchors={regex_parser.AT_END_STRING})
+    if starts and ends:
+        return pattern
+
+    # Keep global flags outside the non-capturing group.
+    offset = 0
+    prologue = REGEX_PROLOGUE.match(pattern, offset)
+    while prologue:
+        offset = prologue.end()
+        next_token = REGEX_VERBOSE_SPACE.match(pattern, offset).end() if flags & re.VERBOSE else offset
+        prologue = REGEX_PROLOGUE.match(pattern, next_token)
+
+    prefix = "" if starts else "(?s:.*)"
+    suffix = "" if ends else "(?s:.*)"
+    if has_edge_anchor(parsed, flags, start=False,
+                       anchors={regex_parser.AT_END, regex_parser.AT_END_STRING}):
+        # A non-multiline dollar can match before the final line terminator.
+        suffix = r"(?:\r\n|[\n\r\x85\u2028\u2029])?"
+    body = pattern[offset:] + ("\n" if flags & re.VERBOSE else "")
+    return f"{pattern[:offset]}{prefix}(?:{body}){suffix}"

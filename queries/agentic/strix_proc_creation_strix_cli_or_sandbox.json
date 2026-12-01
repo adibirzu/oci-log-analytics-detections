@@ -1,7 +1,7 @@
 {
   "title": "Strix AI Pentest Agent CLI or Sandbox",
   "description": "Detects the Strix CLI starting a scan, the strix-agent package being installed, the ghcr.io/usestrix/strix-sandbox\ncontainer being run, or the Caido proxy the sandbox starts with guest access.\n",
-  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' matches '(^|[/\\\\\\\\\\\\s])strix(\\\\.exe)?[\"\\']?\\\\s(.*\\\\s)?(--target|-t|--target-list|--scan-mode|--resume)[\\\\s=]') or ('Command Line' matches '((pip|pip3|pipx)\\\\s+install|uv\\\\s+(tool\\\\s+install|tool\\\\s+run|pip\\\\s+install)|uvx)\\\\s(.*\\\\s)?[\\\\\"\\']?strix-agent') or ('Command Line' like '*usestrix/strix-sandbox*') or (('Command Line' like '*caido-cli*' and 'Command Line' like '*--allow-guests*')) ))",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' matches '(?s:.*)(?:(^|[/\\\\\\\\\\\\s])strix(\\\\.exe)?[\"\\']?\\\\s(.*\\\\s)?(--target|-t|--target-list|--scan-mode|--resume)[\\\\s=])(?s:.*)') or ('Command Line' matches '(?s:.*)(?:((pip|pip3|pipx)\\\\s+install|uv\\\\s+(tool\\\\s+install|tool\\\\s+run|pip\\\\s+install)|uvx)\\\\s(.*\\\\s)?[\\\\\"\\']?strix-agent)(?s:.*)') or ('Command Line' like '*usestrix/strix-sandbox*') or (('Command Line' like '*caido-cli*' and 'Command Line' like '*--allow-guests*')) ))",
   "sigma_id": "f15a6887-4f5c-590b-bfe3-829a57781f3b",
   "level": "medium",
   "stig_category": "CAT II",

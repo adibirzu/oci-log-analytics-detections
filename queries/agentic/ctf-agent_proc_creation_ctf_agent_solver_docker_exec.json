@@ -1,7 +1,7 @@
 {
   "title": "CTF Agent Claude Solver Command Redirected Into Its Sandbox",
   "description": "Detects the rewrite CTF Agent's Claude solver applies to every Bash command its model writes: a PreToolUse hook\nreplaces the command with docker exec -i <full 64-character container id> bash -c <command>, so the Claude Code CLI\nstarts the Docker CLI with the full container id and no -t (backend/agents/claude_solver.py:189-201). People and\nscripts usually pass a short id or a name. Many such processes in a few minutes, from a shell under the claude CLI,\nis the solver loop.\n",
-  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*docker exec -i *' and 'Command Line' like '* bash -c *') and 'Command Line' matches 'docker exec -i [0-9a-f]{64} bash -c '))",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*docker exec -i *' and 'Command Line' like '* bash -c *') and 'Command Line' matches '(?s:.*)(?:docker exec -i [0-9a-f]{64} bash -c )(?s:.*)'))",
   "sigma_id": "7511b526-3541-55af-9a2b-1f75039a7ad1",
   "level": "low",
   "stig_category": "CAT III",

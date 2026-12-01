@@ -110,7 +110,7 @@ This repository ships both source authoring content and generated OCI query asse
 - **Combined MITRE ATT&CK coverage:** 309 techniques across 14 tactics
 - **STIG coverage:** 24 detections spanning 12 controls
 - **Atomic Red Team coverage:** 280 / 397 testable rules have ART mappings (70.5%)
-- **Dashboard inventory:** 36 dashboards with 556 active dashboard saved searches and 161 advanced visualization widgets
+- **Dashboard inventory:** 39 dashboards with 619 active dashboard saved searches and 161 advanced visualization widgets
 - **Generated demo data:** 93,142 events across 25 NDJSON files in the latest local `test_data/manifest.json`
 - **Deployment model:** tenant-neutral artifacts; the operator supplies and approves the exact OCI target
 
@@ -188,7 +188,7 @@ flowchart LR
   CUSTOM["App, browser, syslog, and custom JSON"] -->|"Agent, connector, or approved upload"| LA
   FIXTURES["Tenant-neutral synthetic NDJSON"] -->|"dry-run, then approved upload"| LA
 
-  LA --> SEARCH["Saved searches and 36 dashboards"]
+  LA --> SEARCH["Saved searches and 39 dashboards"]
   LA --> RULE["Ingest-time or scheduled detection"]
   RULE -->|"numeric metric"| MON["OCI Monitoring"]
   MON --> ALARM["Alarm created disabled; enable reviewed canary"]
@@ -223,7 +223,7 @@ Notes:
 
 ## OCI Log Analytics Dashboards
 
-### SOC Detection Dashboards (36)
+### SOC Detection Dashboards (39)
 | Dashboard | Widgets | Purpose |
 | :--- | :--- | :--- |
 | SOC Overview Dashboard | 17 | Cross-domain KPIs, timeline, MITRE, health, and critical drilldowns |
@@ -261,6 +261,10 @@ Notes:
 | SOC: Microsoft Sentinel Azure Cloud Converted Detections | 13 | Promoted Sentinel Azure/cloud detections converted to Logan QL |
 | SOC: Microsoft Sentinel M365 Converted Detections | 24 | Promoted Sentinel M365 detections converted to Logan QL |
 | SOC: Microsoft Sentinel Network Converted Detections | 24 | Promoted Sentinel network detections converted to Logan QL |
+| agentic-Attack detections | 18 | Matching events by detection category |
+| agentic-Attack detections by framework and tactic | 27 | Hit counts by framework and MITRE ATT&CK tactic |
+| agentic-Attack detections by source and host | 22 | Hits by log source and top hosts |
+| agentic-Attack detections by user | 11 | Top users |
 
 ### APT Detection: BLUELIGHT RAT (S0657/APT37)
 Full kill chain detection for the North Korean BLUELIGHT Remote Access Trojan:
@@ -326,7 +330,7 @@ config/
 scripts/
   oci_config.py                 # Centralized config, client factories, validation
   convert_sigma.py              # Sigma -> OCL converter (with STIG metadata)
-  deploy_dashboard.py           # OCI LA dashboard deployment (36 dashboards / 556 saved searches)
+  deploy_dashboard.py           # OCI LA dashboard deployment (39 dashboards / 619 saved searches)
   generate_test_logs.py         # Core security simulation datasets for OCI LA
   windows_eventlog_synthetic.py # Official-shaped Windows Event Log fixtures and upload helper
   generate_geo_health_logs.py   # Multicloud health dataset used by Geographic Health dashboard
@@ -369,7 +373,7 @@ python3 scripts/windows_eventlog_synthetic.py ingest
 python3 scripts/setup_streaming_pipeline.py
 python3 scripts/validate_pipeline.py --e2e
 
-# 4. Deploy 36 dashboards with 556 saved searches
+# 4. Deploy 39 dashboards with 619 saved searches
 #    The default path validates dashboard queries in OCI Log Analytics first.
 #    Failed, slow, or timed-out query validation blocks dashboard import.
 #    The dashboard default time range is l21d to match the generated 3-week demo data.

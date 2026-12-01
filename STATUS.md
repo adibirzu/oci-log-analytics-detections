@@ -15,8 +15,8 @@ Date: 2026-09-18
   - 54 app telemetry analytics
   - 171 hunting analytics
 - Total query artifacts/content items: 1703
-- Dashboards: 36
-- Saved searches: 556 active dashboard saved searches; 1703 total content items
+- Dashboards: 39
+- Saved searches: 619 active dashboard saved searches; 1703 total content items
 - Sentinel live validation: 590 / 607 locally clean conversions; 17 live failures remain in `queries/sentinel_conversion_report.json`
 - Sentinel synthetic live-hit check: **20 / 20 ready Logan QL queries HIT** in the `cap` profile with a 24-hour lookback after uploading Sentinel-shaped synthetic logs.
 - Latest full live dashboard deployment: **441 widgets across 29 dashboards** in the `cap` profile with a 21-day lookback — 0 render/query errors; live `parse_validate_all_queries` 681/681 PASS.

@@ -165,11 +165,14 @@ uploads to become searchable. Rule queries are scoped to the compartment, log
 group, source clone, fixture marker, and time window. A `HIT` means the rule
 found its expected positive and returned zero hits for its paired near miss.
 
-The script also checks provider acceptance of all 15 dashboard queries and
-creates or reuses the saved searches for
-`agentic-Attack detections (adidemo test)`. If the provider rejects a query or
-saved search for size, the dashboard omits that widget. A repeat run uploads a
-new set of fixture records and reuses matching resource definitions.
+The script checks provider acceptance of each agentic dashboard query and
+creates or reuses the dashboards with an `(adidemo test)` suffix. The saved
+searches use Forge's 20,000-character ceiling as a conservative local budget.
+Labeled parts show counts and rankings for their own predicates. Events can
+match more than one part, so totals across parts can count an event twice.
+If the provider rejects a query or saved search for size, the dashboard omits
+that widget. A repeat run uploads new fixture records and reuses matching
+resource definitions.
 
 Read `live-results.json` or `live-results.md` for rule and dashboard query
 outcomes. Read `live-resources.md` for display names and dispositions. The

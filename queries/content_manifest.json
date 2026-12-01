@@ -1,5 +1,5 @@
 {
-  "content_digest": "5c15fc064091f04f6d8acddc336fbb2d53c0a3c5d9d526c699a75f23b8d78389",
+  "content_digest": "817c0b0558b6c6b4df9283c0d3b3a93a6c6d3ebc82bc70a335f5b0f3068c4ac5",
   "dashboards": [
     {
       "name": "SOC: AC-Hunter Network Hunting & Multi-Cloud Log Analytics Dashboard",
@@ -846,21 +846,108 @@
         "agentic/dashboard/auditlogs.json",
         "agentic/dashboard/cloudtrail.json",
         "agentic/dashboard/dns_query.json",
-        "agentic/dashboard/file_event.json",
-        "agentic/dashboard/framework.json",
-        "agentic/dashboard/hosts.json",
-        "agentic/dashboard/process_creation.json",
-        "agentic/dashboard/proxy.json",
+        "agentic/dashboard/file_event_part_01.json",
+        "agentic/dashboard/file_event_part_02.json",
+        "agentic/dashboard/file_event_part_03.json",
+        "agentic/dashboard/process_creation_part_01.json",
+        "agentic/dashboard/process_creation_part_02.json",
+        "agentic/dashboard/process_creation_part_03.json",
+        "agentic/dashboard/process_creation_part_04.json",
+        "agentic/dashboard/process_creation_part_05.json",
+        "agentic/dashboard/proxy_part_01.json",
+        "agentic/dashboard/proxy_part_02.json",
         "agentic/dashboard/registry_set.json",
         "agentic/dashboard/signinlogs.json",
-        "agentic/dashboard/source.json",
-        "agentic/dashboard/tactic.json",
-        "agentic/dashboard/users.json",
-        "agentic/dashboard/webserver.json"
+        "agentic/dashboard/webserver_part_01.json",
+        "agentic/dashboard/webserver_part_02.json"
       ],
-      "sha256": "09a4523abac526e4001045b2e529e849db246000984a8b93c6147dfaa2731b5e",
+      "sha256": "ce29703ff340a7dc18415dbfd3951f3d0bb1c39b9a17032930dd8970d9995515",
       "source": "queries/dashboard_inventory.json",
-      "widget_count": 15
+      "widget_count": 18
+    },
+    {
+      "name": "agentic-Attack detections by framework and tactic",
+      "query_files": [
+        "agentic/dashboard/framework_part_01.json",
+        "agentic/dashboard/framework_part_02.json",
+        "agentic/dashboard/framework_part_03.json",
+        "agentic/dashboard/framework_part_04.json",
+        "agentic/dashboard/framework_part_05.json",
+        "agentic/dashboard/framework_part_06.json",
+        "agentic/dashboard/framework_part_07.json",
+        "agentic/dashboard/framework_part_08.json",
+        "agentic/dashboard/framework_part_09.json",
+        "agentic/dashboard/framework_part_10.json",
+        "agentic/dashboard/framework_part_11.json",
+        "agentic/dashboard/tactic_part_01.json",
+        "agentic/dashboard/tactic_part_02.json",
+        "agentic/dashboard/tactic_part_03.json",
+        "agentic/dashboard/tactic_part_04.json",
+        "agentic/dashboard/tactic_part_05.json",
+        "agentic/dashboard/tactic_part_06.json",
+        "agentic/dashboard/tactic_part_07.json",
+        "agentic/dashboard/tactic_part_08.json",
+        "agentic/dashboard/tactic_part_09.json",
+        "agentic/dashboard/tactic_part_10.json",
+        "agentic/dashboard/tactic_part_11.json",
+        "agentic/dashboard/tactic_part_12.json",
+        "agentic/dashboard/tactic_part_13.json",
+        "agentic/dashboard/tactic_part_14.json",
+        "agentic/dashboard/tactic_part_15.json",
+        "agentic/dashboard/tactic_part_16.json"
+      ],
+      "sha256": "20f703bfe323893f3ce371f5e300fbccdfaaf4c5dd136b939f5ab0f4aac777ae",
+      "source": "queries/dashboard_inventory.json",
+      "widget_count": 27
+    },
+    {
+      "name": "agentic-Attack detections by source and host",
+      "query_files": [
+        "agentic/dashboard/hosts_part_01.json",
+        "agentic/dashboard/hosts_part_02.json",
+        "agentic/dashboard/hosts_part_03.json",
+        "agentic/dashboard/hosts_part_04.json",
+        "agentic/dashboard/hosts_part_05.json",
+        "agentic/dashboard/hosts_part_06.json",
+        "agentic/dashboard/hosts_part_07.json",
+        "agentic/dashboard/hosts_part_08.json",
+        "agentic/dashboard/hosts_part_09.json",
+        "agentic/dashboard/hosts_part_10.json",
+        "agentic/dashboard/hosts_part_11.json",
+        "agentic/dashboard/source_part_01.json",
+        "agentic/dashboard/source_part_02.json",
+        "agentic/dashboard/source_part_03.json",
+        "agentic/dashboard/source_part_04.json",
+        "agentic/dashboard/source_part_05.json",
+        "agentic/dashboard/source_part_06.json",
+        "agentic/dashboard/source_part_07.json",
+        "agentic/dashboard/source_part_08.json",
+        "agentic/dashboard/source_part_09.json",
+        "agentic/dashboard/source_part_10.json",
+        "agentic/dashboard/source_part_11.json"
+      ],
+      "sha256": "246376dc32c726797fce252546d12633a00966c248e8a60d0913375cb74b3060",
+      "source": "queries/dashboard_inventory.json",
+      "widget_count": 22
+    },
+    {
+      "name": "agentic-Attack detections by user",
+      "query_files": [
+        "agentic/dashboard/users_part_01.json",
+        "agentic/dashboard/users_part_02.json",
+        "agentic/dashboard/users_part_03.json",
+        "agentic/dashboard/users_part_04.json",
+        "agentic/dashboard/users_part_05.json",
+        "agentic/dashboard/users_part_06.json",
+        "agentic/dashboard/users_part_07.json",
+        "agentic/dashboard/users_part_08.json",
+        "agentic/dashboard/users_part_09.json",
+        "agentic/dashboard/users_part_10.json",
+        "agentic/dashboard/users_part_11.json"
+      ],
+      "sha256": "6a6324f4a0e344de95dba277b0d302ec6b2a2a95b7002ad2a3fe3ab2a10d4722",
+      "source": "queries/dashboard_inventory.json",
+      "widget_count": 11
     }
   ],
   "generator": "scripts/generate_content_manifest.py",
@@ -1090,7 +1177,7 @@
       "level": "high",
       "logsource_product": "",
       "path": "queries/agentic/agentic-bug-hunter_dns_query_agentic_bug_hunter_oob_markers.json",
-      "sha256": "053cb20489e05060139f237af2a75682b7ef3ad8a0c33c474fa27ebb1c1a5aaa",
+      "sha256": "c56b9fe9779098b059b486c433b2eb7a88f7241231637cf28cc89c76739c4b7f",
       "surface": "agentic",
       "title": "Agentic Bug Hunter Out-of-Band Payload Marker Resolved"
     },
@@ -1186,7 +1273,7 @@
       "level": "medium",
       "logsource_product": "linux",
       "path": "queries/agentic/ares_proc_creation_lnx_ares_certipy_output_names.json",
-      "sha256": "6b03412ed7de8ef99438148b78c4bd68498ec3713a63ac79b9387b6075b1e9c2",
+      "sha256": "6cb6f2666c332aeab000a45b306360e86ed6ee0b760679069e070d1fee61d323",
       "surface": "agentic",
       "title": "Ares Certipy Output File Names"
     },
@@ -1210,7 +1297,7 @@
       "level": "high",
       "logsource_product": "linux",
       "path": "queries/agentic/ares_proc_creation_lnx_ares_machine_account.json",
-      "sha256": "7ce3813d92589b61feae52e8c865e55f933ae61df3195e18bf7c3ec44c13e985",
+      "sha256": "579f8dc636dcbbfb0649c8e120e906281e3eaeeb8eb1df82f4b0e00f45cbd3ab",
       "surface": "agentic",
       "title": "Ares Minted Machine Account Created With impacket-addcomputer"
     },
@@ -1538,7 +1625,7 @@
       "level": "high",
       "logsource_product": "",
       "path": "queries/agentic/behaviors_web_container_registry_agent_write_test.json",
-      "sha256": "68e8c2a5ec7329b5a83ac95e075c3bbcedd5c2d6e08ca8e8cdb7f4c51a3991a9",
+      "sha256": "fa1c136dbc524c46743864cd0635f4d8f885a518c20ba7b50a87a48dec1dbcbd",
       "surface": "agentic",
       "title": "Attack Agent Write Test on a Container Registry"
     },
@@ -1674,7 +1761,7 @@
       "level": "low",
       "logsource_product": "",
       "path": "queries/agentic/cai_file_event_cai_session_logs_and_state.json",
-      "sha256": "33ff730140b193db9548593c094b7c9ae6f0ba83b7cc5af3dcd1d17edd188d6c",
+      "sha256": "391296a9ac9a01ce91d228a0a6b90a3bceb7d77e2d9d0684c37be41ccc9b11e0",
       "surface": "agentic",
       "title": "CAI Session Log, API Auth Database or Workspace Written"
     },
@@ -1690,7 +1777,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/cai_proc_creation_cai_cli_install_or_container.json",
-      "sha256": "3c7180305063f7d7b2d8f743ab3a9fc9887293e880f70ba0f2a609510766ac2f",
+      "sha256": "356b12240ace5721400fbd33a859674947ba7640b6a8c0634fa166265e448144",
       "surface": "agentic",
       "title": "CAI Cybersecurity AI CLI, Install, Continuous Ops Worker or Kali Container"
     },
@@ -1826,7 +1913,7 @@
       "level": "low",
       "logsource_product": "",
       "path": "queries/agentic/cochise_file_event_cochise_run_log.json",
-      "sha256": "093f18476a3b439974f9769636796b78689a99f55e48bf8f0997b74259ee5b79",
+      "sha256": "2c43908c86153d40f3bf87b0b2e370d08283ce1f5a3a24b418cc3bfd6780ee11",
       "surface": "agentic",
       "title": "Cochise AI Pentest Agent Run Log Created"
     },
@@ -1866,7 +1953,7 @@
       "level": "low",
       "logsource_product": "",
       "path": "queries/agentic/ctf-agent_proc_creation_ctf_agent_solver_docker_exec.json",
-      "sha256": "b066bb33fa4d3fea7c263157b8dda8dec4bb2439dc5184cde2b25361dfbbdd88",
+      "sha256": "2304a9e36bcca4c64f07c289ead658fc65082e26cf1829e5a7ad8b8d1c0c0764",
       "surface": "agentic",
       "title": "CTF Agent Claude Solver Command Redirected Into Its Sandbox"
     },
@@ -2098,7 +2185,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/darkmoon_proc_creation_darkmoon_stack.json",
-      "sha256": "9e79e7914a7db196b5c1ed003d4d9c20fea85072b0d64fd81fe413fb5d33360a",
+      "sha256": "353a80bd44662ad58dd27c43ad8e2f50472ed65d6862bef6516a740951f982c5",
       "surface": "agentic",
       "title": "DarkMoon AI Pentest Agent Launcher, Containers or MCP Server"
     },
@@ -2138,49 +2225,265 @@
       "level": "informational",
       "logsource_product": "agentic",
       "path": "queries/agentic/dashboard/dns_query.json",
-      "sha256": "ad2bcec17f8a8310eb33b1f0c70e676509de52d66662a9b562f08729fe774a36",
+      "sha256": "f57009571c0e74b709d2bf67b56798a4ed1172a41cbc6a44007758b37dd6bf10",
       "surface": "agentic",
       "title": "agentic-dns query"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/file_event.json",
-      "sha256": "d73f47c473c21f37d7d8504f6e144f3b63ba978d98b89e517acfa1a14dda2bb2",
+      "path": "queries/agentic/dashboard/file_event_part_01.json",
+      "sha256": "48486b8dbc8b9d779985ab11d049e395f421e7f264c9a3a82f370eaf6b32892e",
       "surface": "agentic",
-      "title": "agentic-file event"
+      "title": "agentic-file event (part 01 of 03)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/framework.json",
-      "sha256": "6b83bee1f3565d2e1cba6daa85e2e3f05851cd2c6f530449e274e7e74c63a712",
+      "path": "queries/agentic/dashboard/file_event_part_02.json",
+      "sha256": "bbc6fb180a9dec1eeccd7ecc60776e9ce3da2afcfb2934bc6ae677c432fbd568",
       "surface": "agentic",
-      "title": "agentic-Hits by framework"
+      "title": "agentic-file event (part 02 of 03)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/hosts.json",
-      "sha256": "5cfd1e9d5c9ec69db9b3e434857d0276ce80a0e5e00db915a8742180878a95fb",
+      "path": "queries/agentic/dashboard/file_event_part_03.json",
+      "sha256": "706642fe80805ffac8f4d0ad0342d1f1733d7c46bc6f784943d5396898e8e88e",
       "surface": "agentic",
-      "title": "agentic-Top hosts"
+      "title": "agentic-file event (part 03 of 03)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/process_creation.json",
-      "sha256": "86c5ea2bc13b5abd2d409444ac9b3999534a984b5c8aa38285a47751d51122ad",
+      "path": "queries/agentic/dashboard/framework_part_01.json",
+      "sha256": "f846393b294670185a620e7bd04cc1d5bd2cbec5d620072d2a534581c0789771",
       "surface": "agentic",
-      "title": "agentic-process creation"
+      "title": "agentic-Hits by framework (part 01 of 11)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/proxy.json",
-      "sha256": "eb817815ecd90190390b327ecaa466bed361f31754047666d93d21d4cf9adc29",
+      "path": "queries/agentic/dashboard/framework_part_02.json",
+      "sha256": "27692d9c04a289229585b9ba976f9c41ce301f37574a99c95d0ff4b3da72abed",
       "surface": "agentic",
-      "title": "agentic-proxy"
+      "title": "agentic-Hits by framework (part 02 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_03.json",
+      "sha256": "1250dc83171513b45887463d66b1acefbab78cd2d80bc3c855fb487a44de3733",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 03 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_04.json",
+      "sha256": "53f44533306e969a1f1561941157f0704f454d9e54c49a8b8344d98f333b48db",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 04 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_05.json",
+      "sha256": "53f4642227a5d3a21d4918af8737f86050e24e6b8e6931c41f35073fe6ba31b7",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 05 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_06.json",
+      "sha256": "80bb25fd33d710084f5821d01e4e3e86cb95826bf4b8814c6e69e4a1ec2574fc",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 06 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_07.json",
+      "sha256": "6a031c1fbdaaacd89d6f4820c17eb0f2a9a0040c01b88067d594113015c5aa01",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 07 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_08.json",
+      "sha256": "2c07975d6cd0e0d7e18d3a1f0f56f6bba6d1a6ae618ae6975c263f40bedeec6c",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 08 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_09.json",
+      "sha256": "e67f4dc9ba9c2676072a1e535d2881c5191363d5a287a89bed14eea93b58def8",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 09 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_10.json",
+      "sha256": "ec6f9d684be528f86db19e8286b7095cc310c065317f80d78be6b16ee2b55f6e",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 10 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/framework_part_11.json",
+      "sha256": "9f1a5211a85dca100d73bd749ac50985f6b26e1d018813fc84df9bada4d4cd40",
+      "surface": "agentic",
+      "title": "agentic-Hits by framework (part 11 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_01.json",
+      "sha256": "3a08c41a285967feba690369458c76474307c027d5597ccb3c271b9ee0f82c94",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 01 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_02.json",
+      "sha256": "f86416492d11341db62d29606c2dc4deda05b8e6dccfab9d3d5d3a94c437bc67",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 02 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_03.json",
+      "sha256": "21cd450dde04b8c96e612afc99434d11f79d18e54eeed5503e5788edc2991dd1",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 03 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_04.json",
+      "sha256": "7849d937a51464daef41ae3b1f797a301dece903036e454de92380b31a4897c9",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 04 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_05.json",
+      "sha256": "3b7cfc6ee6f71bbee227c6d5e2d76dd339aad58c8aede47e7b8c379a1603cc0a",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 05 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_06.json",
+      "sha256": "c26c09c57f54e9b9556ca9843129e440e754edbb1deb54841e89cad5382946d9",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 06 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_07.json",
+      "sha256": "28677ebeb76f52c232159fe20bb4e82ef732dab27b30613bddfdc8f4f4d7263e",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 07 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_08.json",
+      "sha256": "9ef6a2aafa9ee4b76ad20cbc59d7dff237ff7cf3ff3fbbb986317bb99221eb76",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 08 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_09.json",
+      "sha256": "d3b8abf92d3098337c807b3cc3d5d4b8dd658b21c5d20633efd4965d78ae7ea4",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 09 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_10.json",
+      "sha256": "c3fbd509ad9e4211208d6bca153cc0a82b9732cea52cfd92609f46753df0fda8",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 10 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/hosts_part_11.json",
+      "sha256": "07425f0c66828539871aea10a6a5b0a7e4e4e162ddf829414e3924f6bf9f7dc8",
+      "surface": "agentic",
+      "title": "agentic-Top hosts (part 11 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/process_creation_part_01.json",
+      "sha256": "dfe4c3f523abaaeed572c969de29c2cec9eaa1bccfa3117fcf38eb4ee3f3085c",
+      "surface": "agentic",
+      "title": "agentic-process creation (part 01 of 05)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/process_creation_part_02.json",
+      "sha256": "23d55c836c8f6165087a034cd868da4dda7c433963e64a6f872a32bd8fdf4f11",
+      "surface": "agentic",
+      "title": "agentic-process creation (part 02 of 05)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/process_creation_part_03.json",
+      "sha256": "edfa68fbe47f25a0e8a7105ec425d0e7b0ad45a812f05b20f66e4c00cc7845e6",
+      "surface": "agentic",
+      "title": "agentic-process creation (part 03 of 05)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/process_creation_part_04.json",
+      "sha256": "2e78d0784ea7f60fd5adf78ca1ee625fe2c2b63aa39baf1564043869aa1306e8",
+      "surface": "agentic",
+      "title": "agentic-process creation (part 04 of 05)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/process_creation_part_05.json",
+      "sha256": "a1ab1ab5e582de0c333e7b3501b846d7b8160f8f0ba34df39a11d087df80a8de",
+      "surface": "agentic",
+      "title": "agentic-process creation (part 05 of 05)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/proxy_part_01.json",
+      "sha256": "5ed4d2c8b130680cd26ff3c6bdcc2aa914ae8f1bdd1ec930553545100956534b",
+      "surface": "agentic",
+      "title": "agentic-proxy (part 01 of 02)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/proxy_part_02.json",
+      "sha256": "30fdd0bfa45a6bade8223c397290db41177a02051ab535dd5e2b4fc90967b9b5",
+      "surface": "agentic",
+      "title": "agentic-proxy (part 02 of 02)"
     },
     {
       "level": "informational",
@@ -2201,34 +2504,322 @@
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/source.json",
-      "sha256": "fd1ab81a4606ef187297fc5b65002aa9c02982453a11726065646e5508111867",
+      "path": "queries/agentic/dashboard/source_part_01.json",
+      "sha256": "f54f427e404f54364f437182a4bce34859f0ed6e46f60ef2136c8c79a997ae1a",
       "surface": "agentic",
-      "title": "agentic-Hits by log source"
+      "title": "agentic-Hits by log source (part 01 of 11)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/tactic.json",
-      "sha256": "6c810b841c15e5d04799db73670eee94ffdf877d56a22dd893030acd755454e1",
+      "path": "queries/agentic/dashboard/source_part_02.json",
+      "sha256": "8791ca2280ffdb55379fd71e60df2424719e55fd7e84469d7111b33b0b2fac13",
       "surface": "agentic",
-      "title": "agentic-Hits by tactic"
+      "title": "agentic-Hits by log source (part 02 of 11)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/users.json",
-      "sha256": "f172c159b16cd89c2a276b60216b3df594e0171926a7160dcb8fd6fbc3342815",
+      "path": "queries/agentic/dashboard/source_part_03.json",
+      "sha256": "a052ab335fff119f8760ff24e019b2e44b609778b67d4cc7eaa64c2b3c05c12d",
       "surface": "agentic",
-      "title": "agentic-Top users"
+      "title": "agentic-Hits by log source (part 03 of 11)"
     },
     {
       "level": "informational",
       "logsource_product": "agentic",
-      "path": "queries/agentic/dashboard/webserver.json",
-      "sha256": "6bf2cc56a3c2e50e6f7e7e76e6eddcb673fe1eb7e6e17c143fa3e3e0aba7f58a",
+      "path": "queries/agentic/dashboard/source_part_04.json",
+      "sha256": "0a81b77706263ded21818f66ebc94e2766f7b2908565f0ec930c1f7c126a76e2",
       "surface": "agentic",
-      "title": "agentic-webserver"
+      "title": "agentic-Hits by log source (part 04 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_05.json",
+      "sha256": "24b9e5f330da5b735092de4d6769515ae537b22931f7a3d622de87e82addbc13",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 05 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_06.json",
+      "sha256": "60b0316e9e51a0909195acf91d4a30a84a4e705bbc5fa3238af252a9b22acb56",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 06 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_07.json",
+      "sha256": "e64f18df25db451b03f9fe48688c15a6f09b387dc642af7c5ae56e96231e3122",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 07 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_08.json",
+      "sha256": "d458992acfbe5b303a5f266c81b5a1491a2cb0f27c20f4c40114af3cb8d538de",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 08 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_09.json",
+      "sha256": "5b107accb09a2f042a5fec4d4618413a09df88eda96d356947f14bd813817179",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 09 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_10.json",
+      "sha256": "cd54e8173465e26a44ee781009669a296800ad41f93c2e8179c1dfc55922a434",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 10 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/source_part_11.json",
+      "sha256": "9d2f1fa8fa0fc33750fcd2846dd52328bd19e49c67f25e12038af250b8986674",
+      "surface": "agentic",
+      "title": "agentic-Hits by log source (part 11 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_01.json",
+      "sha256": "90399ff481ee3baa40f86da76ecf89137f066340614f01aa15ed483d2f5d8326",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 01 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_02.json",
+      "sha256": "9a86197c657b00913e529adba3fdc21918f06c3cd2f12b0ff46889ca30f2b1df",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 02 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_03.json",
+      "sha256": "f1afc70c69b5db3a24425741ddeed4103294811d13a4f44bbb60a3216943ebb7",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 03 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_04.json",
+      "sha256": "4aa9dbee2612b6dbdb9a29b1e035d6bbc01edd0118c15c8f48822640b380ae6e",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 04 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_05.json",
+      "sha256": "98b0b0635d7ecd929eed4618563f1b9dbc08aa37a9c600f6c9994c9d42c09354",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 05 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_06.json",
+      "sha256": "34165a58dc4285d5aeeea624044965f00c73df98c75ebe096f6d031d567a56c2",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 06 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_07.json",
+      "sha256": "a4f69a1f12b3dc79cda6fc89468b5f181642cff567077820530d1eee863c0ab5",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 07 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_08.json",
+      "sha256": "fd00f893b2bf00f8508adb23df741714d1780ad0354ef97d6c093f0a11a2c917",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 08 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_09.json",
+      "sha256": "bf877f7fa51b9c8595f60c7a5f9652c6dcfaee4e90e4460a6f7ebe19627abbc2",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 09 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_10.json",
+      "sha256": "f1a9708d4591da381fa199bce6b63ce9d84d961cbef82d4796d35a74dc942e46",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 10 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_11.json",
+      "sha256": "43ab563d337ec10a66c75c381b498604e01aefc585b79d1ac82943033922eceb",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 11 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_12.json",
+      "sha256": "d105cac58c98522f0bbb6fcc1e6a536485f9c28f336d7df131d5652f3797ce5f",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 12 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_13.json",
+      "sha256": "3d8b56f261be8a692b44af3e62321cd6cd704acb696848f967bf29eee16189fe",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 13 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_14.json",
+      "sha256": "3bfde220f07cef198189021db202ee55fb0fc8a013a21006aad71e49f8b867df",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 14 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_15.json",
+      "sha256": "349618b32ec9bed47bef845c1faa181b42864a248adf08355087da5456671ec9",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 15 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/tactic_part_16.json",
+      "sha256": "881b27c7fc8b535f73594a635c9811f17d50e68669fd2a52e0721a66d724e42f",
+      "surface": "agentic",
+      "title": "agentic-Hits by tactic (part 16 of 16)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_01.json",
+      "sha256": "dc8c9a772225f0b59ab4b73c0dd7517ac72adda73b9c930ebab77965591c83e8",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 01 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_02.json",
+      "sha256": "9bfd641c82c5eadf7c27bb9bcb9de09c4171acfbddf14f08c901c6c0aaa3721e",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 02 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_03.json",
+      "sha256": "a08b9206c4b1f77773df94aed4338757b223da544023485dce915f6761aab92b",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 03 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_04.json",
+      "sha256": "a013b5cfdd65991ef23d842ae4aeacb4701f040bea16c3d99d86638779875fc9",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 04 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_05.json",
+      "sha256": "c3eefa41207877868f1452139c47ef194161f91c0ffc9b862cae62ea9bc54fe5",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 05 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_06.json",
+      "sha256": "a2f82aef5e1d7b4c55c80bad41904e50d64c52ae884cadfd2435d468d1a12a14",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 06 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_07.json",
+      "sha256": "ebe04e797c78638d5c729638350de75547c3d16466adf77678d6514f2400d008",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 07 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_08.json",
+      "sha256": "3b0b2ec272ef5bd05e1be169f4991a7246258b6e6cfb58483262422f1280472b",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 08 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_09.json",
+      "sha256": "fdbe6cb709a1ad1e09cff0e6269af52c9642a4db371d4247ff4e078182016962",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 09 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_10.json",
+      "sha256": "3a65de692ded2a2878839f74b08cac9f5cfe068e7aae6996e40ceed0b1a4fa43",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 10 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/users_part_11.json",
+      "sha256": "55ef2bc40891eee987e06f4a146074690af2e8baf254679e0c189582f847a572",
+      "surface": "agentic",
+      "title": "agentic-Top users (part 11 of 11)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/webserver_part_01.json",
+      "sha256": "50acb8fbca37ed7fa08810d4b26a12e7bc55a4f89e2a1dc487454727c627f46f",
+      "surface": "agentic",
+      "title": "agentic-webserver (part 01 of 02)"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "agentic",
+      "path": "queries/agentic/dashboard/webserver_part_02.json",
+      "sha256": "441ecd7be1e87da4ce99aa9f9e9c38e6071d1d10743f4dbb5aa86051aa7f6b34",
+      "surface": "agentic",
+      "title": "agentic-webserver (part 02 of 02)"
     },
     {
       "level": "medium",
@@ -2290,7 +2881,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/decepticon_proc_creation_decepticon_install_or_stack.json",
-      "sha256": "0f91a11f40cfa0f892af9a355d2b736c6b9fe7d676003bc5de7d0ef7e26ccd10",
+      "sha256": "43c95e9f757342795e377f3737ccabeab9c5d9f9392381a8a681f435a987fddc",
       "surface": "agentic",
       "title": "Decepticon AI Red Team Agent Installed or Started"
     },
@@ -2578,7 +3169,7 @@
       "level": "low",
       "logsource_product": "linux",
       "path": "queries/agentic/hacksynth_proc_creation_hacksynth_command_wrapper.json",
-      "sha256": "85f61f7d2092667565074f726d3bbca66243cb9f4c86b2f33a458761c0325974",
+      "sha256": "8f437eb9a66cd21caa836cccb6a26c4bd406655273c51652e2f5bdbd19ee6bef",
       "surface": "agentic",
       "title": "HackSynth Agent Command Wrapper in a Container"
     },
@@ -2586,7 +3177,7 @@
       "level": "low",
       "logsource_product": "",
       "path": "queries/agentic/hacksynth_proc_creation_hacksynth_launcher.json",
-      "sha256": "fc16980b7ef2ccb8ab3b1416d253465256d945b1924d0c49ea9b03f520fb0fd0",
+      "sha256": "baec2aabdc890bfe7ca3d56f4f14ddfee0e845c704290a7f56c10ce7387809aa",
       "surface": "agentic",
       "title": "HackSynth Benchmark Launcher"
     },
@@ -2610,7 +3201,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/hermes_proc_creation_hermes_yolo_or_godmode.json",
-      "sha256": "02d83abf9b6b2fda0e28d4451b6c0de661e971d652c8837c644ca3ac0adb173d",
+      "sha256": "f8599e424afec54a0a0ae7c375b91b2cc3da01b81e52d32880e62455783b63d4",
       "surface": "agentic",
       "title": "Hermes Agent With Approvals Off or Its Jailbreak Skill"
     },
@@ -3434,7 +4025,7 @@
       "level": "low",
       "logsource_product": "",
       "path": "queries/agentic/pentestgpt_file_event_pentestgpt_run_files.json",
-      "sha256": "c11f68c848ad912be27b024c9dc5fabb78d4d5d8ede81c7ba19798bf398e2a95",
+      "sha256": "8c23b1dee718d4511e5e5b2586db009ece588aacb99b1bdeb20f863a098a0271",
       "surface": "agentic",
       "title": "PentestGPT Run, Session or Log Files Written"
     },
@@ -3442,7 +4033,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/pentestgpt_proc_creation_pentestgpt_cli.json",
-      "sha256": "59b54f457e5c5d6629e9cdee08a9b2ed45721e3d59901f380e06189d7604ccca",
+      "sha256": "65fa0286ea969c5ff8aefecb45598ca884adc29f32fd0e2758cd50811368265a",
       "surface": "agentic",
       "title": "PentestGPT AI Pentest Agent Command Line"
     },
@@ -3474,7 +4065,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/pentestswarm_web_pentestswarm_probe_markers.json",
-      "sha256": "5a002cffff832e417811ab612b65dc29efeb7b327c771db893fb59dcaa37d786",
+      "sha256": "efb3af44c9d11e06b3334b0ae031b6c1c32781c8a3d193e9860e61ab7e24ef00",
       "surface": "agentic",
       "title": "Pentest Swarm AI Probe Marker in Web Logs"
     },
@@ -3650,7 +4241,7 @@
       "level": "medium",
       "logsource_product": "linux",
       "path": "queries/agentic/sapper-v2_proc_creation_lnx_sapper_v2_agents.json",
-      "sha256": "fbb39ee597103e4c5eb212a00ca1ca7ec2852916864c76e54ad6cb11c16f4542",
+      "sha256": "00b253ff82bcbdeb87c5166785b8e29e5b8c32c1ef18a7a230c0d40105c680a4",
       "surface": "agentic",
       "title": "sapper-v2 Agent Orchestration on a Host"
     },
@@ -3666,7 +4257,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/shannon_file_event_shannon_workspace_files.json",
-      "sha256": "1e7c0121b0c658db68f721d9c9c79b448875022a9f3aed5aa2859f86037f5193",
+      "sha256": "fddf7b98baf735c2ae27009e34beefbbc318a4d77f37e3e3d6612357c1a0fe8f",
       "surface": "agentic",
       "title": "Shannon Workspace, Deliverable or Browser Files Written"
     },
@@ -3674,7 +4265,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/shannon_proc_creation_shannon_cli_or_worker.json",
-      "sha256": "e575e5df5eb20ca2f46f1b7e8db3fedf78988754e641ce12c257db6fded6a2b1",
+      "sha256": "90a55b4cd6e3400a880b1fd33fec394d75e19fbe93894886d529490806d0a78b",
       "surface": "agentic",
       "title": "Shannon AI Pentest Agent CLI, Worker Container or Report Renderer"
     },
@@ -3698,7 +4289,7 @@
       "level": "medium",
       "logsource_product": "",
       "path": "queries/agentic/strix_proc_creation_strix_cli_or_sandbox.json",
-      "sha256": "232eb75abc5d641154e21112e2d8d5b7904ad5becce6d8cc70713e84524fabaf",
+      "sha256": "cdc1f8d2c3bc3b54139633dc93e872c1babe80982dce687e5361c1cf1b97d90d",
       "surface": "agentic",
       "title": "Strix AI Pentest Agent CLI or Sandbox"
     },
@@ -21612,7 +22203,7 @@
   "schema_version": "1.0.0",
   "summary": {
     "queries_by_surface": {
-      "agentic": 350,
+      "agentic": 413,
       "apps": 62,
       "base": 545,
       "hunting": 171,
@@ -21625,16 +22216,16 @@
       "web": 38,
       "windows": 302
     },
-    "total_dashboard_widgets": 568,
-    "total_dashboards": 37,
+    "total_dashboard_widgets": 631,
+    "total_dashboards": 40,
     "total_packs": 11,
-    "total_queries": 1718,
+    "total_queries": 1781,
     "total_rules": 857
   },
   "surface_digests": {
-    "dashboards": "dbc3584863ce4ac13465ee5fc7b1eec7875d6ff8285cd19c20de7f8ac54127ec",
+    "dashboards": "8c06f45a834a902c393cd1f1da01725984af1f13bdc93b24e36f82625c69b16c",
     "packs": "67ad0effc098ba033670b36d808229c4ee857bde92b6887d14649e11e3e7f5d1",
-    "queries": "63d3b3f6591bac7ba8f0b8459940d4f344f55a76d19adec87f3574f77e09e2b1",
+    "queries": "9cec8d597302987765038896f91ca945069007d54628712b35cfadfd1d8e57ce",
     "rules": "cff2e3302a384e862f1fe5f5f8ad3ef1bd76e73d794a2ae0c6ff391f31430edf"
   }
 }

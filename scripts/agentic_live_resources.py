@@ -18,7 +18,6 @@ from logsources.builders import build_parser_details, build_source_details
 from logsources.field_helpers import field_data_type_for
 
 GROUP = "agentic-detection-test"
-DASHBOARD = "agentic-Attack detections (adidemo test)"
 NO_RETRY = oci.retry.NoneRetryStrategy()
 LA_MODELS = oci.log_analytics.models
 PROVIDER_ERRORS = (oci.exceptions.ServiceError, oci.exceptions.RequestException, TimeoutError)
@@ -347,24 +346,30 @@ def model(model_class, payload, omit=()):
 
 
 def dashboard_searches(queries_dir, field_aliases):
-    declared = next(iter(load_agentic_dashboard(queries_dir).values()))
-    return [
-        (widget, info | {"query": rewrite_query(info["query"], field_aliases)})
-        for widget in declared["widgets"]
-        for info in [json.loads((queries_dir / widget["query_file"]).read_text())]
-    ]
+    dashboards = load_agentic_dashboard(queries_dir)
+    if not dashboards:
+        raise HarnessStop("No agentic dashboard searches are available.")
+    return {
+        name: [
+            (widget, info | {"query": rewrite_query(info["query"], field_aliases)})
+            for widget in config["widgets"]
+            for info in [json.loads((queries_dir / widget["query_file"]).read_text())]
+        ]
+        for name, config in dashboards.items()
+    }
 
 
-def dashboard(client, compartment, searches, skip, inventory):
+def dashboard(client, compartment, searches, skip, inventory, *, name):
     from deploy_dashboard import build_dashboard_json, build_scope_filters
     from dashboards.agentic import DESCRIPTION
 
     models = oci.management_dashboard.models
-    require_clone(DASHBOARD)
+    display_name = f"{name} (adidemo test)"
+    require_clone(display_name)
 
     def payload_for(entries):
         return build_dashboard_json(
-            "agentic-dashboard-test", DASHBOARD, DESCRIPTION,
+            "agentic-dashboard-test", display_name, DESCRIPTION,
             [widget for widget, _ in entries], [info for _, info in entries], compartment_id=compartment,
         )
 
@@ -373,7 +378,7 @@ def dashboard(client, compartment, searches, skip, inventory):
     payload = payload_for(unscoped)
     existing_searches = list(pages(client.list_management_saved_searches, compartment))
     existing_dashboards = list(pages(client.list_management_dashboards, compartment))
-    listed_dashboard = exact("dashboard", DASHBOARD, existing_dashboards)
+    listed_dashboard = exact("dashboard", display_name, existing_dashboards)
     search_ids = {}
     to_create = []
     for search in payload["savedSearches"]:
@@ -411,7 +416,7 @@ def dashboard(client, compartment, searches, skip, inventory):
     if listed_dashboard is not None:
         actual_dashboard = client.get_management_dashboard(listed_dashboard.id, retry_strategy=NO_RETRY).data
         header = model(models.CreateManagementDashboardDetails, payload, omit=("dashboardId", "tiles"))
-        check_equal("dashboard", DASHBOARD, actual_dashboard, header,
+        check_equal("dashboard", display_name, actual_dashboard, header,
                     lambda a, d: selected_equal(a, d, omit=("dashboard_id", "tiles")))
 
     for search_id, details in to_create:
@@ -427,12 +432,12 @@ def dashboard(client, compartment, searches, skip, inventory):
         record(inventory, "saved search", details.display_name, "created")
     details = dashboard_details()
     if actual_dashboard is not None:
-        check_equal("dashboard", DASHBOARD, actual_dashboard, details,
+        check_equal("dashboard", display_name, actual_dashboard, details,
                     lambda a, d: selected_equal(a, d, omit=("dashboard_id",)))
-        record(inventory, "dashboard", DASHBOARD, "reused")
+        record(inventory, "dashboard", display_name, "reused")
     else:
         client.create_management_dashboard(details, retry_strategy=NO_RETRY)
-        record(inventory, "dashboard", DASHBOARD, "created")
+        record(inventory, "dashboard", display_name, "created")
 
 
 def upload(client, namespace, log_group_id, sources, batches, run, inventory):

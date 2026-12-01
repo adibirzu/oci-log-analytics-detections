@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dashboards.agentic import QUERY_DIR, compiled_rules
+from dashboards.agentic import compiled_rules, load_agentic_dashboard
 from generate_agentic_attack_logs import QUERIES, OUTPUT, REPORT_SEED, cases, ndjson_batches
 
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
@@ -141,7 +141,7 @@ def run_live(args, report):
 
     report["stage"] = "query dashboard saved searches"
     skip = {}
-    for widget, info in searches:
+    for widget, info in (entry for entries in searches.values() for entry in entries):
         outcome = {"title": widget["title"], "query_bytes": len(info["query"].encode("utf-8")), "result": "ACCEPTED"}
         report["dashboard_queries"].append(outcome)
         try:
@@ -153,7 +153,8 @@ def run_live(args, report):
 
     report["stage"] = "create or reuse dashboard and saved searches"
     try:
-        dashboard(md, compartment, searches, skip, inventory)
+        for name, entries in searches.items():
+            dashboard(md, compartment, entries, skip, inventory, name=name)
     finally:
         for outcome in report["dashboard_queries"]:
             if outcome["title"] in skip:
@@ -225,10 +226,11 @@ def main(argv=None):
     if not args.live:
         examples = cases(args.seed)
         rules = sum(1 for _ in compiled_rules(QUERIES))
-        searches = len(list((QUERIES / QUERY_DIR).glob("*.json")))
-        print("Dry run for agentic-detection-test and agentic-Attack detections (adidemo test)")
+        dashboards = load_agentic_dashboard(QUERIES)
+        searches = sum(len(config["widgets"]) for config in dashboards.values())
+        print("Dry run for agentic-detection-test and the agentic dashboards")
         print(f"Check reusable clone fields and parser contracts for {len(ndjson_batches(examples))} sources.")
-        print(f"Create or reuse one log group, {searches} saved searches and one dashboard.")
+        print(f"Create or reuse one log group, {searches} saved searches and {len(dashboards)} dashboards.")
         print(f"Upload {2 * len(examples)} synthetic records and evaluate {rules} rules.")
         return 0
     from agentic_live_resources import HarnessStop, PROVIDER_ERRORS, provider_message

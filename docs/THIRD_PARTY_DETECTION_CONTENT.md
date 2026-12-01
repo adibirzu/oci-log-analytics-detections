@@ -40,19 +40,24 @@ store only capability summaries and self-authored examples.
 
 ## ThreatDefence agentic-attack-detections (MIT)
 
-This MIT-licensed import contains 56 Sigma process-creation detections for
-Linux and Windows and their compiled OCI Log Analytics queries. The source
-revision is `4fe185e671b52d94acdb1007372f72862d1df5c3`.
-[ThreatDefence upstream](https://github.com/ThreatDefence/agentic-attack-detections/tree/4fe185e671b52d94acdb1007372f72862d1df5c3)
+This MIT-licensed import is pending maintainer approval in PR review. It contains
+53 Sigma process-creation detections for Linux and Windows and their compiled OCI
+Log Analytics queries. The source revision is `4fe185e671b52d94acdb1007372f72862d1df5c3`.
+[ThreatDefence upstream](https://github.com/ThreatDefence/agentic-attack-detections/tree/4fe185e671b52d94acdb1007372f72862d1df5c3) ·
+[Eligibility report](AGENTIC_ATTACK_DETECTIONS.md)
 
-- License and attribution are recorded in the MIT notice and in each rule's
-  Sigma `author` and commit-pinned `references`. Query `sigma_id` links back
-  to the attributed rule. [MIT notice](../rules/agentic/LICENSE.ThreatDefence-agentic-attack-detections.txt)
-- The licensed OCL is a scoped exception to checklist item 1. This import
-  consists of Sigma rules and compiled detections. The eligibility report
-  records each exclusion and its reason. [Eligibility report](AGENTIC_ATTACK_DETECTIONS.md)
-- Local checks cover conversion, rule quality, attribution, and sensitive
-  values. Provider validation remains pending.
+1. **Generated JSON.** This item applies and is unmet. The compiled JSON
+   contains derived third-party detections. The importer persists the licensed
+   source YAML and generated queries as repository content, so their retention
+   under this policy also requires maintainer approval.
+2. **Synthetic examples.** This item does not apply because the import adds
+   detections and no examples.
+3. **License and source.** This item is met. Each YAML rule has an `author`
+   and a commit-pinned `references` URL. Query `sigma_id` links to the rule.
+   [MIT notice](../rules/agentic/LICENSE.ThreatDefence-agentic-attack-detections.txt) ·
+   [Query notice](../queries/agentic/NOTICE.md)
+4. **Local checks.** This item applies. The sensitive-value scan, third-party
+   artifact tests, and import contract tests passed locally.
 
 ## Review Checklist
 

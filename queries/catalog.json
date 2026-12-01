@@ -1,50 +1,50 @@
 {
   "version": "1.0",
-  "generated_at": "2026-12-01T14:16:20.273942+00:00",
-  "total_rules": 1191,
+  "generated_at": "2026-12-01T14:46:53.243988+00:00",
+  "total_rules": 1188,
   "total_base_rules": 545,
   "total_sentinel_queries": 590,
   "total_app_queries": 62,
   "total_hunting": 171,
-  "total_content_items": 1424,
+  "total_content_items": 1421,
   "inventory": {
-    "source_yaml_rules": 578,
+    "source_yaml_rules": 575,
     "source_rule_breakdown": {
-      "agentic": 56,
+      "agentic": 53,
       "cloud": 102,
       "linux": 80,
       "web": 38,
       "windows": 302
     },
-    "generated_detection_queries": 1191,
+    "generated_detection_queries": 1188,
     "generated_base_detection_queries": 545,
-    "generated_agentic_queries": 56,
+    "generated_agentic_queries": 53,
     "generated_sentinel_queries": 590,
     "generated_app_queries": 62,
     "source_derived_app_queries": 8,
     "curated_app_queries": 54,
     "generated_hunting_queries": 171,
-    "generated_sigma_queries": 609,
-    "total_query_artifacts": 1424,
+    "generated_sigma_queries": 606,
+    "total_query_artifacts": 1421,
     "legacy_dirs": {
       "logandetectionqueries": 0,
       "logandetectionrules": 0
     },
-    "combined_mitre_techniques": 293,
+    "combined_mitre_techniques": 292,
     "combined_mitre_tactics": 14,
     "atlas_techniques": 10,
     "atlas_tactics": 10
   },
   "platforms": {
-    "windows": 329,
+    "windows": 326,
     "oci": 148,
     "linux": 124,
     "microsoft_sentinel": 590
   },
   "severities": {
     "critical": 111,
-    "high": 330,
-    "medium": 615,
+    "high": 329,
+    "medium": 613,
     "low": 103,
     "informational": 31,
     "test": 1
@@ -289,7 +289,6 @@
     "T1573",
     "T1573.002",
     "T1574",
-    "T1574.001",
     "T1574.002",
     "T1574.006",
     "T1574.009",
@@ -597,7 +596,6 @@
     "T1573",
     "T1573.002",
     "T1574",
-    "T1574.001",
     "T1574.002",
     "T1574.006",
     "T1574.009",
@@ -16156,34 +16154,6 @@
       "content_surface": "detection"
     },
     {
-      "title": "Remote Process Listing With tasklist",
-      "description": "Detects tasklist run against a remote machine. ARTEX agents ran tasklist across a domain to find\nWindows hosts with no endpoint sensor before moving there. Many hits from one host in a short window\nare the strong signal.\n",
-      "level": "medium",
-      "platform": "windows",
-      "mitre_techniques": [
-        "T1057",
-        "T1518.001"
-      ],
-      "mitre_tactics": [
-        "discovery"
-      ],
-      "atlas_techniques": [],
-      "atlas_tactics": [],
-      "stig_ids": [],
-      "stig_category": "CAT II",
-      "references": [],
-      "file": "agentic/general_proc_creation_win_remote_tasklist.json",
-      "content_lifecycle": "validated_locally",
-      "detection_maturity": "validated_locally",
-      "source_confidence": "high",
-      "field_coverage": "not_evaluated",
-      "test_data_coverage": "not_evaluated",
-      "live_validation_status": "not_run",
-      "dashboard_readiness": "not_annotated",
-      "scheduled_rule_eligibility": "not_evaluated",
-      "content_surface": "detection"
-    },
-    {
       "title": "SQL Server Spawns a Shell Through xp_cmdshell",
       "description": "Detects sqlservr.exe starting cmd.exe or PowerShell, the result of xp_cmdshell. The SQL Server toolkit seen in\nARTEX operations enables xp_cmdshell after brute-forcing the sa login, then downloads its loader.\n",
       "level": "high",
@@ -16213,32 +16183,6 @@
       "content_surface": "detection"
     },
     {
-      "title": "Svchost Running Outside the Windows System Folder",
-      "description": "Detects svchost.exe started from any folder other than System32 or SysWOW64. In the VAPOR PANDA\ncampaign a renamed GameHook binary named svchost.exe side-loaded the BLOODALCHEMY backdoor.\n",
-      "level": "high",
-      "platform": "windows",
-      "mitre_techniques": [
-        "T1036.005",
-        "T1574.001"
-      ],
-      "mitre_tactics": [],
-      "atlas_techniques": [],
-      "atlas_tactics": [],
-      "stig_ids": [],
-      "stig_category": "CAT I",
-      "references": [],
-      "file": "agentic/general_proc_creation_win_svchost_unusual_location.json",
-      "content_lifecycle": "validated_locally",
-      "detection_maturity": "validated_locally",
-      "source_confidence": "high",
-      "field_coverage": "not_evaluated",
-      "test_data_coverage": "not_evaluated",
-      "live_validation_status": "not_run",
-      "dashboard_readiness": "not_annotated",
-      "scheduled_rule_eligibility": "not_evaluated",
-      "content_surface": "detection"
-    },
-    {
       "title": "Windows System Binary Name Running From the Wrong Folder",
       "description": "Detects smss.exe, winlogon.exe, dllhost.exe, sihost.exe and MicrosoftEdgeUpdate.exe started from a folder\nother than their real one. A toolkit active in ARTEX operations ships Gh0st RAT as winlogon.exe and an XMRig\nminer as MicrosoftEdgeUpdate.exe, downloaded into user-writable folders.\n",
       "level": "high",
@@ -16253,36 +16197,6 @@
       "stig_category": "CAT I",
       "references": [],
       "file": "agentic/general_proc_creation_win_system_binary_masquerade.json",
-      "content_lifecycle": "validated_locally",
-      "detection_maturity": "validated_locally",
-      "source_confidence": "high",
-      "field_coverage": "not_evaluated",
-      "test_data_coverage": "not_evaluated",
-      "live_validation_status": "not_run",
-      "dashboard_readiness": "not_annotated",
-      "scheduled_rule_eligibility": "not_evaluated",
-      "content_surface": "detection"
-    },
-    {
-      "title": "Web or Database Service Spawns a Shell or Download Tool on Windows",
-      "description": "Detects IIS, Apache, Tomcat, Java, Node or database processes on Windows starting a command shell,\nPowerShell, curl or a common download binary. ARTEX agents used the Windows curl binary to pull\ngenerated scripts and post results to webhook.site.\n",
-      "level": "medium",
-      "platform": "windows",
-      "mitre_techniques": [
-        "T1059.001",
-        "T1059.003",
-        "T1505.003"
-      ],
-      "mitre_tactics": [
-        "execution",
-        "persistence"
-      ],
-      "atlas_techniques": [],
-      "atlas_tactics": [],
-      "stig_ids": [],
-      "stig_category": "CAT II",
-      "references": [],
-      "file": "agentic/general_proc_creation_win_web_service_spawns_shell.json",
       "content_lifecycle": "validated_locally",
       "detection_maturity": "validated_locally",
       "source_confidence": "high",
@@ -81900,9 +81814,9 @@
     }
   ],
   "art_coverage": {
-    "testable_rules": 453,
+    "testable_rules": 450,
     "rules_with_tests": 280,
-    "coverage_percent": 61.8,
+    "coverage_percent": 62.2,
     "total_test_mappings": 3208
   }
 }

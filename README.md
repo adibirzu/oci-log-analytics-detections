@@ -96,20 +96,20 @@ Located in `packs/ac_hunter_network_hunting/`:
 ## Current Inventory
 This repository ships both source authoring content and generated OCI query assets. Published counts should come from the generated catalog, not from hand-maintained release notes.
 
-- **Source Sigma/YAML rules:** 578
-- **Sigma-derived OCI query artifacts:** 609
+- **Source Sigma/YAML rules:** 575
+- **Sigma-derived OCI query artifacts:** 606
   - 545 top-level detections in `queries/*.json`
   - 8 browser/app telemetry detections in `queries/apps/*.json`
-  - 56 agentic attack detections in `queries/agentic/*.json`
+  - 53 agentic attack detections in `queries/agentic/*.json`
 - **Microsoft Sentinel converted queries:** 590 live OCI parser-passing queries
 - **Curated analytics:** 225
   - 54 app telemetry analytics in `queries/apps/`
   - 171 hunting analytics in `queries/hunting/`
-- **Total query artifacts/content items:** 1,424
-- **Source rule breakdown:** Windows (302), Cloud/OCI (102), Linux (80), Web/WAF (38), Agentic (56)
-- **Combined MITRE ATT&CK coverage:** 293 techniques across 14 tactics
+- **Total query artifacts/content items:** 1,421
+- **Source rule breakdown:** Windows (302), Cloud/OCI (102), Linux (80), Web/WAF (38), Agentic (53)
+- **Combined MITRE ATT&CK coverage:** 292 techniques across 14 tactics
 - **STIG coverage:** 24 detections spanning 12 controls
-- **Atomic Red Team coverage:** 280 / 453 testable rules have ART mappings (61.8%)
+- **Atomic Red Team coverage:** 280 / 450 testable rules have ART mappings (62.2%)
 - **Dashboard inventory:** 35 dashboards with 541 active dashboard saved searches and 161 advanced visualization widgets
 - **Generated demo data:** 93,142 events across 25 NDJSON files in the latest local `test_data/manifest.json`
 - **Deployment model:** tenant-neutral artifacts; the operator supplies and approves the exact OCI target

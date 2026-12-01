@@ -1,18 +1,18 @@
 # Detection Rule Catalog
 
-> **545 base detection queries** + **56 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
+> **545 base detection queries** + **53 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
 
 ## Summary
 
 | Content Surface | Count | Notes |
 |-----------------|-------|-------|
 | Base detection queries | 545 | Sigma-derived detections in `queries/` |
-| Agentic attack detections | 56 | Sigma-derived detections in `queries/agentic/` |
+| Agentic attack detections | 53 | Sigma-derived detections in `queries/agentic/` |
 | Microsoft Sentinel conversions | 590 | Source-derived converted detections in `queries/sentinel/` |
 | App/APM queries | 62 | 8 Sigma-derived browser detections + 54 curated analytics in `queries/apps/` |
 | Hunting queries | 171 | Curated analytics and correlation content in `queries/hunting/` |
 
-**Source YAML rules:** 578 total (agentic: 56, cloud: 102, linux: 80, web: 38, windows: 302)
+**Source YAML rules:** 575 total (agentic: 53, cloud: 102, linux: 80, web: 38, windows: 302)
 
 | Platform | Rules |
 |----------|-------|
@@ -28,7 +28,7 @@
 | 🔵 Low | 29 |
 | ⚪ Informational | 30 |
 
-**Atomic Red Team Coverage:** 280/453 testable rules have ART tests (61.8%) | 3208 total test mappings
+**Atomic Red Team Coverage:** 280/450 testable rules have ART tests (62.2%) | 3208 total test mappings
 
 **STIG Coverage:** 24 rules covering 12 controls (AC-17, AC-3, AC-6, AU-11, AU-12, CP-9, IA-2, IA-5, IA-8, SC-12, SC-28, SC-7)
 
@@ -220,8 +220,8 @@
 | T1055 | ApexOne - Top sources with alerts, Windows Rare Parent-Child Process Relationships |
 | T1056.001 | APM: Suspicious JavaScript Execution Patterns, BLUELIGHT: Attack Path (per Host) |
 | T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +39 more |
-| T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +16 more |
-| T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events), SQL Server Spawns a Shell Through xp_cmdshell, +2 more |
+| T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +15 more |
+| T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events), SQL Server Spawns a Shell Through xp_cmdshell, Sage (Mythic) Proof Marker or Proof File in a Command Line |
 | T1059.004 | Linux Bind Shell Listener, Linux Boopkit eBPF Rootkit Activity, +22 more |
 | T1059.005 | Scripting Engine Spawning Network Utility, Visual Basic Script Compilation via vbc.exe, +2 more |
 | T1059.006 | Python Execution as Child of System Process, AutoPentester Agent, Tree Window or Child Process, +5 more |
@@ -263,7 +263,7 @@
 | T1496 | APM: Suspicious JavaScript Execution Patterns, Browser Attack Frequency Analysis (SOC Application Logs) |
 | T1499 | MELTS: APM Log Trace Correlation |
 | T1505.001 | Ares SQL Server Hive Dump Through xp_cmdshell, SQL Server Spawns a Shell Through xp_cmdshell |
-| T1505.003 | Web or Database Service Spawns a Shell or Download Tool on Linux, Web or Database Service Spawns a Shell or Download Tool on Windows, +2 more |
+| T1505.003 | Web or Database Service Spawns a Shell or Download Tool on Linux, SharePoint ToolShell: Exploitation Attempts, SharePoint ToolShell: Webshell Post-Exploit |
 | T1528 | 2025-2026: Compromised Machines and Data, MELTS: Last-Week Risk Exposure |
 | T1530 | MELTS: 2025-2026 Attack Signal Overview, MELTS: Last-Week Risk Exposure |
 | T1537 | ApexOne - Top sources with alerts, Cyble Vision Alerts Docker |
@@ -303,8 +303,8 @@
 | T1053.005 | GPO Scheduled Task Written to SYSVOL, Scheduled Task XML Import, +7 more |
 | T1055 | McAfee ePO - Multiple threats on same host |
 | T1059 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), +4 more |
-| T1059.001 | Ares SQL Server Hive Dump Through xp_cmdshell, Web or Database Service Spawns a Shell or Download Tool on Windows |
-| T1059.003 | SQL Server Spawns a Shell Through xp_cmdshell, Web or Database Service Spawns a Shell or Download Tool on Windows |
+| T1059.001 | Ares SQL Server Hive Dump Through xp_cmdshell |
+| T1059.003 | SQL Server Spawns a Shell Through xp_cmdshell |
 | T1059.004 | Web or Database Service Spawns a Shell or Download Tool on Linux, Linux Multi-Stage Attack Indicators (Combined Methods) |
 | T1070 | McAfee ePO - Multiple threats on same host |
 | T1071 | Apache - Unexpected Post Requests |
@@ -331,7 +331,7 @@
 | T1484.001 | GPO Scheduled Task Written to SYSVOL |
 | T1505 | Apache - Unexpected Post Requests, GitHub OAuth App Restrictions Disabled, GitHub OAuth App Restrictions Disabled |
 | T1505.001 | Ares SQL Server Hive Dump Through xp_cmdshell, SQL Server Spawns a Shell Through xp_cmdshell |
-| T1505.003 | Linux Web Shell File Creation, WAF Web Shell Upload Attempt Blocked, +3 more |
+| T1505.003 | Linux Web Shell File Creation, WAF Web Shell Upload Attempt Blocked, +2 more |
 | T1526 | Cloud Identity to Control-Plane Takeover |
 | T1530 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation, Cloud Identity to Control-Plane Takeover |
 | T1542 | Boot Configuration Change for Persistence |
@@ -624,7 +624,7 @@
 | T1053.005 | PentestCode os_hook Persistence and Discovery Command Templates on Windows, Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery |
 | T1055 | Contrast ADR - Security Incident Alert |
 | T1056.001 | BLUELIGHT: Attack Path (per Host) |
-| T1057 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Process Discovery via Tasklist, Remote Process Listing With tasklist |
+| T1057 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Process Discovery via Tasklist |
 | T1059 | MCP Kali Server Health Check or Tool Run Under Its API Server, Detect Suspicious Commands Initiated by Webserver Processes, MELTS: Last-Week Risk Exposure |
 | T1059.004 | Incalmo Per-Command Script or Tool Command Line |
 | T1069 | Windows Account or Group Enumeration Spike, OCI - Insecure metadata endpoint |
@@ -654,7 +654,7 @@
 | T1482 | Domain Trust Discovery via Nltest, PowerView / PowerSploit Domain Reconnaissance, +2 more |
 | T1486 | Cyble Vision Alerts IOC'S |
 | T1518 | Software Discovery via WMIC |
-| T1518.001 | Query Registry for Security Products, Remote Process Listing With tasklist |
+| T1518.001 | Query Registry for Security Products |
 | T1526 | SOCRadar Audit Analysis, Cloud Control-Plane Discovery Burst, Cloud Identity to Control-Plane Takeover |
 | T1528 | Cloud Identity: AiTM Token Abuse, MELTS: Last-Week Risk Exposure |
 | T1530 | Cloud Identity: AiTM Token Abuse, Cloud Identity to Control-Plane Takeover, +4 more |
@@ -1573,7 +1573,6 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | [PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host](queries/agentic/pentestagent_proc_creation_lnx_pentestagent_paper_agents.json) | 🔵 low | T1059.006, T1595.002 |
 | [PentestCode os_hook Persistence and Discovery Command Templates on Windows](queries/agentic/pentestcode_proc_creation_win_pentestcode_os_hook_commands.json) | 🟡 medium | T1053.005, T1547.001, T1018 |
 | [PentestCode Pivot Binary Staging or Tunnel Agent on a Foothold](queries/agentic/pentestcode_proc_creation_lnx_pentestcode_pivot_staging.json) | 🟠 high | T1105, T1572 |
-| [Remote Process Listing With tasklist](queries/agentic/general_proc_creation_win_remote_tasklist.json) | 🟡 medium | T1057, T1518.001 |
 | [Sage (Mythic) AI Operator Container Processes](queries/agentic/sage-mythic_proc_creation_lnx_sage_mythic_container.json) | 🟡 medium | T1588.007 |
 | [Sage (Mythic) Encoded Marker Script Such as Its Defender Change](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_encoded_marker_script.json) | 🟠 high | T1059.001, T1685 |
 | [Sage (Mythic) Proof Marker or Proof File in a Command Line](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_proof_commands.json) | 🟠 high | T1047, T1059.003, T1649 |
@@ -1582,11 +1581,9 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | [Scanner Started Directly by Guardian](queries/agentic/guardian_proc_creation_guardian_tool_child.json) | 🟡 medium | T1595.002 |
 | [Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit](queries/agentic/artex_proc_creation_win_fake_edge_update_task.json) | 🔴 critical | T1053.005 |
 | [SQL Server Spawns a Shell Through xp_cmdshell](queries/agentic/general_proc_creation_win_sqlserver_spawns_shell.json) | 🟠 high | T1059.003, T1505.001 |
-| [Svchost Running Outside the Windows System Folder](queries/agentic/general_proc_creation_win_svchost_unusual_location.json) | 🟠 high | T1036.005, T1574.001 |
 | [Vigilo Platform or White-Box Agent on a Host](queries/agentic/vigilo_proc_creation_lnx_vigilo_platform.json) | 🔵 low | T1588.002, T1059.004 |
 | [VulnBot Shell Setup on the Kali Host It Drives](queries/agentic/vulnbot_proc_creation_lnx_vulnbot_kali_shell_setup.json) | 🟡 medium | T1059.004 |
 | [Web or Database Service Spawns a Shell or Download Tool on Linux](queries/agentic/general_proc_creation_lnx_web_service_spawns_shell_or_downloader.json) | 🟡 medium | T1059.004, T1505.003 |
-| [Web or Database Service Spawns a Shell or Download Tool on Windows](queries/agentic/general_proc_creation_win_web_service_spawns_shell.json) | 🟡 medium | T1059.001, T1059.003, T1505.003 |
 | [Windows System Binary Name Running From the Wrong Folder](queries/agentic/general_proc_creation_win_system_binary_masquerade.json) | 🟠 high | T1036.005 |
 | [Xalgorix Agent on a Host](queries/agentic/xalgorix_proc_creation_lnx_xalgorix_agent.json) | 🟡 medium | T1059.004 |
 
@@ -2458,4 +2455,4 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | OCI VCN Peering Connection Created | SC-7 | CAT II | medium |
 
 ---
-*Generated from 578 Sigma source rules routed to 545 top-level detection queries, 56 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*
+*Generated from 575 Sigma source rules routed to 545 top-level detection queries, 53 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*

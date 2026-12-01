@@ -1,6 +1,6 @@
 # Rule Quality Report
 
-> Audited **578 rules** and **594 queries**
+> Audited **575 rules** and **591 queries**
 
 ## Summary
 

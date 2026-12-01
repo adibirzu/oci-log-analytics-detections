@@ -20,6 +20,7 @@ SUMMARY = ROOT / "docs/AGENTIC_ATTACK_DETECTIONS.md"
 UPSTREAM = "https://github.com/ThreatDefence/agentic-attack-detections"
 AUTHOR = "ThreatDefence Pty Ltd and contributors (MIT)"
 SIGMA_PATH = re.compile(r"(?:frameworks/([^/]+)|(general|behaviors))/sigma/.+\.yml")
+SUPPORTED_OPERATORS = {"contains", "startswith", "endswith", "re", "exists", "gt", "gte", "lt", "lte"}
 RULE_CHECKS = (
     audit.check_ioc_only,
     audit.check_missing_falsepositives,
@@ -30,22 +31,48 @@ RULE_CHECKS = (
 )
 
 
-class FieldLookups(dict):
-    def __init__(self, field_map):
-        super().__init__(field_map)
-        self.unmapped = set()
+def selection_items(selection):
+    if isinstance(selection, dict):
+        yield from selection.items()
+    elif isinstance(selection, list):
+        for item in selection:
+            yield from selection_items(item)
+    else:
+        yield None, selection
 
-    def get(self, field, default=None):
-        if field not in self:
-            self.unmapped.add(field)
-        return super().get(field, default)
+
+def selection_rejection(detection, field_map):
+    unmapped = set()
+    unsupported = set()
+    escaped_backslash = False
+    for name, selection in detection.items():
+        if name in {"condition", "timeframe"}:
+            continue
+        for key, value in selection_items(selection):
+            if key is not None:
+                field, *modifiers = key.split("|")
+                if not field_map.get(field):
+                    unmapped.add(field)
+                operators = [token.strip().lower() for token in modifiers if token.strip().lower() != "all"]
+                unsupported.update(set(operators) - SUPPORTED_OPERATORS)
+                unsupported.update(operators[1:])
+            values = value if isinstance(value, list) else [value]
+            escaped_backslash |= any(isinstance(item, str) and r"\\" in item for item in values)
+
+    if unmapped:
+        return "unmapped field(s): " + ", ".join(sorted(unmapped))
+    if unsupported:
+        return "unsupported modifier: " + ", ".join(sorted(token or "(empty)" for token in unsupported))
+    if escaped_backslash:
+        return "sigma escape not supported by converter"
+    return None
 
 
 def git(source_dir, *args):
     return subprocess.check_output(["git", "-C", str(source_dir), *args], encoding="utf-8")
 
 
-def rejection_reason(rule, result, unmapped_fields, accepted_queries):
+def rejection_reason(rule, result, field_map, accepted_queries):
     if result is None:
         return "conversion failed"
     if result.get("logsource_fallback"):
@@ -54,8 +81,9 @@ def rejection_reason(rule, result, unmapped_fields, accepted_queries):
         if category == "proxy":
             return "proxy (no proxy log source in target)"
         return f"no logsource mapping: {source.get('product') or '(none)'}/{category}"
-    if unmapped_fields:
-        return "unmapped field(s): " + ", ".join(sorted(unmapped_fields))
+    reason = selection_rejection(rule["detection"], field_map)
+    if reason:
+        return reason
     warnings = query_syntax_issues(result["query"])
     if warnings:
         return "validation warning: " + ", ".join(warnings)
@@ -136,25 +164,27 @@ def import_rules(source_dir, commit):
             rule["version"] = 1
             body = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True).encode("utf-8")
             candidate.write_bytes(body)
-            fields = FieldLookups(field_map)
             with redirect_stderr(io.StringIO()):
-                result = convert_rule(candidate, fields, logsource_map)
+                result = convert_rule(candidate, field_map, logsource_map)
             source = rule["logsource"]
             if result and not result.get("logsource_fallback"):
                 mapped[(source.get("product") or "(none)", source.get("category") or source.get("service"))] += 1
-            reason = rejection_reason(rule, result, fields.unmapped, accepted_queries)
+            reason = rejection_reason(rule, result, field_map, accepted_queries)
             if reason:
                 excluded.append((path, rule["id"], rule["title"], reason))
                 continue
 
             framework, group = SIGMA_PATH.fullmatch(path).groups()
             stem = f"{framework or group}_{Path(path).stem}"
+            category = source.get("category")
+            if not isinstance(category, str) or not re.fullmatch(r"[a-z0-9_]+", category):
+                raise ValueError(f"Invalid output category for {path}: {category!r}")
             if rule["id"] in used_ids or stem in used_stems:
                 raise ValueError(f"Duplicate Sigma ID or output stem for {path}")
             used_ids.add(rule["id"])
             used_stems.add(stem)
             accepted_queries.add(result["query"])
-            outputs[RULES / source["category"] / f"{stem}.yaml"] = body
+            outputs[RULES / category / f"{stem}.yaml"] = body
 
     stale = set(RULES.rglob("*.yaml")) - outputs.keys()
     if stale:
@@ -163,6 +193,9 @@ def import_rules(source_dir, commit):
     outputs[RULES / "LICENSE.ThreatDefence-agentic-attack-detections.txt"] = (
         f"{license_text.rstrip()}\n\nUpstream: {UPSTREAM}\nCommit: {commit}\n"
     ).encode("utf-8")
+    for path in outputs:
+        if not path.resolve().is_relative_to(RULES):
+            raise ValueError(f"Agentic output path escapes {RULES}: {path}")
     imported = len(source_paths) - len(excluded)
     outputs[SUMMARY] = render_summary(commit, len(source_paths), imported, excluded).encode("utf-8")
     for path, body in outputs.items():

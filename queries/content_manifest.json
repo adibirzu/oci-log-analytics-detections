@@ -1,5 +1,5 @@
 {
-  "content_digest": "431474de2db426ae584f0aaca94e183b45bd1cfeaf50ea66e47c88e7a1cb4a67",
+  "content_digest": "0c12368c711d4836ad7e7bfff597556788470f19ae24b63918a9ecc778053efc",
   "dashboards": [
     {
       "name": "SOC: AC-Hunter Network Hunting & Multi-Cloud Log Analytics Dashboard",
@@ -1200,14 +1200,6 @@
       "title": "Web or Database Service Spawns a Shell or Download Tool on Linux"
     },
     {
-      "level": "medium",
-      "logsource_product": "windows",
-      "path": "queries/agentic/general_proc_creation_win_remote_tasklist.json",
-      "sha256": "432be8ed58b377b2282a11b83dfdd817ebdcb768357edee516567861dbbad561",
-      "surface": "base",
-      "title": "Remote Process Listing With tasklist"
-    },
-    {
       "level": "high",
       "logsource_product": "windows",
       "path": "queries/agentic/general_proc_creation_win_sqlserver_spawns_shell.json",
@@ -1218,26 +1210,10 @@
     {
       "level": "high",
       "logsource_product": "windows",
-      "path": "queries/agentic/general_proc_creation_win_svchost_unusual_location.json",
-      "sha256": "b033e0f437b757c3033394bd41e95137d2f1f9c49360318c835384b74d29c123",
-      "surface": "base",
-      "title": "Svchost Running Outside the Windows System Folder"
-    },
-    {
-      "level": "high",
-      "logsource_product": "windows",
       "path": "queries/agentic/general_proc_creation_win_system_binary_masquerade.json",
       "sha256": "fbfe2f27897fbbec348ca75107bb917ad1681daf5e181150f4df232ae7f8cd44",
       "surface": "base",
       "title": "Windows System Binary Name Running From the Wrong Folder"
-    },
-    {
-      "level": "medium",
-      "logsource_product": "windows",
-      "path": "queries/agentic/general_proc_creation_win_web_service_spawns_shell.json",
-      "sha256": "1ec87ba614a4631e8c505abff9132b0cfe171a85863022b8d04e97a5cb1447e4",
-      "surface": "base",
-      "title": "Web or Database Service Spawns a Shell or Download Tool on Windows"
     },
     {
       "level": "medium",
@@ -12523,14 +12499,6 @@
     },
     {
       "domain": "agentic",
-      "id": "c6af9e44-96e1-55dc-8ad2-ac1e0c15ac0b",
-      "level": "medium",
-      "path": "rules/agentic/process_creation/general_proc_creation_win_remote_tasklist.yaml",
-      "sha256": "7b5facd659b5a7f52918a43a193e3c62ffddc615ce295f38828082116ef96ea7",
-      "title": "Remote Process Listing With tasklist"
-    },
-    {
-      "domain": "agentic",
       "id": "5a82242d-3e20-5373-9852-830e386a2253",
       "level": "high",
       "path": "rules/agentic/process_creation/general_proc_creation_win_sqlserver_spawns_shell.yaml",
@@ -12539,27 +12507,11 @@
     },
     {
       "domain": "agentic",
-      "id": "eae4b702-9723-5393-8d23-37295c6d40ea",
-      "level": "high",
-      "path": "rules/agentic/process_creation/general_proc_creation_win_svchost_unusual_location.yaml",
-      "sha256": "c7d4c248fc267c78011f0990c32fa39943e91b592376b12a356d2d6d56832eda",
-      "title": "Svchost Running Outside the Windows System Folder"
-    },
-    {
-      "domain": "agentic",
       "id": "d7ffbe3f-7838-53ca-89cc-d441a1088634",
       "level": "high",
       "path": "rules/agentic/process_creation/general_proc_creation_win_system_binary_masquerade.yaml",
       "sha256": "04ee2ecb7ae89580a36df39bf3f35b25ad32bf178068ec12a41a33be04c2cfd0",
       "title": "Windows System Binary Name Running From the Wrong Folder"
-    },
-    {
-      "domain": "agentic",
-      "id": "6a64daf6-9e1b-57ab-b9fe-cf43e37123b8",
-      "level": "medium",
-      "path": "rules/agentic/process_creation/general_proc_creation_win_web_service_spawns_shell.yaml",
-      "sha256": "828955ec4928c73172d5fbb64e9eab14cbc3f2e6f42f85c41418ca7a9c04e7c7",
-      "title": "Web or Database Service Spawns a Shell or Download Tool on Windows"
     },
     {
       "domain": "agentic",
@@ -17006,12 +16958,12 @@
   "summary": {
     "queries_by_surface": {
       "apps": 62,
-      "base": 601,
+      "base": 598,
       "hunting": 171,
       "sentinel": 590
     },
     "rules_by_domain": {
-      "agentic": 56,
+      "agentic": 53,
       "cloud": 102,
       "linux": 80,
       "web": 38,
@@ -17020,13 +16972,13 @@
     "total_dashboard_widgets": 553,
     "total_dashboards": 36,
     "total_packs": 11,
-    "total_queries": 1424,
-    "total_rules": 578
+    "total_queries": 1421,
+    "total_rules": 575
   },
   "surface_digests": {
     "dashboards": "2c5f7595f1992075a1674d859d4495dc34c89abe180a29f6086bff5667798428",
     "packs": "67ad0effc098ba033670b36d808229c4ee857bde92b6887d14649e11e3e7f5d1",
-    "queries": "98e96b4a5f562b34557ea97fccb5a08d3fdc5963539ff2f6d50df436952e2cc0",
-    "rules": "292ec27108656be4abe1dabd393817341cb4af7572bd2405c68819d2c5acb30a"
+    "queries": "eafb4caf03bd5f9db8e919319c2a923bd1e2eb5c299808d17506fc8940595a4b",
+    "rules": "3603b04da7c7a3a6704aed51f22b8a35907439af7b6e681fd075b8d8d6878f04"
   }
 }

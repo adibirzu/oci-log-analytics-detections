@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T14:20:30.437333+00:00",
+  "generated_at": "2026-12-01T14:46:53.932578+00:00",
   "generator": "scripts/generate_hunting_bundle.py",
   "input_digests": {
     "config/hunting_packs.json": "65a945bf5d145fecd8b457d7b562ac2573f7d79d2965ce4cca0b222bb8faff3a",
     "config/hunting_reference_candidates.json": "c6c66f7629f11b838aa77801e66dbd562827fceea16b5c403792469ec96608fa",
     "config/threat_intel_sources.json": "f8b35717dd4efd0e4c60f0ee0dbd3eec92d2282e856cc32dc9a620c2643a6780",
-    "queries/catalog.json": "f4347a0aff3c1257cb8ea3b511a7835e2d1d0149786321654a267ad9fdc49644",
+    "queries/catalog.json": "5b2d89a7f98a7f1ebdae7ddf713a352b6fb5d9398c075ff36caa9add7ed8c312",
     "queries/log_source_field_dictionary.json": "a7841432d63927a53b303ca275ab8d3dfa7a625fbedb4a25b498401611494fbb",
     "queries/dashboard_inventory.json": "a72e86347fd075599276af6f4450831c4a89288d91902a9ca62bb253ea2ff91d",
     "schemas/hunting_integration_bundle.schema.json": "2f5fa25ef92139a49e2e50b62e86f241eea916380442014cd5c7a0e6ec603ad6",
@@ -9642,5 +9642,5 @@
       "guidance": {}
     }
   ],
-  "content_digest": "7a6e0bdd84e150dd2c5cac5a1e40c942ff258bc76e63a7f08a721ecbf5c87c5e"
+  "content_digest": "cda179f4965862e81f0ec7ccee604116930492f3eca9c3d15fa46a27a11e82d8"
 }

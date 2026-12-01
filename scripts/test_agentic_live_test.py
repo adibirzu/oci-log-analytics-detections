@@ -215,6 +215,14 @@ def provider(monkeypatch, tmp_path):
     )
 
 
+@pytest.fixture(scope="module")
+def agentic_dashboard_sizes():
+    from scripts.dashboards.catalog import DASHBOARDS
+
+    return {f"{name} (adidemo test)": len(config["widgets"]) for name, config in DASHBOARDS.items()
+            if name.startswith("agentic-")}
+
+
 def test_dry_run_and_invalid_modes_never_call_clients(provider):
     from scripts import agentic_live_test as live
 
@@ -287,22 +295,28 @@ def test_lookup_denial_is_not_absence(provider):
     provider.la.upload_log_file.assert_not_called()
 
 
-def test_create_only_run_and_repeat(provider, tmp_path):
+def test_create_only_run_and_repeat(provider, tmp_path, agentic_dashboard_sizes):
     provider.sources["socProxySource"] = SimpleNamespace(name="socProxySource", display_name="SOC Proxy Logs")
     provider.run("--provision-clones")
     report = provider.report()
     assert report["stage"] == "complete", report.get("error")
     assert len(report["rules"]) == 522 and len({row["id"] for row in report["rules"]}) == 335
     assert all(row["result"] in {"HIT", "MISS"} for row in report["rules"])
-    assert len(report["dashboard_queries"]) == 15
+    expected_searches = sum(agentic_dashboard_sizes.values())
+    assert len(report["dashboard_queries"]) == expected_searches
     assert all(row["result"] == "ACCEPTED" for row in report["dashboard_queries"])
     assert len(provider.parsers) == 9 and len(provider.sources) == 10 and len(provider.uploads) == 9
-    assert len(provider.searches) == 15 and len(provider.dashboards) == 1
-    assert next(iter(provider.dashboards.values())).display_name == "agentic-Attack detections (adidemo test)"
+    assert len(provider.searches) == expected_searches
+    assert {row.display_name: len(row.tiles) for row in provider.dashboards.values()} == agentic_dashboard_sizes
     for search in provider.searches.values():
         query = search.ui_config["queryString"]
+        assert len(query) <= 20_000
         assert "'Log Source' = 'agentic-" in query
         assert "'Log Group' = 'agentic-detection-test'" in query
+    for call in provider.la.query.call_args_list:
+        details = call.kwargs["query_details"]
+        if not details.should_include_total_count:
+            assert len(details.query_string) <= 20_000
     assert provider.la.upsert_field.call_count > 0
     assert "'agentic-Command Line'" in "\n".join(
         call.kwargs["query_details"].query_string for call in provider.la.query.call_args_list
@@ -341,22 +355,30 @@ def test_existing_definition_drift_is_refused(provider, kind):
 
 
 @pytest.mark.parametrize("operation", ["query", "create"])
-def test_oversized_dashboard_search_skips_only_its_widget(provider, operation, tmp_path, capsys):
+def test_oversized_dashboard_search_skips_only_its_widget(provider, operation, tmp_path, capsys, agentic_dashboard_sizes):
+    from scripts.agentic_live_test import QUERIES
+    from scripts.dashboards.agentic import QUERY_DIR
+
     private_message = f"Request payload too large {TENANCY_ID} {NAMESPACE} {REQUEST_ID}"
+    tactic_path = min((QUERIES / QUERY_DIR).glob("tactic*.json"))
+    selected = json.loads(tactic_path.read_text())
+    selected_alias = selected["query"].split(" | eval ", 1)[1].split(" = ", 1)[0]
+    expected_searches = sum(agentic_dashboard_sizes.values()) - 1
 
     def query(**kwargs):
-        q = kwargs["query_details"].query_string
+        details = kwargs["query_details"]
+        q = details.query_string
         if '-positive"' in q and "'Log Source' = 'agentic-" in q and not getattr(query, "raised", False):
             query.raised = True
             raise service_error(400, f"Bad query {TENANCY_ID} {NAMESPACE} {REQUEST_ID}")
-        if operation == "query" and len(q.encode("utf-8")) > 220_000:
+        if operation == "query" and not details.should_include_total_count and f" | eval {selected_alias} = " in q:
             raise service_error(413, private_message)
         return provider.query(**kwargs)
 
     create = provider.md.create_management_saved_search.side_effect
 
     def save(details, **kwargs):
-        if operation == "create" and details.display_name == "agentic-Hits by tactic":
+        if operation == "create" and details.display_name == selected["title"]:
             raise service_error(400, private_message)
         return create(details, **kwargs)
 
@@ -366,9 +388,9 @@ def test_oversized_dashboard_search_skips_only_its_widget(provider, operation, t
     report = provider.report()
     assert report["stage"] == "complete"
     assert any(row["result"] == "ERROR" and "400" in row["error"] for row in report["rules"])
-    tactic = next(row for row in report["dashboard_queries"] if row["title"] == "agentic-Hits by tactic")
+    tactic = next(row for row in report["dashboard_queries"] if row["title"] == selected["title"])
     assert tactic["result"] == ("REJECTED" if operation == "query" else "ACCEPTED")
-    assert len(provider.searches) == 14 and len(next(iter(provider.dashboards.values())).tiles) == 14
+    assert len(provider.searches) == sum(len(row.tiles) for row in provider.dashboards.values()) == expected_searches
     assert any(row["display_name"] == tactic["title"] and row["status"] == "skipped" for row in report["resources"])
     captured = capsys.readouterr()
     output = captured.out + captured.err + "\n".join(path.read_text() for path in tmp_path.iterdir())
@@ -376,7 +398,7 @@ def test_oversized_dashboard_search_skips_only_its_widget(provider, operation, t
         assert secret not in output
     provider.run("--provision-clones")
     assert provider.report()["stage"] == "complete"
-    assert len(provider.searches) == 14 and len(provider.dashboards) == 1
+    assert len(provider.searches) == expected_searches and len(provider.dashboards) == len(agentic_dashboard_sizes)
 
 
 def test_query_rewrite_preserves_literals_and_group_by():

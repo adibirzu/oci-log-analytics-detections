@@ -1,11 +1,14 @@
 """Offline behavior contracts for agentic endpoint, HTTP and Sigma expansion."""
 
 import json
+import re
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 import yaml
 
+from scripts import agentic_ocl
 from scripts.convert_sigma import convert_rule, load_config
 from scripts.generate_content_manifest import _query_surface
 
@@ -68,6 +71,42 @@ def test_sigma_escape_opt_in_and_regex_literal_wildcards(tmp_path):
     assert r"*\\\\task.txt" not in escaped["query"]
 
 
+@pytest.mark.parametrize(("pattern", "positive", "negative"), [
+    (r"demo\d+'item", "prefix demo7'item suffix", "prefix demoX'item suffix"),
+    (r"^demo\d+", "demo7 suffix", "prefix demo7"),
+    (r"demo\d+$", "prefix demo7", "demo7 suffix"),
+    (r"^demo\d+$", "demo7\n", "prefix demo7"),
+    (r"^demo|item$", "demo suffix", "prefix demo suffix"),
+    (r"^demo|item$", "prefix item", "item suffix"),
+    (r"(?i)demo\d+", "prefix DEMO7 suffix", "prefix DEMOX suffix"),
+    (r"(?m)^demo\d+$", "prefix\ndemo7\nsuffix", "prefix\n demo7\nsuffix"),
+    (r"(?x) d e m o \d+ # fixture", "prefix demo7 suffix", "prefix de mo7 suffix"),
+    (r"demo.7", "prefix\ndemo-7\nsuffix", "prefix demo\n7 suffix"),
+], ids=["substring", "start-anchor", "end-anchor", "line-end",
+        "first-alternative", "last-alternative", "ignore-case", "multiline",
+        "verbose", "newlines"])
+def test_agentic_sigma_regex_search_with_whole_string_matches(tmp_path, monkeypatch, pattern, positive, negative):
+    source = {"category": "process_creation"}
+    result = compile_sample(tmp_path, source, {"CommandLine|re": pattern})
+    tree = agentic_ocl.parse(result["query"])
+    fields = {"Log Source": "SOC Linux Syslog Logs", "Event Type": "process_creation"}
+
+    def hit(value):
+        return agentic_ocl.evaluate(tree, {**fields, "Command Line": value})
+
+    assert hit(positive)
+    assert not hit(negative)
+    monkeypatch.setattr(agentic_ocl, "re", SimpleNamespace(search=re.fullmatch))
+    assert hit(positive)
+    assert not hit(negative)
+
+
+def test_agentic_sigma_full_string_regex_keeps_its_anchors(tmp_path):
+    result = compile_sample(tmp_path, {"category": "process_creation"},
+                            {"CommandLine|re": r"(?i)\Ademo\d+\Z"})
+    assert r"matches '(?i)\\Ademo\\d+\\Z'" in result["query"]
+
+
 def test_unknown_modifier_is_refused(tmp_path, capsys):
     assert compile_sample(tmp_path, {"category": "proxy"}, {"cs-host|madeup": "example.org"}) is None
     assert "unsupported modifier: madeup" in capsys.readouterr().err
@@ -90,12 +129,44 @@ def test_proxy_parser_exposes_proxy_taxonomy():
 def test_dashboard_has_prefixed_overview_and_every_category():
     from scripts.dashboards.catalog import DASHBOARDS
 
-    names = {path.parent.name for path in (ROOT / "rules/agentic").glob("*/*.yaml")}
-    dashboard = DASHBOARDS["agentic-Attack detections"]
-    titles = {widget["title"] for widget in dashboard["widgets"]}
-    assert {f"agentic-{name.replace('_', ' ')}" for name in names} <= titles
-    assert {"agentic-Hits by framework", "agentic-Hits by tactic", "agentic-Hits by log source",
-            "agentic-Top hosts", "agentic-Top users"} <= titles
+    files = set((ROOT / "queries/agentic/dashboard").glob("*.json"))
+    widgets = [widget for name, dashboard in DASHBOARDS.items() if name.startswith("agentic-")
+               for widget in dashboard["widgets"]]
+    assert len({widget["title"] for widget in widgets}) == len(widgets) == len(files)
+    assert {ROOT / "queries" / widget["query_file"] for widget in widgets} == files
+    assert all(widget["title"].startswith("agentic-") for widget in widgets)
+
+
+def test_agentic_dashboard_saved_searches_fit_character_cap():
+    files = sorted((ROOT / "queries/agentic/dashboard").glob("*.json"))
+    assert files
+    lengths = {path.name: len(json.loads(path.read_text())["query"]) for path in files}
+    assert not {name: length for name, length in lengths.items() if length > 20_000}
+
+
+def test_dashboard_parts_keep_every_rule_in_its_category_and_overview_groups():
+    from scripts.dashboards.agentic import compiled_rules
+
+    files = (ROOT / "queries/agentic/dashboard").glob("*.json")
+    rows = [json.loads(path.read_text()) for path in files]
+
+    def queries(title):
+        return [row["query"] for row in rows
+                if row["title"] == title or row["title"].startswith(f"{title} (part ")]
+
+    for name, rule in compiled_rules(ROOT / "queries"):
+        meta = rule["agentic"]
+        predicate = f"({rule['query']})"
+        category = meta["category"].replace("_", " ")
+        for title in (category, "Hits by log source", "Top hosts", "Top users"):
+            assert any(predicate in query for query in queries(f"agentic-{title}")), (name, title)
+        for title, groups in (("Hits by framework", [meta["framework"]]),
+                              ("Hits by tactic", rule["mitre_attack"]["tactics"])):
+            for group in groups:
+                alias = "hits_" + re.sub(r"[^a-z0-9]+", "_", group.lower())
+                parts = (pipe for query in queries(f"agentic-{title}") for pipe in query.split(" | eval "))
+                assert any(pipe.startswith(f"{alias} = if(") and predicate in pipe.split(" | stats ")[0]
+                           for pipe in parts), (name, title, group)
 
 
 def test_synthetic_cases_cover_all_source_category_pairs():

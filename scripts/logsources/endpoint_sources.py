@@ -3,18 +3,11 @@
 Auto-extracted from setup_log_sources.py (behavior-preserving). Pure data — no
 logic, no OCI calls.
 """
-import os
-import sys
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from oci_config import COMPARTMENT_ID  # noqa: F401  (referenced by *_EXAMPLE payloads)
-
-
 LINUX_PARSER_NAME = "socLinuxSyslogJsonParser"
 LINUX_PARSER_DISPLAY = "SOC Linux Syslog JSON Parser"
 LINUX_PARSER_DESC = (
     "Parses Linux syslog/auth JSON events for SOC detection rules. "
-    "Maps msg, Process, Hostname, PID, Facility, Severity fields."
+    "Maps syslog/auth fields and normalized endpoint process, file and DNS events."
 )
 LINUX_FIELD_MAPPINGS = [
     # (display_name_or_builtin, json_path, sequence)
@@ -31,6 +24,15 @@ LINUX_FIELD_MAPPINGS = [
     ("Session Type",     "$.SessionType", 11),
     ("Command Line",     "$.CommandLine", 12),
 ]
+LINUX_AGENTIC_FIELD_MAPPINGS = [
+    ("Event Type",       "$.EventType", 13),
+    ("Parent Process Name", "$.ParentImage", 14),
+    ("Parent Command Line", "$.ParentCommandLine", 15),
+    ("Current Directory", "$.CurrentDirectory", 16),
+    ("Target Filename",  "$.TargetFilename", 17),
+    ("Query Name",       "$.QueryName", 18),
+    ("Query Results",    "$.QueryResults", 19),
+]
 LINUX_EXAMPLE = {
     "Timestamp": "2026-02-10T10:30:00.000Z",
     "Hostname": "web-prod-01",
@@ -42,6 +44,11 @@ LINUX_EXAMPLE = {
     "SourceIP": "45.33.32.156",
     "AuthMethod": "password",
     "SessionType": "ssh",
+    "EventType": "process_creation",
+    "CommandLine": "/usr/sbin/sshd",
+    "ParentImage": "/usr/lib/systemd/systemd",
+    "ParentCommandLine": "/usr/lib/systemd/systemd",
+    "CurrentDirectory": "/srv/example",
     "msg": "Failed password for admin from 45.33.32.156 port 54321 ssh2",
 }
 
@@ -58,7 +65,7 @@ WINDOWS_PARSER_NAME = "socWindowsSysmonJsonParser"
 WINDOWS_PARSER_DISPLAY = "SOC Windows Sysmon JSON Parser"
 WINDOWS_PARSER_DESC = (
     "Parses Windows Sysmon JSON events for SOC detection rules. "
-    "Maps core Sysmon Event 1 process fields and parent context."
+    "Maps process creation, file, DNS and registry fields."
 )
 WINDOWS_FIELD_MAPPINGS = [
     ("msg",                  "$.CommandLine",       1),
@@ -103,6 +110,11 @@ WINDOWS_FIELD_MAPPINGS = [
     ("Event Type",           "$.EventType",         40),
     ("User Name",            "$.User",              41),
     ("Account Name",         "$.User",              42),
+]
+WINDOWS_AGENTIC_FIELD_MAPPINGS = [
+    ("Query Name",           "$.QueryName",          43),
+    ("Query Results",        "$.QueryResults",       44),
+    ("Registry Details",    "$.Details",            45),
 ]
 WINDOWS_EXAMPLE = {
     "EventID": 1,
@@ -168,7 +180,7 @@ CG_FIELD_MAPPINGS = [
 ]
 CG_EXAMPLE = {
     "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "compartmentId": COMPARTMENT_ID,
+    "compartmentId": "<OCI_COMPARTMENT_OCID>",
     "problemName": "BUCKET_IS_PUBLIC_READ",
     "resourceType": "Bucket",
     "resourceId": "ocid1.bucket.oc1..aaaaaaaaexample",

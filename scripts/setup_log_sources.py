@@ -538,12 +538,12 @@ def main():
     print("\n--- Linux Syslog Parser ---")
     create_parser(la_client, namespace,
                   LINUX_PARSER_NAME, LINUX_PARSER_DISPLAY, LINUX_PARSER_DESC,
-                  LINUX_FIELD_MAPPINGS, field_map, LINUX_EXAMPLE)
+                  LINUX_FIELD_MAPPINGS + LINUX_AGENTIC_FIELD_MAPPINGS, field_map, LINUX_EXAMPLE)
 
     print("\n--- Windows Sysmon Parser ---")
     create_parser(la_client, namespace,
                   WINDOWS_PARSER_NAME, WINDOWS_PARSER_DISPLAY, WINDOWS_PARSER_DESC,
-                  WINDOWS_FIELD_MAPPINGS, field_map, WINDOWS_EXAMPLE)
+                  WINDOWS_FIELD_MAPPINGS + WINDOWS_AGENTIC_FIELD_MAPPINGS, field_map, WINDOWS_EXAMPLE)
 
     print("\n--- Cloud Guard Parser ---")
     create_parser(la_client, namespace,
@@ -603,7 +603,7 @@ def main():
     print("\n--- Web Application Parser ---")
     create_parser(la_client, namespace,
                   WEBAPP_PARSER_NAME, WEBAPP_PARSER_DISPLAY, WEBAPP_PARSER_DESC,
-                  WEBAPP_FIELD_MAPPINGS, field_map, WEBAPP_EXAMPLE)
+                  WEBAPP_FIELD_MAPPINGS + WEBAPP_AGENTIC_FIELD_MAPPINGS, field_map, WEBAPP_EXAMPLE)
 
     print("\n--- Application Telemetry Parser ---")
     create_parser(la_client, namespace,
@@ -635,6 +635,10 @@ def main():
         create_parser(la_client, namespace,
                       _wz_name, _wz_display, _wz_desc,
                       _wz_mappings, field_map, _wz_example)
+
+    for spec in AGENTIC_EXTRA_SOURCES:
+        create_parser(la_client, namespace, spec.parser, spec.parser_display, spec.description,
+                      spec.fields, field_map, spec.sample)
 
     # Step 3: Create log sources
     print("\n" + "=" * 60)
@@ -757,6 +761,8 @@ def main():
         HEALTH_SOURCE_INTERNAL, HEALTH_SOURCE_DISPLAY, HEALTH_SOURCE_DESC, HEALTH_PARSER_NAME
     )
 
+    for spec in AGENTIC_EXTRA_SOURCES:
+        create_source_if_needed(spec.internal, spec.display, spec.description, spec.parser)
     for _wz_internal, _wz_display, _wz_desc, _wz_parser in WAZUH_SOURCE_SPECS:
         print(f"\n--- {_wz_display} Source ---")
         create_source_if_needed(_wz_internal, _wz_display, _wz_desc, _wz_parser)
@@ -765,26 +771,9 @@ def main():
     print("SETUP COMPLETE")
     print("=" * 60)
     print(f"\nConfigured log sources/parsers:")
-    print(f"  - {LINUX_SOURCE_DISPLAY}")
-    print(f"  - {WINDOWS_SOURCE_DISPLAY}")
-    print(f"  - {CG_SOURCE_DISPLAY}")
-    print(f"  - {CGIS_SOURCE_DISPLAY}")
-    print(f"  - {OSQUERY_SOURCE_DISPLAY}")
-    print(f"  - {WINSEC_SOURCE_DISPLAY}")
-    print(f"  - {WINSYS_SOURCE_DISPLAY}")
-    print(f"  - {WINPS_SOURCE_DISPLAY}")
-    print(f"  - {WINDEF_SOURCE_DISPLAY}")
-    print(f"  - {LINSEC_SOURCE_DISPLAY}")
-    print(f"  - {SYSMON_SOURCE_DISPLAY}")
-    print(f"  - {SYSNET_SOURCE_DISPLAY}")
-    print(f"  - {WAF_SOURCE_DISPLAY}")
-    print(f"  - {LB_SOURCE_DISPLAY}")
-    print(f"  - {WEBAPP_SOURCE_DISPLAY}")
-    print(f"  - {APP_SOURCE_DISPLAY}")
-    print(f"  - {AZURE_CUSTOM_SOURCE_DISPLAY}")
-    print(f"  - {VCN_SOURCE_DISPLAY}")
-    print(f"  - {FW_SOURCE_DISPLAY}")
-    print(f"  - {HEALTH_SOURCE_DISPLAY}")
+    for display in (*NATIVE_SOURCE_ALTERNATIVES, WINPS_SOURCE_DISPLAY, WINDEF_SOURCE_DISPLAY,
+                    *(spec.display for spec in AGENTIC_EXTRA_SOURCES)):
+        print(f"  - {display}")
     for _wz_internal, _wz_display, _wz_desc, _wz_parser in WAZUH_SOURCE_SPECS:
         print(f"  - {_wz_display}")
     print(f"  - OCI Audit Logs (built-in)")

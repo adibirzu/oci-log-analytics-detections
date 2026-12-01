@@ -1,22 +1,4 @@
-"""
-Convert Sigma YAML detection rules to OCI Log Analytics Query Language (OCL) JSON.
-
-Supports:
-  - Field modifiers: |contains, |startswith, |endswith, |re, |contains|all
-  - Wildcard selection references: ``1 of selection*``, ``all of filter*``
-  - Complex conditions: sel1 and sel2, sel1 or sel2, not, parenthesized groups
-  - Graceful degradation for count()/timeframe conditions
-  - Stable output filenames via existing ``sigma_id`` reuse
-  - Routing browser APM rules into ``queries/apps/``
-  - STIG metadata extraction from tags
-  - MITRE ATT&CK technique mapping
-  - Integration-ready JSON output for multicloudoperations
-
-Usage:
-  python3 scripts/convert_sigma.py                # Convert all rules
-  python3 scripts/convert_sigma.py --validate     # Validate generated queries
-  python3 scripts/convert_sigma.py --stats        # Print rule statistics
-"""
+"""Convert Sigma YAML rules to OCI Log Analytics Query Language JSON."""
 
 import yaml
 import os
@@ -28,6 +10,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from query_artifacts import GENERATED_QUERY_ARTIFACT_FILENAMES  # noqa: E402
+from sigma_converter.agentic import (
+    FieldMappings, agentic_fields, agentic_metadata, agentic_source_key, agentic_sources, source_predicate,
+)
+from sigma_converter.modifiers import modifier_error, string_pattern, windash_values
 from sigma_converter.maintenance import (  # noqa: E402
     print_stats as _print_stats,
     query_syntax_issues,
@@ -64,7 +50,7 @@ def load_config():
 
     with open(config_path, 'r') as f:
         config = yaml.safe_load(f)
-    return config.get('field_mappings', {}), config.get('logsource_mappings', {})
+    return FieldMappings(config.get('field_mappings', {}), config.get('agentic_field_mappings', {})), config.get('logsource_mappings', {})
 
 
 def _strip_outer_single_quotes(value):
@@ -90,6 +76,7 @@ _STRING_TYPED_OCI_FIELDS = frozenset({
     "'HTTP Status Code'",
     "'Status Code'",
     "'Risk Score'",
+    "'Azure Result Type'",
 })
 
 
@@ -134,10 +121,11 @@ def _is_pipe_name_field(key_base, oci_field):
     return normalized_key == 'pipename' or normalized_oci == 'pipename'
 
 
-def _keyword_text_search(value):
-    """Map Sigma keyword selections to common OCI raw-message fields."""
-    escaped = _escape_like_value(value)
-    return f"('Original Log Content' like '*{escaped}*' or msg like '*{escaped}*')"
+def _keyword_text_search(value, *, sigma_escapes=False):
+    """Match Sigma keywords in raw-message fields."""
+    operator, pattern = string_pattern(value, 'contains') if sigma_escapes and isinstance(value, str) else ('like', f'*{value}*')
+    escaped = _escape_like_value(pattern)
+    return f"('Original Log Content' {operator} '{escaped}' or msg {operator} '{escaped}')"
 
 
 def _join_clauses(clauses, require_all=False):
@@ -150,9 +138,9 @@ def _join_clauses(clauses, require_all=False):
 
 
 def _modifier_tokens(modifier):
-    if not modifier:
+    if modifier is None:
         return []
-    return [token.strip().lower() for token in str(modifier).split('|') if token.strip()]
+    return [token.strip().lower() for token in modifier.split('|')]
 
 
 def _bool_modifier_value(value):
@@ -373,24 +361,24 @@ def map_field(field_name, field_map):
     return field_map.get(field_name, field_name)
 
 
-def parse_selection(selection, field_map):
+def parse_selection(selection, field_map, *, sigma_escapes=False):
     """Parse a single Sigma selection block into an OCL query fragment."""
     query_parts = []
 
     if isinstance(selection, (str, int, float)):
-        return _keyword_text_search(selection)
+        return _keyword_text_search(selection, sigma_escapes=sigma_escapes)
 
     # Selection can be a list of maps (OR of ANDs)
     if isinstance(selection, list):
         list_parts = []
         for item in selection:
-            parsed = parse_selection(item, field_map)
+            parsed = parse_selection(item, field_map, sigma_escapes=sigma_escapes)
             if parsed:
                 list_parts.append(f"({parsed})")
         return f"({' or '.join(list_parts)})" if list_parts else ""
 
     if not isinstance(selection, dict):
-        return _keyword_text_search(str(selection))
+        return _keyword_text_search(str(selection), sigma_escapes=sigma_escapes)
 
     for key, value in selection.items():
         # Handle field modifiers (e.g., field|contains, field|endswith, field|contains|all)
@@ -403,10 +391,28 @@ def parse_selection(selection, field_map):
 
         oci_field = map_field(key_base, field_map)
         tokens = _modifier_tokens(modifier)
+        if error := modifier_error(tokens):
+            raise ValueError(error)
         require_all = 'all' in tokens
-        operator = next((token for token in tokens if token != 'all'), None)
+        operator = next((token for token in tokens if token not in {'all', 'windash'}), None)
 
-        if operator == 'exists':
+        values = value if isinstance(value, list) else [value]
+        if (sigma_escapes or 'windash' in tokens) and operator in {None, 'contains', 'startswith', 'endswith'}:
+            groups = []
+            for item in values:
+                variants = windash_values(item) if 'windash' in tokens else [item]
+                clauses = []
+                for variant in variants:
+                    if isinstance(variant, str):
+                        comparison, pattern = string_pattern(variant, operator)
+                        clauses.append(f"{oci_field} {comparison} '{_escape_like_value(pattern)}'")
+                    elif variant is None:
+                        clauses.append(f"not ({oci_field} like '*')")
+                    else:
+                        clauses.append(f"{oci_field} = {_format_eq_value(oci_field, variant)}")
+                groups.append(_join_clauses(clauses))
+            query_parts.append(_join_clauses(groups, require_all))
+        elif operator == 'exists':
             clause = f"{oci_field} like '*'"
             query_parts.append(clause if _bool_modifier_value(value) else f"not ({clause})")
         elif operator in {'gt', 'gte', 'lt', 'lte'}:
@@ -487,7 +493,7 @@ def _expand_wildcard_selections(condition_str, detection):
     return wildcard_re.sub(_replace, condition_str)
 
 
-def parse_condition(condition_str, detection, field_map):
+def parse_condition(condition_str, detection, field_map, *, sigma_escapes=False):
     """Parse a Sigma condition string, replacing selection references with OCL.
 
     Handles patterns like:
@@ -519,7 +525,7 @@ def parse_condition(condition_str, detection, field_map):
         elif token in ('(', ')'):
             result_parts.append(token)
         elif token in detection and token != 'condition':
-            result_parts.append(f"({parse_selection(detection[token], field_map)})")
+            result_parts.append(f"({parse_selection(detection[token], field_map, sigma_escapes=sigma_escapes)})")
         else:
             # Skip leftover quantifier keywords from unexpanded patterns
             if lower in ('1', 'all', 'of') or (lower.isdigit()):
@@ -556,7 +562,7 @@ def extract_stig_tags(tags):
     }
 
 
-def convert_rule(rule_path, field_map, logsource_map):
+def convert_rule(rule_path, field_map, logsource_map, *, agentic=False):
     try:
         with open(rule_path, 'r') as f:
             rule = yaml.safe_load(f)
@@ -573,14 +579,23 @@ def convert_rule(rule_path, field_map, logsource_map):
     service = logsource.get('service', '')
     category = logsource.get('category', '')
 
-    raw_source_mapping = (
+    agentic = agentic or 'agentic' in Path(rule_path).parts
+    detection = rule['detection']
+    if agentic:
+        field_map = agentic_fields(field_map)
+    raw_source_mapping = logsource_map.get(agentic_source_key(logsource)) if agentic else (
         logsource_map.get(f"{product}_{category}")
         or logsource_map.get(f"{product}_{service}")
         or logsource_map.get(category)
         or logsource_map.get(product)
     )
     source_candidates = normalize_log_source_candidates(raw_source_mapping)
+    if agentic:
+        source_candidates = agentic_sources(source_candidates, detection, field_map)
     logsource_fallback = False
+    if agentic and not source_candidates:
+        print(f"WARN: {rule_path}: no compatible agentic log source", file=sys.stderr)
+        return None
     if not source_candidates:
         source_candidates = ["OCI Audit Logs"]
         logsource_key = f"{product}_{service}" if service else (f"{product}_{category}" if category else product)
@@ -588,9 +603,8 @@ def convert_rule(rule_path, field_map, logsource_map):
             print(f"WARN: No logsource mapping for '{logsource_key}' in {rule_path}, "
                   f"falling back to OCI Audit Logs", file=sys.stderr)
         logsource_fallback = True
-    source_filter = build_log_source_filter(source_candidates)
-
-    detection = rule.get('detection', {})
+    source_filter = (_join_clauses([source_predicate(source, category) for source in source_candidates])
+                     if agentic else build_log_source_filter(source_candidates))
     condition = detection.get('condition', '')
 
     # Detect aggregation conditions (count(), timeframe)
@@ -603,13 +617,15 @@ def convert_rule(rule_path, field_map, logsource_map):
             condition = 'selection'
 
     # Parse condition using the improved tokenizer
-    query_body = parse_condition(condition, detection, field_map)
+    sigma_escapes = rule.get('sigma_value_escapes') is True
+    try:
+        query_body = parse_condition(condition, detection, field_map, sigma_escapes=sigma_escapes)
+    except ValueError as exc:
+        print(f"WARN: {rule_path}: {exc}", file=sys.stderr)
+        return None
 
     full_query = source_filter
     if query_body:
-        # If query_body is just a selection name that didn't get replaced
-        if query_body in detection:
-            query_body = parse_selection(detection[query_body], field_map)
         full_query += f" and ({query_body})"
 
     # Extract STIG and MITRE metadata
@@ -635,6 +651,9 @@ def convert_rule(rule_path, field_map, logsource_map):
             "candidates": source_candidates,
         },
     }
+
+    if agentic and (binding := agentic_metadata(rule)):
+        result['agentic'] = binding
 
     # Add STIG/compliance fields only if present
     if metadata['stig_ids']:

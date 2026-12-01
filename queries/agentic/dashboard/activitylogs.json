@@ -1,0 +1,20 @@
+{
+  "title": "agentic-activitylogs",
+  "description": "Events matching agentic activitylogs detections.",
+  "query": "('Log Source' = 'Azure Activity Logs' and (('Azure Operation Name' like '*/deployments/validate/action')))",
+  "level": "informational",
+  "logsource": {
+    "product": "agentic",
+    "candidates": [
+      "Azure Activity Logs",
+      "Azure Entra ID Audit Logs",
+      "Azure Entra ID Sign-in Logs",
+      "SOC AWS CloudTrail Logs",
+      "SOC Linux Syslog Logs",
+      "SOC Load Balancer Access Logs",
+      "SOC Proxy Logs",
+      "SOC Web Application Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  }
+}

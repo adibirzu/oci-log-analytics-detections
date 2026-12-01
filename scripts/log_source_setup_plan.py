@@ -34,8 +34,8 @@ def build_dry_run_plan(*, octo_apm_only=False, application_only=False, windows_a
         lines.append(f"  1 JSON parser: {APP_PARSER_DISPLAY} ({len(field_mappings)} field maps)")
         lines.append(f"  1 log source: {APP_SOURCE_DISPLAY} ({APP_SOURCE_INTERNAL})")
         return "\n".join(lines) + "\n"
-    lines.append(f"  19 JSON parsers")
-    lines.append(f"  up to 21 log sources (SOC sources skipped when native equivalent exists):")
+    lines.append(f"  {19 + len(AGENTIC_EXTRA_SOURCES)} JSON parsers")
+    lines.append(f"  up to {21 + len(AGENTIC_EXTRA_SOURCES)} log sources (SOC sources skipped when native equivalent exists):")
     lines.append(f"    - {LINUX_SOURCE_DISPLAY} ({LINUX_SOURCE_INTERNAL})")
     lines.append(f"    - {WINDOWS_SOURCE_DISPLAY} ({WINDOWS_SOURCE_INTERNAL})")
     lines.append(f"    - {CG_SOURCE_DISPLAY} ({CG_SOURCE_INTERNAL})")
@@ -57,6 +57,8 @@ def build_dry_run_plan(*, octo_apm_only=False, application_only=False, windows_a
     lines.append(f"    - {VCN_SOURCE_DISPLAY} ({VCN_SOURCE_INTERNAL})")
     lines.append(f"    - {FW_SOURCE_DISPLAY} ({FW_SOURCE_INTERNAL})")
     lines.append(f"    - {HEALTH_SOURCE_DISPLAY} ({HEALTH_SOURCE_INTERNAL})")
+    for spec in AGENTIC_EXTRA_SOURCES:
+        lines.append(f"    - {spec.display} ({spec.internal})")
     for _wz_internal, _wz_display, _wz_desc, _wz_parser in WAZUH_SOURCE_SPECS:
         lines.append(f"    - {_wz_display} ({_wz_internal})")
     return "\n".join(lines) + "\n"

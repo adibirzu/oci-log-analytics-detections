@@ -42,4 +42,5 @@ falsepositives:
 - Unrelated software installed as /usr/local/bin/ares with orchestrator or worker
   subcommands
 level: medium
+sigma_value_escapes: true
 version: 1

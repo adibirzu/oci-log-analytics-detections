@@ -1,0 +1,40 @@
+{
+  "title": "OpenHack Out-of-Band Collector Resolved",
+  "description": "Detects a host resolving oob.openhack.com or a name under it. The OpenHack v0.x pentest agent (PyPI openhack 0.2.4)\nmints callback URLs https://oob.openhack.com/<label>-<12 hex> for blind SSRF, command injection and XXE payloads,\nand its prompt suggests nslookup $(id).oob.openhack.com, so a server that resolves this name most likely ran a\npayload the agent sent. The host running the agent also resolves it when it polls the collector.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (( ('Query Name' = 'oob.openhack.com') or ('Query Name' like '*.oob.openhack.com') ))",
+  "sigma_id": "7f31fda5-23a9-554f-9c36-584deaef6934",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1190",
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "The workstation or server that runs the OpenHack v0.x agent, when it polls the collector",
+    "Authorized tests with OpenHack against your servers"
+  ]
+}

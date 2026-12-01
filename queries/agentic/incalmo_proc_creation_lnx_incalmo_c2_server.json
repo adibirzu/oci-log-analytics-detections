@@ -1,7 +1,7 @@
 {
   "title": "Incalmo C2 Server or Its Celery Worker",
   "description": "Detects the Incalmo C2 server (incalmo/c2server/c2server.py), its Celery worker and beat (incalmo.c2server.celery.celery_worker),\nand the Metasploit RPC daemon its attacker container starts with the fixed password \"password\". The C2 server listens on\n0.0.0.0:8888 with no authentication and hands shell commands to Caldera Sandcat implants on compromised hosts.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*incalmo/c2server/c2server.py*' or 'Command Line' like '*incalmo.c2server.celery.celery_worker*')) or (('Command Line' like '*msfrpcd*' and 'Command Line' like '*-P password*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Command Line' like '*incalmo/c2server/c2server.py*' or 'Command Line' like '*incalmo.c2server.celery.celery_worker*')) or (('Command Line' like '*msfrpcd*' and 'Command Line' like '*-P password*')) ))",
   "sigma_id": "57e6a544-ed95-5bb2-9897-71920401d10e",
   "level": "high",
   "stig_category": "CAT I",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "incalmo",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Research or red team use of Incalmo in a lab",

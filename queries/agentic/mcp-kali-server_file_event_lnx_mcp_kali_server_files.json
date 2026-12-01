@@ -1,0 +1,34 @@
+{
+  "title": "MCP Kali Server Files Written",
+  "description": "Detects files of MCP Kali Server: the Metasploit resource file /tmp/mks_msf_resource.rc its API server writes before\nevery Metasploit run (inside a systemd private /tmp under the Kali package's service), and the files the Kali package\nmcp-kali-server installs (/usr/share/mcp-kali-server/, the wrapper scripts, their /etc/default files and the\nkali-server-mcp and mcp-server systemd units).\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( ('Target Filename' like '*/mks_msf_resource.rc') or ('Target Filename' like '/usr/share/mcp-kali-server/*') or (('Target Filename' like '*/usr/bin/kali-server-mcp' or 'Target Filename' like '*/etc/default/kali-server-mcp' or 'Target Filename' like '*/systemd/system/kali-server-mcp.service')) ))",
+  "sigma_id": "b8a0d660-48cf-505b-bf00-5001068dda48",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mcp-kali-server",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Kali users who installed mcp-kali-server for authorized testing or CTF work"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Sage (Mythic) Proof or Certificate File Written on a Windows Host",
+  "description": "Detects the files Sage, the AI operator for the Mythic C2 framework, has its tasks write by default: proof files\nC:\\Windows\\Temp\\sage_remote_exec_<host>_<callback>.txt and sage_ep_adjust_<slug>.txt, the CA key export\nsage_ca_export_<slug>.pfx and its _backup folder, sage_ca_dpapi_, forged and signing certificates sage_forged_cert_ and\nsage_ca_signing_, the certreq work folder %TEMP%\\sage_cert_enroll_<slug>\\, and the GPO proof sage_gpo_<slug>_whoami.txt in\nC:\\Users\\Public or in SYSVOL.\n",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') and (( (('Target Filename' like '*\\\\Windows\\\\Temp\\\\sage_remote_exec*' or 'Target Filename' like '*\\\\Windows\\\\Temp\\\\sage_ep_adjust*' or 'Target Filename' like '*\\\\Windows\\\\Temp\\\\sage_ca_export_*' or 'Target Filename' like '*\\\\Windows\\\\Temp\\\\sage_ca_dpapi_*' or 'Target Filename' like '*\\\\Windows\\\\Temp\\\\sage_forged_cert_*' or 'Target Filename' like '*\\\\Windows\\\\Temp\\\\sage_ca_signing_*' or 'Target Filename' like '*\\\\sage_cert_enroll_*')) or ('Target Filename' like '*\\\\sage_gpo_*' and 'Target Filename' like '*_whoami.txt') ))",
+  "sigma_id": "fb757105-982f-50dc-b1cf-29e3f6730954",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1047",
+    "attack.credential-access",
+    "attack.t1649"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1047",
+      "T1649"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "sage-mythic",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized red-team engagements run with Sage in Mythic"
+  ]
+}

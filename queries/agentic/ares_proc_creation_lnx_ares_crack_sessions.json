@@ -1,7 +1,7 @@
 {
   "title": "Ares Hashcat or John Session Name",
   "description": "Detects the cracker role of Ares (dreadnode/ares). Every hashcat job runs as nice -n <adj> hashcat ... --session\nares-hc-<pid>-<seq> --restore-disable --potfile-disable, and every John job with --session=ares-jtr-<pid>-<seq>\n(ares-tools/src/cracker.rs:18-30,100-108,854,1073).\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*--session ares-hc-*' or 'Command Line' like '*--session=ares-hc-*' or 'Command Line' like '*--session=ares-jtr-*' or 'Command Line' like '*--session ares-jtr-*')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and ((('Command Line' like '*--session ares-hc-*' or 'Command Line' like '*--session=ares-hc-*' or 'Command Line' like '*--session=ares-jtr-*' or 'Command Line' like '*--session ares-jtr-*')))",
   "sigma_id": "aaf24266-6bdd-5d9d-9df3-aa25f4747675",
   "level": "medium",
   "stig_category": "CAT II",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "ares",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized Ares operations"

@@ -1,0 +1,39 @@
+{
+  "title": "ARTEX Placeholder Probe Paths",
+  "description": "Detects the placeholder paths ARTEX agents request to learn how a site answers a missing resource,\nright before a burst of guesses. These names have no legitimate caller.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('URI Path' like '*/zzz-nonexistent-xyz123*' or 'URI Path' like '*zzz_nonexistent_abc.txt*' or 'URI Path' like '*Notexist-xyz*')))",
+  "sigma_id": "a3f72892-cf08-5127-acdd-8734b1e8a83b",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Unknown"
+  ]
+}

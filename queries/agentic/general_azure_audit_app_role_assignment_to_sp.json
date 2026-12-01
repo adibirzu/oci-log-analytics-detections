@@ -1,0 +1,34 @@
+{
+  "title": "App Role or Directory Role Assigned to a Service Principal",
+  "description": "Detects an app role or directory role assigned to a service principal. ARTEX agents in the\nStorm-0940 campaign had compromised applications grant themselves roles. Investigate when the\ninitiator is the same service principal that receives the role.\n",
+  "query": "'Log Source' = 'Azure Entra ID Audit Logs' and ((('Azure Audit Message' = 'Add app role assignment to service principal' or 'Azure Audit Message' = 'Add member to role')))",
+  "sigma_id": "59f151fc-fee8-523a-9c2d-bbae3a0673f3",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.privilege-escalation",
+    "attack.t1098.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "privilege-escalation"
+    ],
+    "techniques": [
+      "T1098.003"
+    ]
+  },
+  "logsource": {
+    "product": "azure",
+    "service": "auditlogs",
+    "candidates": [
+      "Azure Entra ID Audit Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "auditlogs"
+  },
+  "falsepositives": [
+    "Administrators granting application permissions"
+  ]
+}

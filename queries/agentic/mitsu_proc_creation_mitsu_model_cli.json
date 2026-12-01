@@ -1,0 +1,39 @@
+{
+  "title": "Codex or Claude Code CLI Started by Mitsu",
+  "description": "Detects the Codex CLI or the Claude Code CLI started by Mitsu, an AI pentest agent, as its model provider. For\nevery turn Mitsu starts a loopback MCP server and passes it on the command line: codex exec with\n--config mcp_servers.mitsu.url=\"http://127.0.0.1:<port>/<token>/mcp\", or claude -p with\n--mcp-config {\"mcpServers\":{\"mitsu\":{\"type\":\"http\",\"url\":\"http://127.0.0.1:<port>/<token>/mcp\"}}} and\n--allowedTools mcp__mitsu__<tool>. Mitsu's system prompt (\"You are Mitsu: the operator's ...\") is in the same\ncommand line (developer_instructions for Codex, --system-prompt for Claude Code), and the connection check sends\n\"Reply exactly MITSU_OK.\". The MCP server exposes Mitsu's shell tool and its Red Team Armory tools to the model.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*mcp_servers.mitsu.url=*') or (('Command Line' like '*\"mcpServers\":{\"mitsu\":{\"type\":\"http\"*' or 'Command Line' like '*mcp__mitsu__intel_upsert_asset*')) or (('Command Line' like '*You are Mitsu: the operator*' or 'Command Line' like '*You are Mitsu, a security assessment assistant.*' or 'Command Line' like '*Reply exactly MITSU_OK*')) ))",
+  "sigma_id": "7059401f-52f3-55c9-9283-6b2d2c770648",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.resource-development",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mitsu",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with Mitsu"
+  ]
+}

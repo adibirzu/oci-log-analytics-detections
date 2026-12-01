@@ -1,0 +1,39 @@
+{
+  "title": "MCP Kali Server API Server or MCP Client Started",
+  "description": "Detects MCP Kali Server (Wh0am123/MCP-Kali-Server) starting on a host: the Kali package's wrapper scripts\n/usr/bin/kali-server-mcp (the API server) and /usr/bin/mcp-server (the MCP client), Python running the files the\npackage installs in /usr/share/mcp-kali-server/, a process of the package's system user _mcp-kali, or a git checkout's\nclient.py pointed at an API server on port 5000. The API server runs any command it is sent, with no authentication.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Command Line' like '*/usr/bin/kali-server-mcp*' or 'Command Line' like '*/usr/share/mcp-kali-server/*')) or ('Current Directory' like '/usr/share/mcp-kali-server*' and ('Command Line' like '*server.py*' or 'Command Line' like '*client.py*')) or (User = '_mcp-kali') or (('Command Line' like '*client.py*' and 'Command Line' like '*--server http*' and 'Command Line' like '*:5000*')) ))",
+  "sigma_id": "007a41b4-3da4-5e66-909c-c458ddd16746",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mcp-kali-server",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Kali users who installed mcp-kali-server for authorized testing or CTF work",
+    "Other projects that name their MCP client client.py and use port 5000"
+  ]
+}

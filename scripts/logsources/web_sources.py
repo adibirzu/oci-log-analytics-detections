@@ -57,6 +57,9 @@ WAF_EXAMPLE = {
     "wafPolicy": "seven-kingdoms-portal-waf",
     "fingerprint": "abc123def456",
     "hostname": "sevenkingdoms.example.com",
+    "requestHost": "sevenkingdoms.example.com",
+    "referer": "https://example.org/",
+    "requestHeaders": "Accept: application/json",
     "msg": "WAF BLOCK: SQL Injection attempt in /vulnerable/search",
 }
 
@@ -163,6 +166,11 @@ WEBAPP_FIELD_MAPPINGS = [
     ("Content Type",         "$.contentType",       19),
     ("User",                 "$.user",              20),
     ("Trace ID",             "$.traceId",           21),
+]
+WEBAPP_AGENTIC_FIELD_MAPPINGS = [
+    ("HTTP Request Host",   "$.requestHost",        22),
+    ("Referrer",            "$.referer",            23),
+    ("Request Headers",     "$.requestHeaders",     24),
 ]
 WEBAPP_EXAMPLE = {
     "timestamp": "2026-02-15T14:30:00.000Z",

@@ -1,0 +1,39 @@
+{
+  "title": "ARTEX OAuth Callback Probe",
+  "description": "Detects the fixed invalid code and state values ARTEX sends to OAuth callback routes while mapping\nan application.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (('Query String' like '*code=AAAA&state=notvalidb64!!*'))",
+  "sigma_id": "8b1108e8-89db-53a6-a4e6-0486b5d4fd7d",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Unknown"
+  ]
+}

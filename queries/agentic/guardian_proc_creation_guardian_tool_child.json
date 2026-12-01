@@ -1,7 +1,7 @@
 {
   "title": "Scanner Started Directly by Guardian",
   "description": "Detects a scanner or attack tool started directly by the Python process of Guardian (zakirkun/guardian-cli), an\nAI pentest CLI. Each tool wrapper builds an argument list and starts it with asyncio.create_subprocess_exec, with\nno shell, so the tool's parent is Guardian itself. Defaults include \"nmap -sV -sC -T4 -oX - <target>\",\n\"nuclei -u <url> -jsonl ... -silent -rate-limit ...\", \"httpx -json ...\", \"ffuf -u <url>/FUZZ -w <list> -json ...\n-s\" and \"sqlmap -u <url> --batch --parse-errors ... --random-agent\". prompt_fuzz, zap_api, burp_api and mobsf\nstart curl.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Process Name' like '*/nmap' or 'Process Name' like '*/masscan' or 'Process Name' like '*/httpx' or 'Process Name' like '*/subfinder' or 'Process Name' like '*/amass' or 'Process Name' like '*/nuclei' or 'Process Name' like '*/nikto' or 'Process Name' like '*/sqlmap' or 'Process Name' like '*/ffuf' or 'Process Name' like '*/gobuster' or 'Process Name' like '*/wpscan' or 'Process Name' like '*/whatweb' or 'Process Name' like '*/wafw00f' or 'Process Name' like '*/arjun' or 'Process Name' like '*/xsstrike' or 'Process Name' like '*/cmseek' or 'Process Name' like '*/dnsrecon' or 'Process Name' like '*/testssl' or 'Process Name' like '*/testssl.sh' or 'Process Name' like '*/sslyze' or 'Process Name' like '*/kerbrute' or 'Process Name' like '*/crackmapexec' or 'Process Name' like '*/nxc' or 'Process Name' like '*/theHarvester' or 'Process Name' like '*/schemathesis' or 'Process Name' like '*/curl')) and (('Parent Command Line' like '* -m cli.main *' or 'Parent Command Line' like '*/bin/guardian *')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Process Name' like '*/nmap' or 'Process Name' like '*/masscan' or 'Process Name' like '*/httpx' or 'Process Name' like '*/subfinder' or 'Process Name' like '*/amass' or 'Process Name' like '*/nuclei' or 'Process Name' like '*/nikto' or 'Process Name' like '*/sqlmap' or 'Process Name' like '*/ffuf' or 'Process Name' like '*/gobuster' or 'Process Name' like '*/wpscan' or 'Process Name' like '*/whatweb' or 'Process Name' like '*/wafw00f' or 'Process Name' like '*/arjun' or 'Process Name' like '*/xsstrike' or 'Process Name' like '*/cmseek' or 'Process Name' like '*/dnsrecon' or 'Process Name' like '*/testssl' or 'Process Name' like '*/testssl.sh' or 'Process Name' like '*/sslyze' or 'Process Name' like '*/kerbrute' or 'Process Name' like '*/crackmapexec' or 'Process Name' like '*/nxc' or 'Process Name' like '*/theHarvester' or 'Process Name' like '*/schemathesis' or 'Process Name' like '*/curl')) and (('Parent Command Line' like '* -m cli.main *' or 'Parent Command Line' like '*/bin/guardian *')) ))",
   "sigma_id": "5a1d3506-981e-5827-99c9-f33b28810c6c",
   "level": "medium",
   "stig_category": "CAT II",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "guardian",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized tests with Guardian",

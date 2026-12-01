@@ -40,4 +40,5 @@ falsepositives:
 - Researchers running hackingBuddyGPT in local shell mode on purpose
 - Other tmux automation that frames commands with the same marker words
 level: medium
+sigma_value_escapes: true
 version: 1

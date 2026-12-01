@@ -47,7 +47,7 @@ def _sha256_canonical(value: object) -> str:
 
 
 def _query_surface(rel_to_queries: Path) -> str:
-    if len(rel_to_queries.parts) > 1 and rel_to_queries.parts[0] in {"apps", "hunting", "sentinel"}:
+    if len(rel_to_queries.parts) > 1 and rel_to_queries.parts[0] in {"agentic", "apps", "hunting", "sentinel"}:
         return rel_to_queries.parts[0]
     return "base"
 

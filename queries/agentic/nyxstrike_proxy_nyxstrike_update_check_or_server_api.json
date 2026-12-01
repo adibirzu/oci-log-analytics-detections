@@ -1,0 +1,35 @@
+{
+  "title": "NyxStrike Update Check or Server API Requested Through a Proxy",
+  "description": "Detects the NyxStrike server's version check at start-up, a GET of\nraw.githubusercontent.com/CommonHuman-Lab/nyxstrike/master/config.py, and a browser or script using a remote\nNyxStrike server on port 8888: its dashboard data endpoint /web-dashboard and the AI session endpoints\n/api/intelligence/ai-<recon|profiling|vuln|osint|followup>-session.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('Request URL' like '*raw.githubusercontent.com/CommonHuman-Lab/nyxstrike/*') or (('Request URL' like '*:8888/web-dashboard*' or 'Request URL' like '*:8888/api/intelligence/ai-recon-session*' or 'Request URL' like '*:8888/api/intelligence/ai-vuln-session*' or 'Request URL' like '*:8888/api/intelligence/ai-osint-session*' or 'Request URL' like '*:8888/api/intelligence/ai-profiling-session*' or 'Request URL' like '*:8888/api/intelligence/ai-followup-session*')) ))",
+  "sigma_id": "d152dfea-0dba-5e37-a6e4-4b1cc8f1cc42",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "nyxstrike",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Developers reading the NyxStrike repository through raw.githubusercontent.com",
+    "Authorized tests with NyxStrike"
+  ]
+}

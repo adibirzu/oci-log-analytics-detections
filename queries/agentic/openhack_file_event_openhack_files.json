@@ -1,0 +1,36 @@
+{
+  "title": "OpenHack Workspace, Temporary or Evidence Files Written",
+  "description": "Detects files OpenHack (openhackai/OpenHack) writes. Both versions use ~/.openhack: v2 keeps settings.json,\ncredentials.json (API keys in plain text), dashboard-<port>.json and .log, and projects/<hash>/scans/<id>.json\nreports with source evidence and findings; v0.x keeps config, auth.json (ChatGPT OAuth tokens), scans/ and\ncheckpoints/. v2 also writes <tmp>/openhack-subscription-* and <tmp>/openhack-login-* folders for its Claude Code\nand Codex children, and v0.x writes .openhack-evidence/ and .openhack-sandbox-override-*.yml into the folder it\ntests.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.openhack/*' or 'Target Filename' like '*\\\\.openhack\\\\*')) or (('Target Filename' like '*/openhack-subscription-*' or 'Target Filename' like '*/openhack-login-*' or 'Target Filename' like '*\\\\openhack-subscription-*' or 'Target Filename' like '*\\\\openhack-login-*')) or (('Target Filename' like '*/.openhack-evidence/*' or 'Target Filename' like '*.openhack-sandbox-override-*')) ))",
+  "sigma_id": "8ea1c520-4655-5cd8-9c00-8353bd6a6e9f",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Developers and security teams running OpenHack",
+    "Another program that uses a folder named .openhack"
+  ]
+}

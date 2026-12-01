@@ -1,0 +1,35 @@
+{
+  "title": "Mitsu Local SearXNG Container",
+  "description": "Detects the Docker commands Mitsu runs when the operator turns on its managed SearXNG search engine: docker volume\ncreate mitsu-searxng-config, a helper container that writes settings.yml into that volume, and docker run --detach\n--name mitsu-searxng-<port> --publish 127.0.0.1:<port>:8080 with ghcr.io/searxng/searxng:latest (8888 is the\nport the setup dialog offers). Later sessions run docker start mitsu-searxng-<port>. When the user has just been\nadded to the docker group, Mitsu wraps the command in sg docker -c, which this rule also sees.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*mitsu-searxng-config*' or 'Command Line' like '*--name mitsu-searxng-*' or 'Command Line' like '*start mitsu-searxng-*')))",
+  "sigma_id": "319cdede-e39a-5f0d-8581-51ffe6ef432b",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1593.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1593.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mitsu",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Mitsu used for authorized work"
+  ]
+}

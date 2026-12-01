@@ -1,0 +1,35 @@
+{
+  "title": "RedAmon Ownership Check Lookup",
+  "description": "Detects a DNS lookup for _redamon-verify.<domain>, the TXT record RedAmon reads when a project turns on ownership\nverification. On your resolver it means a host of yours runs RedAmon. On the name servers of your own domain it\nmeans someone set up a RedAmon project for that domain.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (('Query Name' like '_redamon-verify.*'))",
+  "sigma_id": "6eacd941-72ba-5db7-b745-816079cf5127",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1590.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1590.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "redamon",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with RedAmon"
+  ]
+}

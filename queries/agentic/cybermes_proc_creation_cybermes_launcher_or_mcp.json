@@ -1,0 +1,40 @@
+{
+  "title": "Cybermes Launcher, MCP Server or Go Tools Started",
+  "description": "Detects Cybermes, a Hermes Agent based AI pentest framework (Zyrexnn/Cybermes at 149b9a66), on a host. The ./cybermes\nwrapper (cybermes.bat, cybermes.ps1 on Windows) sets HERMES_HOME to the clone's .hermes folder and execs Hermes; the\nDocker image installs Hermes in /opt/hermes-venv and runs \"hermes gateway run\" (Telegram control) in container\ncybermes-agent. The Go MCP server cybermes-mcp is started by AI clients through \"npx -y cybermes-mcp@latest\" and\ncached as ~/.cybermes/bin/cybermes-mcp-v<version>-<os>-<arch>. smart_pipe and search_knowledge are Cybermes' own Go\ncommand-line tools. The Hermes rules (frameworks/hermes) cover Hermes itself.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/cybermes-mcp' or 'Process Name' like '*\\\\cybermes-mcp.exe' or 'Process Name' like '*/smart_pipe' or 'Process Name' like '*/search_knowledge')) or (('Command Line' like '*cybermes-mcp@latest*' or 'Command Line' like '*/.cybermes/bin/cybermes-mcp-v*' or 'Command Line' like '*\\\\.cybermes\\\\bin\\\\cybermes-mcp-v*' or 'Command Line' like '*cybermes-mcp.js*')) or (('Command Line' like '*./cybermes *' or 'Command Line' like '*/cybermes gateway run*' or 'Command Line' like '*cybermes.bat*' or 'Command Line' like '*cybermes.ps1*' or 'Command Line' like '*/opt/hermes-venv/bin/hermes*')) ))",
+  "sigma_id": "24f3b9c4-c536-5d53-a9e1-41fd1cdec3f9",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1059",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cybermes",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized security testers who run Cybermes",
+    "Unrelated scripts or binaries named smart_pipe or search_knowledge"
+  ]
+}

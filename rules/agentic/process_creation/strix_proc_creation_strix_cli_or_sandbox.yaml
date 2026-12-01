@@ -1,0 +1,38 @@
+title: Strix AI Pentest Agent CLI or Sandbox
+id: f15a6887-4f5c-590b-bfe3-829a57781f3b
+status: experimental
+description: 'Detects the Strix CLI starting a scan, the strix-agent package being
+  installed, the ghcr.io/usestrix/strix-sandbox
+
+  container being run, or the Caido proxy the sandbox starts with guest access.
+
+  '
+references:
+- https://github.com/usestrix/strix
+- https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/strix/sigma/process_creation/proc_creation_strix_cli_or_sandbox.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-21
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+detection:
+  selection_cli:
+    CommandLine|re: (^|[/\\\s])strix(\.exe)?["']?\s(.*\s)?(--target|-t|--target-list|--scan-mode|--resume)[\s=]
+  selection_install:
+    CommandLine|re: ((pip|pip3|pipx)\s+install|uv\s+(tool\s+install|tool\s+run|pip\s+install)|uvx)\s(.*\s)?[\"']?strix-agent
+  selection_sandbox:
+    CommandLine|contains: usestrix/strix-sandbox
+  selection_caido:
+    CommandLine|contains|all:
+    - caido-cli
+    - --allow-guests
+  condition: 1 of selection_*
+falsepositives:
+- Authorized tests with Strix
+level: medium
+sigma_value_escapes: true
+version: 1

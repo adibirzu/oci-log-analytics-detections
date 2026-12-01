@@ -1,0 +1,39 @@
+{
+  "title": "ARIA-X Agent User Agent or Console API Use in Proxy Logs",
+  "description": "Detects ARIA-X (01NGVI-QINGYI/ARIA-X at 015e197) through a forward proxy: its user agent ARIA-X/<version>\n(authorized security research) on target requests and on the web_search tool's DuckDuckGo queries\n(https://html.duckduckgo.com/html/?q=..., visible with TLS inspection), and a browser or script driving an ARIA-X\nconsole: POST /api/projects/p_<12 hex>/runs (start a run) and /hints, POST /api/runs/run_<12 hex>/stop, and the\nreport and export downloads /api/report/run_<12 hex> and /api/export/p_<12 hex>. The console listens on port 8787 and\nhas no authentication unless ARIA_X_AUTH_TOKEN is set.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('User Agent' like 'ARIA-X/*' and 'User Agent' like '*(authorized security research)*') or ('Request URL' like '*/api/projects/p_*' and ('Request URL' like '*/runs' or 'Request URL' like '*/hints')) or ('Request URL' like '*/api/runs/run_*' and 'Request URL' like '*/stop') or (('Request URL' like '*/api/report/run_*' or 'Request URL' like '*/api/export/p_*')) ))",
+  "sigma_id": "11e72447-cb7d-50ee-95f1-6d45b8caab08",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "aria-x",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Agreed ARIA-X assessments run from your network",
+    "Other applications with project ids that start p_ and a /runs endpoint"
+  ]
+}

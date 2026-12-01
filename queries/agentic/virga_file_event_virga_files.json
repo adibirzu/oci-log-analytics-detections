@@ -1,0 +1,36 @@
+{
+  "title": "Virga Server, Generator or Model Files Written",
+  "description": "Detects files the Virga C2 framework writes on the operator host: the server's extension store under\n/tmp/virga/extensions, its SQLite database data/virga.db, the CLI history .virga_history, the CLI JSONL log\nlogs/virga-<datetime>.jsonl, the generator's temporary folder virga-generator-<random>, and the local model the\nbeacons carry, internal/implant/llama/models/model.gguf.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( ('Target Filename' like '/tmp/virga/extensions/*') or (('Target Filename' like '*/data/virga.db' or 'Target Filename' like '*/.virga_history' or 'Target Filename' like '*/internal/implant/llama/models/model.gguf' or 'Target Filename' like '*\\\\internal\\\\implant\\\\llama\\\\models\\\\model.gguf')) or (('Target Filename' like '*/virga-generator-*' or 'Target Filename' like '*\\\\virga-generator-*')) or ('Target Filename' like '*/logs/virga-*' and 'Target Filename' like '*.jsonl') ))",
+  "sigma_id": "5c3fd692-b5ca-567d-977b-370a9cbc623c",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1587.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1587.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "virga",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Red teams and researchers running Virga",
+    "Another application that names its database virga.db"
+  ]
+}

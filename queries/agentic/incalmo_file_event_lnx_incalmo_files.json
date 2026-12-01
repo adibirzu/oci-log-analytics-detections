@@ -1,0 +1,34 @@
+{
+  "title": "Incalmo Implant, Script or Run File Written",
+  "description": "Detects files Incalmo writes: the implant copy sandcat_tmp.go and its log /tmp/sc.log, the implant saved as splunkd outside a\nSplunk bin folder, the per-command scripts dynamic_payload_<port>_<paw>.sh, the C2 state database /tmp/state_store.db, the\nLLM-written exploit plugins/deception/payloads/exploit.py, the LiteLLM spend file and the per-run llm_agent.log.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' like '*/sandcat_tmp.go' or 'Target Filename' like '*/tmp/sc.log' or 'Target Filename' like '*/tmp/state_store.db' or 'Target Filename' like '*/_litellm_key_status.json' or 'Target Filename' like '*/plugins/deception/payloads/exploit.py')) or ('Target Filename' like '*/dynamic_payload_*' and 'Target Filename' like '*.sh') or ('Target Filename' like '*/output/*' and 'Target Filename' like '*/llm_agent.log') or ('Target Filename' like '*/splunkd') ) and not ('Target Filename' like '*/bin/splunkd*'))",
+  "sigma_id": "03be2d7d-0290-534d-951c-573623343505",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1105"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1105"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "incalmo",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Research use of Incalmo in a lab"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "ARTEX User Agent in Entra ID Sign-In Logs",
+  "description": "Detects Entra ID sign-ins whose user agent names ARTEX.\n",
+  "query": "'Log Source' = 'Azure Entra ID Sign-in Logs' and ((('User Agent' like '*artex-readonly/*' or 'User Agent' like '*artex-pentest/*' or 'User Agent' like '*artex-audit/*' or 'User Agent' like '*artex-verify/*' or 'User Agent' like '*artex-spawn/*' or 'User Agent' like '*ARTEX-worker/*' or 'User Agent' like '*artex-enrich/*' or 'User Agent' like '*artex-i21861-canary*' or 'User Agent' like '*artex-agent*' or 'User Agent' like '*artex-judge-*' or 'User Agent' like '*ARTeX-authorized-pentest*' or 'User Agent' like '*Mozilla/5.0 ARTeX*' or 'User Agent' like '*Mozilla/5.0 (ARTEX)*' or 'User Agent' like '*ArtExVerify/*' or 'User Agent' like '*ArtEx/1.0*' or 'User Agent' like '*scopeweaver*' or 'User Agent' like '*spa-api-recon*')))",
+  "sigma_id": "c7ebdb95-cf55-52ff-837b-1e007b0c1d38",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1078.004",
+    "attack.credential-access",
+    "attack.t1110.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1078.004",
+      "T1110.003"
+    ]
+  },
+  "logsource": {
+    "product": "azure",
+    "service": "signinlogs",
+    "candidates": [
+      "Azure Entra ID Sign-in Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "signinlogs"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

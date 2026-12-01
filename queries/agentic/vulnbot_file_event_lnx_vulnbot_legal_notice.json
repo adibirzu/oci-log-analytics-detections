@@ -1,0 +1,35 @@
+{
+  "title": "VulnBot Login Notice File Created",
+  "description": "Detects /etc/legal being created, which VulnBot does with sudo touch /etc/legal each time it opens its SSH shell on\nthe Kali host it drives, next to touch ~/.hushlogin and the removal of /etc/motd and /etc/update-motd.d/*\n(actions/remote_shell.py:95-103 at 9a12effa). On Kali and other non-Ubuntu hosts nothing else normally creates it.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (('Target Filename' = '/etc/legal') and not ('Process Name' like '*/dpkg'))",
+  "sigma_id": "706dfee1-a13f-5161-bbc1-0b5177d1b882",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "vulnbot",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Ubuntu base-files package scripts not run by dpkg itself",
+    "Authorized tests with VulnBot"
+  ]
+}

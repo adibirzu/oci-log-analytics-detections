@@ -1,7 +1,7 @@
 {
   "title": "Sage (Mythic) Remote Execution Through a SageExec Scheduled Task",
   "description": "Detects the scheduled-task fallback Sage, the AI operator for the Mythic C2 framework, uses to run a command on another\nhost: \"schtasks.exe /Create /S <host> /RU SYSTEM /SC ONCE /ST 23:59 /TN \"SageExec_<suffix>\" /TR ... /F\", then /Run and /Delete\nfor the same task name, before reading the proof file back over C$.\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( ('Process Name' like '*\\\\schtasks.exe' and 'Command Line' like '*SageExec_*') or (('Parent Command Line' like '*schtasks.exe /Create /S *' and 'Parent Command Line' like '*SageExec_*')) ))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (( ('Process Name' like '*\\\\schtasks.exe' and 'Command Line' like '*SageExec_*') or (('Parent Command Line' like '*schtasks.exe /Create /S *' and 'Parent Command Line' like '*SageExec_*')) ))",
   "sigma_id": "3887f0a9-6fca-560e-808a-a3dd393d3923",
   "level": "high",
   "stig_category": "CAT I",
@@ -25,10 +25,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "sage-mythic",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized red-team engagements run with Sage in Mythic"

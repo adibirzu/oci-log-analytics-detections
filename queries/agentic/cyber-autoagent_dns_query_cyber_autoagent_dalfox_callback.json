@@ -1,0 +1,35 @@
+{
+  "title": "Cyber-AutoAgent Dalfox Blind XSS Callback DNS Query",
+  "description": "Detects lookups of dalfox-xss-test.com, the blind XSS callback Cyber-AutoAgent's general module gives dalfox. A\nlookup from a browser or server you own means a stored payload ran there.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (((('Query Name' = 'dalfox-xss-test.com') or ('Query Name' like '*.dalfox-xss-test.com'))))",
+  "sigma_id": "4f00c370-3800-5551-81ed-ff487e16c2bb",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access"
+    ],
+    "techniques": [
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-autoagent",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with Cyber-AutoAgent"
+  ]
+}

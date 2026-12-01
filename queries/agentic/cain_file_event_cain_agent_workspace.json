@@ -1,0 +1,36 @@
+{
+  "title": "Cain Workspace Stage Files Written",
+  "description": "Detects the stage files a Cain run writes into its workspace (./workspace by default, /workspaces/cain in its\nDocker image): recon/recon-output.txt (the model's recon answer after redaction), recon/gate.json (always written,\n{\"recon_gate\": \"off\"} unless --coverage-gate), test/test-output.txt and test/gate-skipped.txt\n(src/cain_agent/handlers.py:65-74,256-261,370,408,541,613 at 2e3f4f1c). The report files are written through a\ntemporary file and a rename, so they are left to the hunt and the YARA rule.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and ((('Target Filename' like '*/recon/recon-output.txt' or 'Target Filename' like '*\\\\recon\\\\recon-output.txt' or 'Target Filename' like '*/test/test-output.txt' or 'Target Filename' like '*\\\\test\\\\test-output.txt' or 'Target Filename' like '*/test/gate-skipped.txt' or 'Target Filename' like '*\\\\test\\\\gate-skipped.txt')))",
+  "sigma_id": "de9463da-7ec1-544d-9f74-3cc10d85cfa2",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cain",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests and research with Cain",
+    "Other tools that use the same recon/ and test/ file names"
+  ]
+}

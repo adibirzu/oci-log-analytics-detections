@@ -1,0 +1,38 @@
+{
+  "title": "Command Run by the KaliGPT Agent",
+  "description": "Detects a program started by KaliGPT's execute_generic_linux_command tool. The model passes one command string;\nKaliGPT splits it on spaces and starts the program directly with subprocess.Popen, without a shell, so the child's\nparent is the Python provider process (python3 -m agents.gemini, agents.ollama, agents.openrouter, agents.chatgpt\nor agents.litellm) and its working folder is /opt/KaliGPT. The system prompt asks for curl one-liners, gau,\nwaybackurls and nmap. Every command the model chooses runs without approval.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and ((('Parent Command Line' like '* -m agents.gemini*' or 'Parent Command Line' like '* -m agents.ollama*' or 'Parent Command Line' like '* -m agents.openrouter*' or 'Parent Command Line' like '* -m agents.chatgpt*' or 'Parent Command Line' like '* -m agents.litellm*')) and ('Current Directory' like '*/KaliGPT*'))",
+  "sigma_id": "00c313a4-6e2b-5975-824f-35700f7b6cf1",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "kaligpt",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with KaliGPT"
+  ]
+}

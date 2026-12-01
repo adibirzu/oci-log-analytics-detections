@@ -1,0 +1,36 @@
+{
+  "title": "Pensar Apex Install, Update Check or Model Gateway",
+  "description": "Detects a host fetching the Pensar Apex installer or npm package, its update check\n(https://registry.npmjs.org/@pensar/apex/latest, src/core/installation/index.ts:35), or the Pensar model gateway\ngateway.pensar.dev, which Apex uses when the operator signs in to Pensar Console\n(src/core/api/constants.ts:2, src/core/ai/providers/pensar.ts:255). Over HTTPS the path is visible only with TLS\ninspection; the host name is in CONNECT and SNI logs.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('Request URL' like '*/@pensar/apex*' or 'Request URL' like '*/@pensar%2fapex*' or 'Request URL' like '*pensarai.com/install.sh*' or 'Request URL' like '*pensarai.com/apex.ps1*')) or ('HTTP Request Host' = 'gateway.pensar.dev') ))",
+  "sigma_id": "d032640f-cb72-5b6d-8d1a-7aa4b4ec2055",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "apex",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Developers and security teams that use Pensar Apex or Pensar Console"
+  ]
+}

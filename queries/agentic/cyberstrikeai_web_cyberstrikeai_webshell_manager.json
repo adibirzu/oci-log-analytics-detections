@@ -1,0 +1,35 @@
+{
+  "title": "CyberStrikeAI Webshell Manager User Agent or OS Probe in Web Logs",
+  "description": "Detects requests from CyberStrikeAI's webshell manager to a planted webshell: its hard-coded user agent, or the\n\"echo :OSPROBE_%OS%:END\" command it sends in the cmd parameter (visible in GET mode).\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like '*CyberStrikeAI-WebShell/*') or (('Query String' like '*OSPROBE_*' or 'Query String' like '*OSPROBE%5F*')) ))",
+  "sigma_id": "b7dfb449-f158-50ef-bedf-fda0cfd8cb79",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.persistence",
+    "attack.t1505.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "persistence"
+    ],
+    "techniques": [
+      "T1505.003"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyberstrikeai",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with CyberStrikeAI"
+  ]
+}

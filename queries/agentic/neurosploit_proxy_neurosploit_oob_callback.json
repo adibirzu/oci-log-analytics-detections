@@ -1,0 +1,38 @@
+{
+  "title": "NeuroSploit Out-of-Band Callback in Proxy Logs",
+  "description": "Detects a server fetching a host name whose first label starts with neurosploit. NeuroSploit's out-of-band payloads\n(blind SSRF, XXE, command injection, JNDI) point at <token>.<operator domain>, and every token starts with\nneurosploit (neurosploit<kind><hex> from the code, and the prompt tells the agents to keep that prefix). A match means\na payload ran on the server that made the request. neurosploitai.github.io is the project's documentation site.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (('HTTP Request Host' like 'neurosploit*') and not ('HTTP Request Host' like 'neurosploitai.*'))",
+  "sigma_id": "dba52ebb-fd29-5944-bacc-dbe86084082a",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1190",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with NeuroSploit"
+  ]
+}

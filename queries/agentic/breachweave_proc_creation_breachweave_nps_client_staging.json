@@ -1,0 +1,41 @@
+{
+  "title": "BreachWeave Playbook NPS Client Staged on a Host",
+  "description": "Detects the NPS client (npc) hand-off that BreachWeave's shipped skills (redis-webroot-rce, intranet-pentest,\nknown-product-exploit, remote-cmd-execution) tell the solver to run on a compromised host: certutil or curl/wget\nfetching npc from the operator's bridge under /files/nps/npc_ (port 44944 in the skills), and npc started with\n-server=<bridge>:<port> -vkey=auto through wmic process call create, setsid, nohup or a scheduled task named\n\"Windows Update\". The vkey value \"auto\" and the /files/nps/ path are the skills' literals.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*/files/nps/npc_*') or (('Command Line' like '*-server=*' and 'Command Line' like '*-vkey=auto*')) ))",
+  "sigma_id": "ace68a85-41c0-58ab-a183-807781a45748",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1105",
+    "attack.t1572",
+    "attack.execution",
+    "attack.t1047"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "execution"
+    ],
+    "techniques": [
+      "T1105",
+      "T1572",
+      "T1047"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "breachweave",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Administrators who run the NPS client with the literal vkey \"auto\" (NPS clients normally pass a per-client key)"
+  ]
+}

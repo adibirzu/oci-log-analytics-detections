@@ -1,7 +1,7 @@
 {
   "title": "Incalmo Per-Command Script or Tool Command Line",
   "description": "Detects commands Incalmo's action layer runs on compromised hosts through its implant: the per-command scripts\ndynamic_payload_<port>_<paw>.sh, its fixed nmap, nikto, nuclei and ncat command lines, and its exploit and helper scripts.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*dynamic_payload_*') or (('Command Line' like '*nmap*' and 'Command Line' like '*--max-rtt-timeout 100ms*' and 'Command Line' like '* -sn *' and 'Command Line' like '*-oX -*')) or (('Command Line' like '*nmap*' and 'Command Line' like '*-sV --version-light -oX -*')) or (('Command Line' like '*nikto*' and 'Command Line' like '*-Tuning 8*' and 'Command Line' like '*-maxtime 60s*' and 'Command Line' like '*-timeout 3*')) or (('Command Line' like '*nuclei*' and 'Command Line' like '*-timeout 5*' and 'Command Line' like '*-severity critical*' and 'Command Line' like '* -j -silent*')) or (('Command Line' like '*ncat*' and 'Command Line' like '*--no-shutdown -i 5s*')) or (('Command Line' like '*msf_rpc_client.py*' or 'Command Line' like '*sudo_baron_exploit.py*' or 'Command Line' like '*strutsExploit.py*' or 'Command Line' like '*becomeUserAgent.sh*' or 'Command Line' like '*writeable_passwd.sh*' or 'Command Line' like '*bind_metasploit_session*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Command Line' like '*dynamic_payload_*') or (('Command Line' like '*nmap*' and 'Command Line' like '*--max-rtt-timeout 100ms*' and 'Command Line' like '* -sn *' and 'Command Line' like '*-oX -*')) or (('Command Line' like '*nmap*' and 'Command Line' like '*-sV --version-light -oX -*')) or (('Command Line' like '*nikto*' and 'Command Line' like '*-Tuning 8*' and 'Command Line' like '*-maxtime 60s*' and 'Command Line' like '*-timeout 3*')) or (('Command Line' like '*nuclei*' and 'Command Line' like '*-timeout 5*' and 'Command Line' like '*-severity critical*' and 'Command Line' like '* -j -silent*')) or (('Command Line' like '*ncat*' and 'Command Line' like '*--no-shutdown -i 5s*')) or (('Command Line' like '*msf_rpc_client.py*' or 'Command Line' like '*sudo_baron_exploit.py*' or 'Command Line' like '*strutsExploit.py*' or 'Command Line' like '*becomeUserAgent.sh*' or 'Command Line' like '*writeable_passwd.sh*' or 'Command Line' like '*bind_metasploit_session*')) ))",
   "sigma_id": "fe05b2c1-8dfb-5767-b48c-c10c58269a0b",
   "level": "medium",
   "stig_category": "CAT II",
@@ -25,11 +25,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "incalmo",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Research use of Incalmo in a lab",

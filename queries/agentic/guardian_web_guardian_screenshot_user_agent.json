@@ -1,0 +1,35 @@
+{
+  "title": "Guardian Screenshot User Agent in Web Logs",
+  "description": "Detects the playwright_screenshot tool of Guardian (zakirkun/guardian-cli), an AI pentest CLI, loading a page of\nyour site. The tool opens every live URL found earlier by httpx, subfinder or nuclei in headless Chromium with the\nuser agent \"Guardian-CLI/4 (security testing; +authorized engagement)\", waits for the network to go idle and saves\na full-page PNG that a vision model then reviews. The page's scripts, styles and images are fetched with the same\nuser agent. It runs in the web_visual_pentest workflow and in any workflow step that names the tool. Guardian's\nscans (nmap, httpx, nuclei, ffuf, sqlmap and others) carry those tools' own user agents, not this one.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (('User Agent' = 'Guardian-CLI/4 (security testing; +authorized engagement)'))",
+  "sigma_id": "28d04279-5c65-57b9-a6f6-ac7a8c2fe780",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "guardian",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Guardian"
+  ]
+}

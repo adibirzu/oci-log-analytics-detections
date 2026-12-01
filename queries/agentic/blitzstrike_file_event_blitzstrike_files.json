@@ -1,0 +1,35 @@
+{
+  "title": "Blitz Strike Home Folder, Reports or Agent Personas Written",
+  "description": "Detects the files Blitz Strike writes on the host that runs it: its home folder ~/.blitzstrike/ (audit.jsonl,\nmemory.jsonl, intelligence.jsonl, obligations.jsonl, circuit-breaker.json, reports/, data/payloads, data/templates,\ntools/, shot-<time>.png screenshots), and the OpenCode agent personas that blitzstrike install copies into\n~/.config/opencode/agents/ (Blitz Strike.md, Blitz.md, Eagle Eye.md, Strike.md).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.blitzstrike/*' or 'Target Filename' like '*\\\\.blitzstrike\\\\*')) or (('Target Filename' like '*/opencode/agents/Blitz Strike.md' or 'Target Filename' like '*\\\\opencode\\\\agents\\\\Blitz Strike.md' or 'Target Filename' like '*/opencode/agents/Eagle Eye.md' or 'Target Filename' like '*\\\\opencode\\\\agents\\\\Eagle Eye.md')) ))",
+  "sigma_id": "d2a75e3d-9c62-5ddf-9a30-9e4a6c2557c6",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "blitzstrike",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams and bug bounty researchers running Blitz Strike"
+  ]
+}

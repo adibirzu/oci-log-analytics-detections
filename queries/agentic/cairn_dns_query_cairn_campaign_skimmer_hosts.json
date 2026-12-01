@@ -1,0 +1,39 @@
+{
+  "title": "DNS Query for Skimmer or C2 Hosts of the Hermes, Strix and Cairn Card-Theft Campaign",
+  "description": "Detects lookups of the skimmer, C2 and console domains Gambit Security recovered from a financially motivated operator\nwho used Strix for discovery, Cairn for exploitation and Hermes for orchestration against online retailers.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and ((((('Query Name' = 'medbooksource.com' or 'Query Name' = 'traffic-analyzer.net' or 'Query Name' = 'b8t.shop' or 'Query Name' = 'netlfjs.com' or 'Query Name' = 'x1opay.co' or 'Query Name' = 'static-js.com' or 'Query Name' = 'js-static.com' or 'Query Name' = 'jsnetlify.com' or 'Query Name' = 'netlifyjs.com' or 'Query Name' = 'newssjs.com')) or (('Query Name' like '*.medbooksource.com' or 'Query Name' like '*.traffic-analyzer.net' or 'Query Name' like '*.b8t.shop' or 'Query Name' like '*.netlfjs.com' or 'Query Name' like '*.x1opay.co' or 'Query Name' like '*.static-js.com' or 'Query Name' like '*.js-static.com' or 'Query Name' like '*.jsnetlify.com' or 'Query Name' like '*.netlifyjs.com' or 'Query Name' like '*.newssjs.com')))))",
+  "sigma_id": "e47416c6-ec5f-563e-9c1e-c92ae41e141f",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.004",
+    "attack.collection",
+    "attack.t1056"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "collection"
+    ],
+    "techniques": [
+      "T1071.004",
+      "T1056"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cairn",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "None expected"
+  ]
+}

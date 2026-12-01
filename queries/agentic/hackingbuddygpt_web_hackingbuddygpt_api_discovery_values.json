@@ -1,0 +1,36 @@
+{
+  "title": "hackingBuddyGPT Web API Discovery Values in Web Logs",
+  "description": "Detects requests from the discovery phase of hackingBuddyGPT's WebAPITesting use-case. In its query step the code\nappends one parameter from a fixed table, including the placeholders api_key=YourAPIKeyHere and\naccess_token=YourAccessToken. Its list of common API paths has a missing comma that joins two entries, so it also\nrequests /products/1/users/profile. Requests carry Python requests' default user agent.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('Query String' like '*api_key=YourAPIKeyHere*' or 'Query String' like '*access_token=YourAccessToken*')) or ('URI Path' like '*/products/1/users/profile*') ))",
+  "sigma_id": "623a5eb7-7763-5e41-babe-e11d2449f969",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.003"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hackingbuddygpt",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Developers testing an API with the same placeholder values copied from documentation",
+    "An application that really has a /products/<id>/users/profile route"
+  ]
+}

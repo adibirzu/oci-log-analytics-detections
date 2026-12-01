@@ -1,0 +1,40 @@
+{
+  "title": "Web or Database Service Spawns a Shell or Download Tool on Windows",
+  "description": "Detects IIS, Apache, Tomcat, Java, Node or database processes on Windows starting a command shell,\nPowerShell, curl or a common download binary. ARTEX agents used the Windows curl binary to pull\ngenerated scripts and post results to webhook.site.\n",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (( (('Parent Process Name' like '*\\\\w3wp.exe' or 'Parent Process Name' like '*\\\\httpd.exe' or 'Parent Process Name' like '*\\\\tomcat.exe' or 'Parent Process Name' like '*\\\\php-cgi.exe' or 'Parent Process Name' like '*\\\\sqlservr.exe' or 'Parent Process Name' like '*\\\\mysqld.exe')) or (('Parent Process Name' like '*\\\\java.exe' or 'Parent Process Name' like '*\\\\node.exe') and (User like '*IIS APPPOOL*' or User like '*NETWORK SERVICE*' or User like '*LOCAL SERVICE*')) ) and (('Process Name' like '*\\\\cmd.exe' or 'Process Name' like '*\\\\powershell.exe' or 'Process Name' like '*\\\\pwsh.exe' or 'Process Name' like '*\\\\curl.exe' or 'Process Name' like '*\\\\certutil.exe' or 'Process Name' like '*\\\\bitsadmin.exe' or 'Process Name' like '*\\\\whoami.exe' or 'Process Name' like '*\\\\tasklist.exe')))",
+  "sigma_id": "6a64daf6-9e1b-57ab-b9fe-cf43e37123b8",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.001",
+    "attack.t1059.003",
+    "attack.persistence",
+    "attack.t1505.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "persistence"
+    ],
+    "techniques": [
+      "T1059.001",
+      "T1059.003",
+      "T1505.003"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Line-of-business applications that call scripts. Baseline per server"
+  ]
+}

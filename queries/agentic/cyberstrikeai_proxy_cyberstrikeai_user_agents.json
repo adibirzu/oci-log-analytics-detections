@@ -1,0 +1,35 @@
+{
+  "title": "CyberStrikeAI User Agents or Implant Check-in in Proxy Logs",
+  "description": "Detects CyberStrikeAI traffic leaving your network: the console's own user agents (CyberStrikeAI/<version> to\ninternet search APIs and chat bots, CyberStrikeAI-WebShell/ to webshells) and the implant's default user agent, a\nChrome string cut short after AppleWebKit/537.36 that no browser sends, matched exactly.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('User Agent' like 'CyberStrikeAI/*' or 'User Agent' like 'CyberStrikeAI-Docker-build*')) or ('User Agent' like '*CyberStrikeAI-WebShell/*') or ('User Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36') ))",
+  "sigma_id": "f8900a2b-5be3-5f5b-b701-c0f420ecef95",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyberstrikeai",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with CyberStrikeAI",
+    "Scripts that copy the same truncated user agent (implant selection only)"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "OpenHack Vendor Hosts or User Agents in Proxy Logs",
+  "description": "Detects a host that runs or installs OpenHack (openhackai/OpenHack): the v0.x agent's default model gateway and\nupdate check api.openhack.com, its login site app.openhack.com, the v2 installer install.openhack.com and the v2\nrelease download from GitHub, the exact user agent openhack that v0.x sends to its gateway, the collector,\nauth.openai.com and models.dev, and the Chrome/125.0 user agent of its web_fetch and search tools. The user agents\nneed TLS inspection on HTTPS.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('HTTP Request Host' = 'api.openhack.com' or 'HTTP Request Host' = 'app.openhack.com' or 'HTTP Request Host' = 'install.openhack.com')) or ('Request URL' like '*/openhackai/OpenHack/releases/download/*') or ('User Agent' = 'openhack') or ('User Agent' = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36') ))",
+  "sigma_id": "024c4c1b-b8a5-57b7-b6f8-0bbf8c8af69c",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Developers and security teams installing or running OpenHack",
+    "Another client that sends the bare user agent openhack"
+  ]
+}

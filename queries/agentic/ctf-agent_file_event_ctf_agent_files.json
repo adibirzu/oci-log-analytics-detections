@@ -1,0 +1,36 @@
+{
+  "title": "CTF Agent Workspace or Solver Trace Written",
+  "description": "Detects files CTF Agent writes on the host that runs it: the per-sandbox temporary folder ctf-workspace-<random>,\nbind-mounted read-write on /challenge/workspace in the solver container (backend/sandbox.py:114,120), and the\nper-solver JSONL trace logs/trace-<challenge>-<model>-<YYYYmmdd-HHMMSS>.jsonl in the working directory\n(backend/tracing.py:18-23) for the default models (backend/models.py:21-27).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (('Target Filename' like '*/ctf-workspace-*') or ( ('Target Filename' like '*/logs/trace-*' and 'Target Filename' like '*.jsonl') and (('Target Filename' like '*-claude-opus-4-6-*' or 'Target Filename' like '*-gpt-5.4-*' or 'Target Filename' like '*-gpt-5.4-mini-*' or 'Target Filename' like '*-gpt-5.3-codex-*' or 'Target Filename' like '*-us.anthropic.claude-opus-4-6-v1-*')) ))",
+  "sigma_id": "fabd1fe4-c3ff-5a98-bc70-740b8da12fbd",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "ctf-agent",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized CTF play or research runs of CTF Agent",
+    "Other tools that name a temporary folder ctf-workspace-"
+  ]
+}

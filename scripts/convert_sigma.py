@@ -227,7 +227,7 @@ def load_existing_query_index(output_root):
 def resolve_output_relative_path(rule_path, result, output_root, rules_root=None, existing_index=None):
     """Resolve the generated output path for a rule relative to the output root.
 
-    Rules under ``rules/web/browser_attacks`` are routed to ``queries/apps``.
+    Browser and agentic rules are routed to ``queries/apps`` and ``queries/agentic``.
     All other rules reuse an existing path when the same ``sigma_id`` is already
     present on disk; otherwise they fall back to a title-derived filename.
     """
@@ -239,6 +239,8 @@ def resolve_output_relative_path(rule_path, result, output_root, rules_root=None
         rules_root = Path(rules_root)
     rel_rule = rule_path.relative_to(rules_root)
 
+    if rel_rule.parts[0] == 'agentic':
+        return f"agentic/{rel_rule.stem}.json"
     if len(rel_rule.parts) >= 2 and rel_rule.parts[0] == 'web' and rel_rule.parts[1] == 'browser_attacks':
         return f"apps/{rel_rule.stem}.json"
 

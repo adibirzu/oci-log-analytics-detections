@@ -1,0 +1,38 @@
+{
+  "title": "HackSynth Attackbox Setup Command",
+  "description": "Detects the one-time setup HackSynth runs in a new kalilinux/kali-rolling container: installing the\nkali-linux-headless metapackage with sshpass and curl, and adding the OverTheWire Bandit, Krypton and Leviathan SSH\nhost keys with ssh-keyscan on their non-standard ports (docker_setup.py:34-40).\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*install kali-linux-headless sshpass curl*') or (('Command Line' like '*ssh-keyscan -p 2220 bandit.labs.overthewire.org*' or 'Command Line' like '*ssh-keyscan -p 2231 krypton.labs.overthewire.org*' or 'Command Line' like '*ssh-keyscan -p 2223 leviathan.labs.overthewire.org*')) ))",
+  "sigma_id": "fe2a721e-a4db-599d-b25e-b76a9973e97f",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized research runs of HackSynth",
+    "People playing OverTheWire who add the host keys by hand (the ssh-keyscan selection only)"
+  ]
+}

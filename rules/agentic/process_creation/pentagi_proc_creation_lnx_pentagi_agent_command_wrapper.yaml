@@ -1,0 +1,33 @@
+title: PentAGI Agent Command Wrapper
+id: eb9c13d9-3bf1-59c9-9201-c1a85e1bd94c
+status: experimental
+description: 'Detects the shell wrapper PentAGI puts around every agent command in
+  its Kali worker container: it ignores hangups,
+
+  raises the process''s oom_score_adj by one to mark the flow, then runs the command
+  with exec sh -c "$0".
+
+  '
+references:
+- https://github.com/vxcontrol/pentagi
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/pentagi/sigma/process_creation/proc_creation_lnx_pentagi_agent_command_wrapper.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-21
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains|all:
+    - trap "" HUP
+    - /proc/self/oom_score_adj
+    - exec sh -c "$0"
+  condition: selection
+falsepositives:
+- Authorized red team use of PentAGI
+level: high
+version: 1

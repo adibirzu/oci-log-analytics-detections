@@ -1,0 +1,32 @@
+{
+  "title": "Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit",
+  "description": "Detects schtasks creating the task names that the MS SQL Server brute-force toolkit uses for persistence:\nMicrosoftEdgeUpdateTaskMachineUA and MicrosoftEdgeUpdateTaskMachineCore with fixed GUIDs, and Microsoft_UPDATES.\nThe real Edge updater uses different GUIDs per install.\n",
+  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( ('Process Name' like '*\\\\schtasks.exe') and (('Command Line' like '*CEC15D9B-F4BB-446A-B6E1-C61E74B016A2*' or 'Command Line' like '*4C33CE3F-7722-4257-AF83-351A4911C159*' or 'Command Line' like '*Microsoft_UPDATES*')) ))",
+  "sigma_id": "001de136-fc13-5af2-8bc9-236c1ba4ef05",
+  "level": "critical",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.persistence",
+    "attack.t1053.005"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "persistence"
+    ],
+    "techniques": [
+      "T1053.005"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "Windows Sysmon Events",
+      "Windows Sysmon Operational Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "falsepositives": [
+    "Unknown"
+  ]
+}

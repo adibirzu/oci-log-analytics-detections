@@ -1,0 +1,33 @@
+{
+  "title": "Ares Certipy Output File Names",
+  "description": "Detects certipy runs started by Ares (dreadnode/ares). When the model gives no output name, Ares names the\ncertificate files cert_<template>_<token>, shadow_<account>_<token> or forged_<upn>_<token>.pfx, where the token is\n<epoch milliseconds>-<pid>-<sequence> from unique_run_token (privesc/adcs.rs:51-54,229,340,450,490). Plain certipy\ndefaults to the account name, so the 13-digit millisecond stamp followed by a pid is the signal.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*certipy*') and ('Command Line' matches '-out\\\\s+\\\\S*(cert_|shadow_|forged_|cert_retrieve_)\\\\S+_[0-9]{13}-[0-9]+-[0-9]+') ))",
+  "sigma_id": "837d52f9-8850-5555-b56c-4eea801d0878",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.credential-access",
+    "attack.t1649"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "credential-access"
+    ],
+    "techniques": [
+      "T1649"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized Ares operations"
+  ]
+}

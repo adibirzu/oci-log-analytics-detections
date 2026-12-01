@@ -1,0 +1,33 @@
+{
+  "title": "NyxStrike Server, MCP Client or Tool Started by the Server",
+  "description": "Detects the NyxStrike tool server (nyxstrike_server.py), its MCP client (nyxstrike_mcp.py), its launcher\n(nyxstrike.sh) and its virtual environment (nyxstrike-env), and every tool the server starts: the server runs each\ntool through /bin/sh -c with itself as the parent. NyxStrike is a HexStrike derivative that exposes about 200\noffensive tools to an AI assistant or its own LLM agents.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*nyxstrike_server.py*' or 'Command Line' like '*nyxstrike_mcp.py*' or 'Command Line' like '*nyxstrike.sh*' or 'Command Line' like '*/nyxstrike-env/bin/python*')) or ('Parent Command Line' like '*nyxstrike_server.py*') ))",
+  "sigma_id": "4f28ea68-b9bd-58b4-accb-a62b492dd7fe",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized red team or lab use of NyxStrike"
+  ]
+}

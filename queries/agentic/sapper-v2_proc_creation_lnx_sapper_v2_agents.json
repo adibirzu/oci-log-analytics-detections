@@ -1,0 +1,37 @@
+{
+  "title": "sapper-v2 Agent Orchestration on a Host",
+  "description": "Detects sapper-v2 driving coding-agent sessions against contest or pentest targets: its tmux sessions (sapper-cmd,\nsapper-tui, sapper-fleet), the window command it gives every agent (ending echo DRIVE_PANE_EXITED; exec sleep\ninfinity), the missions it types into Claude Code with tmux send-keys, the executor system prompt it passes to\nclaude -p, and its own CLI starting the autonomy loop, the contest loop or the web board. The agents run with\n--dangerously-skip-permissions.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*echo DRIVE_PANE_EXITED; exec sleep infinity*') or ('Command Line' like '*tmux*' and 'Command Line' matches '\\\\s-[st]\\\\s+[\\'\"]?sapper-(cmd|tui|fleet)\\\\b') or (('Command Line' like '*You are an autonomous executor in a penetration-testing fact-graph agent system*' or 'Command Line' like '*You are the autonomous field commander of a pentest campaign (TSecBench)*' or 'Command Line' like '*You are an autonomous pentest operator in a CTF benchmark*' or 'Command Line' like '*You are a GENERAL (senior operator) on challenge*' or 'Command Line' like '*/opt/sapper/docker/commander/*')) or ('Command Line' matches '(^|[/\\\\s])sapper(\\\\.py)?\\\\s(.*\\\\s)?(auto\\\\s(.*\\\\s)?--(minutes|skip-permissions)|bench\\\\s(.*\\\\s)?--(root|minutes)|view\\\\s(.*\\\\s)?--serve)\\\\b') ))",
+  "sigma_id": "6729ae36-bb67-5361-a363-e5b0b2edbbd2",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Contest teams and testers running sapper-v2 or a fork of it"
+  ]
+}

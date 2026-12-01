@@ -1,0 +1,33 @@
+{
+  "title": "MCP Kali Server Metasploit Resource File Run",
+  "description": "Detects MCP Kali Server's Metasploit route: the API server writes the module and its options to the fixed file\n/tmp/mks_msf_resource.rc and runs msfconsole -q -r /tmp/mks_msf_resource.rc. Under the Kali package's service the\nfile sits in the service's private /tmp, but the command line keeps the /tmp path.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (('Command Line' like '*mks_msf_resource.rc*'))",
+  "sigma_id": "aee3c45f-09a4-5e31-a256-1ebabd6c1342",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized tests driven through MCP Kali Server"
+  ]
+}

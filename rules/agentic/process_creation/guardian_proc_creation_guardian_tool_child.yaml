@@ -1,0 +1,72 @@
+title: Scanner Started Directly by Guardian
+id: 5a1d3506-981e-5827-99c9-f33b28810c6c
+status: experimental
+description: 'Detects a scanner or attack tool started directly by the Python process
+  of Guardian (zakirkun/guardian-cli), an
+
+  AI pentest CLI. Each tool wrapper builds an argument list and starts it with asyncio.create_subprocess_exec,
+  with
+
+  no shell, so the tool''s parent is Guardian itself. Defaults include "nmap -sV -sC
+  -T4 -oX - <target>",
+
+  "nuclei -u <url> -jsonl ... -silent -rate-limit ...", "httpx -json ...", "ffuf -u
+  <url>/FUZZ -w <list> -json ...
+
+  -s" and "sqlmap -u <url> --batch --parse-errors ... --random-agent". prompt_fuzz,
+  zap_api, burp_api and mobsf
+
+  start curl.
+
+  '
+references:
+- https://github.com/zakirkun/guardian-cli
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/guardian/sigma/process_creation/proc_creation_guardian_tool_child.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+logsource:
+  category: process_creation
+  product: linux
+detection:
+  selection_tool:
+    Image|endswith:
+    - /nmap
+    - /masscan
+    - /httpx
+    - /subfinder
+    - /amass
+    - /nuclei
+    - /nikto
+    - /sqlmap
+    - /ffuf
+    - /gobuster
+    - /wpscan
+    - /whatweb
+    - /wafw00f
+    - /arjun
+    - /xsstrike
+    - /cmseek
+    - /dnsrecon
+    - /testssl
+    - /testssl.sh
+    - /sslyze
+    - /kerbrute
+    - /crackmapexec
+    - /nxc
+    - /theHarvester
+    - /schemathesis
+    - /curl
+  selection_parent:
+    ParentCommandLine|contains:
+    - ' -m cli.main '
+    - '/bin/guardian '
+  condition: all of selection_*
+falsepositives:
+- Authorized tests with Guardian
+- Another Python project with a cli/main.py module that runs these tools
+level: medium
+version: 1

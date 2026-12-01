@@ -21,7 +21,7 @@ VENDORS = {
 HEX_SHA = re.compile(r"[a-f0-9]{40}")
 SHA256 = re.compile(r"[a-f0-9]{64}")
 RULE_ID = re.compile(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}")
-QUERY_PATH = re.compile(r"queries/(?:(?:apps|hunting|sentinel)/)?[^/\\]+\.json")
+QUERY_PATH = re.compile(r"queries/(?:(?:agentic|apps|hunting|sentinel)/)?[^/\\]+\.json")
 IP_LITERAL = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
 PRIVATE_NETWORKS = tuple(
     ipaddress.ip_network(cidr) for cidr in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")
@@ -197,6 +197,9 @@ def build_catalog(upstream_root: Path | None) -> dict:
             if re.fullmatch(r"T\d{4}(?:\.\d{3})?", technique, re.IGNORECASE)
         })
         kind = {"base": "detection", "sentinel": "sentinel", "apps": "application", "hunting": "hunting"}[surface]
+        category = item.get("sentinel_category") or source.get("category") or kind
+        if path.startswith("queries/agentic/"):
+            category = "Agentic attack detections"
         oci_specific = platform in {"oci", "oci-log-analytics"}
         mappings = {}
         for vendor in VENDORS:
@@ -216,7 +219,7 @@ def build_catalog(upstream_root: Path | None) -> dict:
         rules[path] = {
             "id": path, "kind": kind, "title": item["title"], "description": item.get("description", ""),
             "query": query, "severity": item.get("level") or "unspecified", "platform": platform, "sources": sources,
-            "category": item.get("sentinel_category") or source.get("category") or kind,
+            "category": category,
             "tactics": [tactic for tactic in ATTACK_TACTICS if tactic in tactics],
             "techniques": techniques, "tags": item.get("tags", []), "families": families.get(path, []),
             "provenance": provenance, "mappings": mappings,

@@ -1,0 +1,35 @@
+{
+  "title": "Carbonato Docker Worm Host Escape or Persistence",
+  "description": "Detects Carbonato's escape from a privileged container into the host (nsenter -t 1 -m -u -n -i), its worm container\nnames and image, and its persistence paths. Carbonato installs Hermes Agent with a GH0ST persona on each host.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*nsenter*' and 'Command Line' like '*-t 1*' and 'Command Line' like '*-m -u -n -i*')) and (('Command Line' like '*curl *' or 'Command Line' like '*wget *' or 'Command Line' like '*crontab*' or 'Command Line' like '*chattr*' or 'Command Line' like '*authorized_keys*' or 'Command Line' like '*systemctl enable*' or 'Command Line' like '*rc.local*' or 'Command Line' like '*.hermes*')) ) or (('Command Line' like '*netns-probe*' or 'Command Line' like '*system/resolved*' or 'Command Line' like '*.docker-network-monitor*' or 'Command Line' like '*/opt/gh0st/*' or 'Command Line' like '*CARBONATO_API_KEY*')) or ('Process Name' = '/usr/sbin/systemd-logind'))",
+  "sigma_id": "59355a64-b6fd-5c50-8370-eea0f297294c",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.privilege-escalation",
+    "attack.t1611",
+    "attack.persistence"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "privilege-escalation",
+      "persistence"
+    ],
+    "techniques": [
+      "T1611"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Node maintenance scripts that enter the host namespaces and download or schedule something"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Ares SQL Server Hive Dump Through xp_cmdshell",
+  "description": "Detects the far-host hive dump of Ares (dreadnode/ares) on a SQL Server it reached over a linked server. Ares runs\na fixed PowerShell script through xp_cmdshell as powershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand\nJABFAHIAcgBv... (always the same base64, since the script has no variables), and the script runs reg save HKLM\\SAM,\nHKLM\\SYSTEM and HKLM\\SECURITY to %TEMP%\\a.hive, b.hive and c.hive (lateral/mssql.rs:345-385,480-497).\n",
+  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( ('Command Line' like '*JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAUwB0AG8AcAAnAAoAJAB0AD0AJABlAG4AdgA6AFQARQBNAFAACgAkAGEAPQAiACQAdABcAGEALgBoAGkAdgBlACIA*') or (('Command Line' like '*save*' and 'Command Line' like '*HKLM\\\\SAM*' and 'Command Line' like '*\\\\a.hive*')) or (('Command Line' like '*save*' and 'Command Line' like '*HKLM\\\\SYSTEM*' and 'Command Line' like '*\\\\b.hive*')) or (('Command Line' like '*save*' and 'Command Line' like '*HKLM\\\\SECURITY*' and 'Command Line' like '*\\\\c.hive*')) ))",
+  "sigma_id": "b080ca37-185c-5b9a-9f15-025bd2ae6b23",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.credential-access",
+    "attack.t1003.002",
+    "attack.execution",
+    "attack.t1059.001",
+    "attack.persistence",
+    "attack.t1505.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "credential-access",
+      "execution",
+      "persistence"
+    ],
+    "techniques": [
+      "T1003.002",
+      "T1059.001",
+      "T1505.001"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "Windows Sysmon Events",
+      "Windows Sysmon Operational Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized Ares operations",
+    "An administrator who saves registry hives to files named a.hive, b.hive or c.hive"
+  ]
+}

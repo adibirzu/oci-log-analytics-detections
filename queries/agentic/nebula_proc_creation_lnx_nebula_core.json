@@ -1,0 +1,33 @@
+{
+  "title": "Nebula Core, Desktop Sidecar or Browser Sidecar Process",
+  "description": "Detects the processes of Nebula (BerylliumSec/nebula), an operator workstation whose agents run commands in a Kali\ncontainer or on the host: the core started by the desktop app (nebula-core runtime-service with --manifest-sha256\nand --startup-id, nebula-core desktop-connect --bootstrap-stdin), the core run by hand or in its container image\n(nebula-core serve or headless, python -m nebula.v3.cli serve), and its managed Chromium sidecar nebula-browserd.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*nebula-core runtime-service*' and 'Command Line' like '*--manifest-sha256*')) or ('Command Line' like '*nebula-core desktop-connect*') or (('Command Line' like '*nebula-core serve*' or 'Command Line' like '*nebula-core headless*' or 'Command Line' like '*-m nebula.v3.cli*' or 'Command Line' like '*nebula-browserd*')) ))",
+  "sigma_id": "fe4a3d7d-5728-5b90-80d1-833e25980251",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Penetration testers and security teams running Nebula"
+  ]
+}

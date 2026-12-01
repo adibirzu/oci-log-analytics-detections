@@ -1,0 +1,37 @@
+{
+  "title": "CyberStrikeAI Implant Linux Persistence or curl Beacon",
+  "description": "Detects the CyberStrikeAI implant's Linux cron persistence, (crontab -l; echo '@reboot <implant> &') | sort -u | crontab -,\nand its curl_beacon one-liner, a bash loop that POSTs to /check_in with an X-Implant-Token header every 5 seconds.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*@reboot*' and 'Command Line' like '*sort -u | crontab -*')) or ('Command Line' like '*X-Implant-Token*') ))",
+  "sigma_id": "292a54b3-11a5-5766-a339-5e3c2d90988b",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.persistence",
+    "attack.t1053.003",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "persistence",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1053.003",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Administrators adding @reboot jobs the same way (cron selection only)"
+  ]
+}

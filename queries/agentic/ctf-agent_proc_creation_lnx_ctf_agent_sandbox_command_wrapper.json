@@ -1,0 +1,33 @@
+{
+  "title": "CTF Agent Sandbox Command Wrapper in a Container",
+  "description": "Detects the wrapper CTF Agent puts around every command it runs through the Docker API in a solver sandbox:\nbash -c \"timeout --signal=KILL --kill-after=5 <seconds> bash -c '<command>'\" (backend/sandbox.py:165-171). Each new\nsandbox first runs uname -m this way with a 10 second limit, so the exact start command is\ntimeout --signal=KILL --kill-after=5 10 bash -c 'uname -m' (backend/agents/claude_solver.py:93,\nbackend/agents/codex_solver.py:177). The processes are inside the ctf-sandbox container; the sensor has to see\ncontainer processes.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*timeout --signal=KILL --kill-after=5 *' and 'Command Line' like '* bash -c *')))",
+  "sigma_id": "9e8dbdc8-928d-5d8a-b90e-30c2e4087fcd",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Scripts that use the same timeout options around bash -c; check for many of them from one container"
+  ]
+}

@@ -95,6 +95,12 @@ DRIFT_RULES: list[DriftRule] = [
         canonical=lambda s: _inv(s, "source_derived_app_queries"),
     ),
     DriftRule(
+        label="agentic attack detections",
+        file=README,
+        pattern=re.compile(r"(\d+) agentic attack detections in `queries/agentic/", re.M),
+        canonical=lambda s: _inv(s, "generated_agentic_queries"),
+    ),
+    DriftRule(
         label="Microsoft Sentinel converted queries",
         file=README,
         pattern=re.compile(r"^- \*\*Microsoft Sentinel converted queries:\*\* (\d+) ", re.M),
@@ -163,6 +169,12 @@ DRIFT_RULES: list[DriftRule] = [
         pattern=re.compile(r"Web/WAF \((\d+)\)", re.M),
         canonical=lambda s: s["catalog"]["inventory"]["source_rule_breakdown"]["web"],
     ),
+    DriftRule(
+        label="source rule breakdown: Agentic",
+        file=README,
+        pattern=re.compile(r"Agentic \((\d+)\)", re.M),
+        canonical=lambda s: s["catalog"]["inventory"]["source_rule_breakdown"].get("agentic", 0),
+    ),
     # ── Atomic Red Team coverage (canonical: catalog.art_coverage) ──
     DriftRule(
         label="ART coverage: rules with tests",
@@ -207,6 +219,12 @@ DRIFT_RULES: list[DriftRule] = [
         file=STATUS,
         pattern=re.compile(r"^\s+- (\d+) browser/app telemetry detections in `queries/apps/`", re.M),
         canonical=lambda s: _inv(s, "source_derived_app_queries"),
+    ),
+    DriftRule(
+        label="STATUS: agentic attack detections",
+        file=STATUS,
+        pattern=re.compile(r"^\s+- (\d+) agentic attack detections in `queries/agentic/`", re.M),
+        canonical=lambda s: _inv(s, "generated_agentic_queries"),
     ),
     DriftRule(
         label="STATUS: app telemetry analytics (curated)",

@@ -38,6 +38,22 @@ support level, warnings, and dependency requirements. For third-party inputs,
 they should not persist source content. Generated repository artifacts should
 store only capability summaries and self-authored examples.
 
+## ThreatDefence agentic-attack-detections (MIT)
+
+This MIT-licensed import contains 56 Sigma process-creation detections for
+Linux and Windows and their compiled OCI Log Analytics queries. The source
+revision is `4fe185e671b52d94acdb1007372f72862d1df5c3`.
+[ThreatDefence upstream](https://github.com/ThreatDefence/agentic-attack-detections/tree/4fe185e671b52d94acdb1007372f72862d1df5c3)
+
+- License and attribution are recorded in the MIT notice and in each rule's
+  Sigma `author` and commit-pinned `references`. Query `sigma_id` links back
+  to the attributed rule. [MIT notice](../rules/agentic/LICENSE.ThreatDefence-agentic-attack-detections.txt)
+- The licensed OCL is a scoped exception to checklist item 1. This import
+  consists of Sigma rules and compiled detections. The eligibility report
+  records each exclusion and its reason. [Eligibility report](AGENTIC_ATTACK_DETECTIONS.md)
+- Local checks cover conversion, rule quality, attribution, and sensitive
+  values. Provider validation remains pending.
+
 ## Review Checklist
 
 Before committing work that mentions third-party detection repositories:

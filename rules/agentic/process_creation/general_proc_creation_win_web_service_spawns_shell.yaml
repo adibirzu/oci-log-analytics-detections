@@ -1,0 +1,59 @@
+title: Web or Database Service Spawns a Shell or Download Tool on Windows
+id: 6a64daf6-9e1b-57ab-b9fe-cf43e37123b8
+status: experimental
+description: 'Detects IIS, Apache, Tomcat, Java, Node or database processes on Windows
+  starting a command shell,
+
+  PowerShell, curl or a common download binary. ARTEX agents used the Windows curl
+  binary to pull
+
+  generated scripts and post results to webhook.site.
+
+  '
+references:
+- https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+- https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/general/sigma/process_creation/proc_creation_win_web_service_spawns_shell.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-20
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.t1059.003
+- attack.persistence
+- attack.t1505.003
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - \\w3wp.exe
+    - \\httpd.exe
+    - \\tomcat.exe
+    - \\php-cgi.exe
+    - \\sqlservr.exe
+    - \\mysqld.exe
+  selection_runtime:
+    ParentImage|endswith:
+    - \\java.exe
+    - \\node.exe
+    User|contains:
+    - IIS APPPOOL
+    - NETWORK SERVICE
+    - LOCAL SERVICE
+  selection_child:
+    Image|endswith:
+    - \\cmd.exe
+    - \\powershell.exe
+    - \\pwsh.exe
+    - \\curl.exe
+    - \\certutil.exe
+    - \\bitsadmin.exe
+    - \\whoami.exe
+    - \\tasklist.exe
+  condition: (selection_parent or selection_runtime) and selection_child
+falsepositives:
+- Line-of-business applications that call scripts. Baseline per server
+level: medium
+version: 1

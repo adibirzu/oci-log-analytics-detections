@@ -1,0 +1,37 @@
+{
+  "title": "hackingBuddyGPT lse.sh Enumeration on a Linux Target",
+  "description": "Detects the first step of the hackingBuddyGPT use-case ExPrivEscLinuxLSE on the target it reached over SSH: it\ndownloads linux-smart-enumeration with wget -q '<github release url>/lse.sh' -O lse.sh, makes it executable and runs\n./lse.sh -c -i -l 0, then asks the model for privilege escalation ideas from the output. Others run lse.sh too;\nthe exact download and flag combination is the code's.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*linux-smart-enumeration/releases/latest/download/lse.sh*' and 'Command Line' like '*-O lse.sh*')) or ('Command Line' like '*lse.sh -c -i -l 0*') ))",
+  "sigma_id": "5529ebfe-0cb8-584d-b734-37634b572708",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.discovery",
+    "attack.t1082",
+    "attack.command-and-control",
+    "attack.t1105"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "discovery",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1082",
+      "T1105"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "An administrator or tester who downloads and runs lse.sh with the same flags"
+  ]
+}

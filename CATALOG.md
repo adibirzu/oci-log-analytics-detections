@@ -1,17 +1,18 @@
 # Detection Rule Catalog
 
-> **545 base detection queries** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
+> **545 base detection queries** + **56 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
 
 ## Summary
 
 | Content Surface | Count | Notes |
 |-----------------|-------|-------|
 | Base detection queries | 545 | Sigma-derived detections in `queries/` |
+| Agentic attack detections | 56 | Sigma-derived detections in `queries/agentic/` |
 | Microsoft Sentinel conversions | 590 | Source-derived converted detections in `queries/sentinel/` |
 | App/APM queries | 62 | 8 Sigma-derived browser detections + 54 curated analytics in `queries/apps/` |
 | Hunting queries | 171 | Curated analytics and correlation content in `queries/hunting/` |
 
-**Source YAML rules:** 522 total (cloud: 102, linux: 80, web: 38, windows: 302)
+**Source YAML rules:** 578 total (agentic: 56, cloud: 102, linux: 80, web: 38, windows: 302)
 
 | Platform | Rules |
 |----------|-------|
@@ -27,15 +28,15 @@
 | 🔵 Low | 29 |
 | ⚪ Informational | 30 |
 
-**Atomic Red Team Coverage:** 280/397 testable rules have ART tests (70.5%) | 3208 total test mappings
+**Atomic Red Team Coverage:** 280/453 testable rules have ART tests (61.8%) | 3208 total test mappings
 
 **STIG Coverage:** 24 rules covering 12 controls (AC-17, AC-3, AC-6, AU-11, AU-12, CP-9, IA-2, IA-5, IA-8, SC-12, SC-28, SC-7)
 
 ## MITRE ATT&CK Coverage
 
-**284 techniques** across **14 tactics**
+**288 techniques** across **14 tactics**
 
-### Reconnaissance (40 techniques)
+### Reconnaissance (43 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -43,6 +44,8 @@
 | T1041 | Cyble Vision Alerts Postman API Exposure Detection, CybleVision Alerts Darkweb Marketplace Alerts, CybleVision Alerts Stealer Logs |
 | T1046 | Cyble Vision Alerts IOC'S, Cyble Vision Alerts Vulnerability, AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
 | T1048 | Cyble Vision Alerts Darkweb Data Breaches |
+| T1059.004 | sapper-v2 Agent Orchestration on a Host |
+| T1059.006 | H-Pentest Scanner Command Line or Sandbox Script, PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host |
 | T1071 | Cyble Vision Alerts IOC'S, AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
 | T1071.001 | AC-Hunter 04: Client Signature, User-Agent & TLS JA3/JA4 Fingerprint Anomalies |
 | T1078 | Cyble Vision Alerts Darkweb Data Breaches |
@@ -71,7 +74,8 @@
 | T1592.004 | APM: Browser Fingerprinting via Canvas/WebGL/AudioContext |
 | T1595 | Suspicious or Empty User Agent Detected, Cyble Advisory Alerts Advisory, +11 more |
 | T1595.001 | AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps, Storyline Day 1: External Port Scan, WAF/API Gateway 401/403 Bursts & VCN Flow Sweeps |
-| T1595.002 | Web Directory Enumeration Detected, Web Vulnerability Scanner Detected, +4 more |
+| T1595.002 | Web Directory Enumeration Detected, Web Vulnerability Scanner Detected, +8 more |
+| T1595.003 | H-Pentest Scanner Command Line or Sandbox Script |
 | T1596 | Cyble Advisory Alerts Advisory |
 | T1598 | Cyble Vision Alerts Discord Keyword, Cyble Vision Alerts Flash Report, +4 more |
 | T1598.003 | Cyble Vision Alerts Phishing Domain Detected |
@@ -193,38 +197,39 @@
 | T1621 | OCI MFA Fatigue Attack Indicators |
 | T1664 | Cyble Vision Alerts Discord Keyword |
 
-### Execution (80 techniques)
+### Execution (87 techniques)
 
 | Technique | Rules |
 |-----------|-------|
 | T1003.001 | Hunting: Credential Attack Correlation (PowerShell + Mimikatz + Kerberoast) |
+| T1003.002 | Ares SQL Server Hive Dump Through xp_cmdshell |
 | T1005 | Deimos Component Execution |
 | T1012 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1014 | Linux Boopkit eBPF Rootkit Activity |
 | T1020 | Deimos Component Execution |
-| T1021.002 | PsExec-style Remote Service Installation (Event 7045), Sysmon PsExec Named Pipe |
+| T1021.002 | PsExec-style Remote Service Installation (Event 7045), Sysmon PsExec Named Pipe, Sage (Mythic) Remote Execution Through a SageExec Scheduled Task |
 | T1021.006 | Sysmon Lateral Movement via WinRM |
 | T1027 | Windows Encoded PowerShell Execution, Windows PowerShell Suspicious Script Block, +7 more |
 | T1036 | CyberArkEPM - Unexpected executable extension, Hunting: GOAD/Apex Caldera Sandcat Agent Activity, +2 more |
 | T1036.005 | Linux Process Execution from Unusual Paths |
 | T1041 | 2025-2026: Compromised Machines and Data, MELTS: Attack Path Link Drilldown, +3 more |
-| T1046 | Cyble Vision Alerts Vulnerability |
-| T1047 | Impacket wmiexec Remote Command Execution, Windows Management Instrumentation Event Subscription, WMI Process Execution via Wmic |
+| T1046 | Incalmo Per-Command Script or Tool Command Line, MCP Kali Server Health Check or Tool Run Under Its API Server, Cyble Vision Alerts Vulnerability |
+| T1047 | Impacket wmiexec Remote Command Execution, Windows Management Instrumentation Event Subscription, +2 more |
 | T1053 | Critical Risks, Vulerabilities |
-| T1053.005 | Impacket atexec Remote Scheduled Task Execution, Suspicious Scheduled Task Creation, +2 more |
+| T1053.005 | Impacket atexec Remote Scheduled Task Execution, Suspicious Scheduled Task Creation, +3 more |
 | T1055 | ApexOne - Top sources with alerts, Windows Rare Parent-Child Process Relationships |
 | T1056.001 | APM: Suspicious JavaScript Execution Patterns, BLUELIGHT: Attack Path (per Host) |
-| T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +37 more |
-| T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +13 more |
-| T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events) |
-| T1059.004 | Linux Bind Shell Listener, Linux Boopkit eBPF Rootkit Activity, +4 more |
+| T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +39 more |
+| T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +16 more |
+| T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events), SQL Server Spawns a Shell Through xp_cmdshell, +2 more |
+| T1059.004 | Linux Bind Shell Listener, Linux Boopkit eBPF Rootkit Activity, +22 more |
 | T1059.005 | Scripting Engine Spawning Network Utility, Visual Basic Script Compilation via vbc.exe, +2 more |
-| T1059.006 | Python Execution as Child of System Process, CrashFix: Python RAT Activity |
+| T1059.006 | Python Execution as Child of System Process, AutoPentester Agent, Tree Window or Child Process, +5 more |
 | T1059.007 | JavaScript Execution via Node.js, APM: DOM-Based Attack via Dangerous JavaScript APIs, +6 more |
 | T1068 | ApexOne - Top sources with alerts |
 | T1070 | RedMenshen-BPFDoor-backdoor |
 | T1071 | Sysmon Suspicious Named Pipe Pattern, ApexOne - Top sources with alerts, MELTS: 2025-2026 Attack Timeline |
-| T1071.001 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), +11 more |
+| T1071.001 | LazyOwn C2 Server, MCP Server or Launcher Started, BLUELIGHT APT37 Kill Chain Correlation, +12 more |
 | T1072 | SolarWinds Inventory |
 | T1078 | CyberArkEPM - Elevation requests |
 | T1082 | Detect Suspicious Commands Initiated by Webserver Processes, BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host) |
@@ -253,11 +258,12 @@
 | T1218 | Control Panel Item Execution, SyncAppvPublishingServer Abuse, +6 more |
 | T1218.005 | MSHTA JavaScript Execution, ClickFix: LOLBin Payload Execution |
 | T1218.011 | DLL Execution via Rundll32 from User Path, ClickFix: LOLBin Payload Execution |
-| T1219 | MELTS: 2025-2026 Attack Signal Overview, MELTS: Last-Week Risk Exposure, Storyline Day 4: Living-off-the-Land RMM Tunnel, AMSI Bypass & Kerberoasting |
+| T1219 | Decepticon Sandbox, Agent Server or C2 Container Process, MELTS: 2025-2026 Attack Signal Overview, +2 more |
 | T1482 | Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery |
 | T1496 | APM: Suspicious JavaScript Execution Patterns, Browser Attack Frequency Analysis (SOC Application Logs) |
 | T1499 | MELTS: APM Log Trace Correlation |
-| T1505.003 | SharePoint ToolShell: Exploitation Attempts, SharePoint ToolShell: Webshell Post-Exploit |
+| T1505.001 | Ares SQL Server Hive Dump Through xp_cmdshell, SQL Server Spawns a Shell Through xp_cmdshell |
+| T1505.003 | Web or Database Service Spawns a Shell or Download Tool on Linux, Web or Database Service Spawns a Shell or Download Tool on Windows, +2 more |
 | T1528 | 2025-2026: Compromised Machines and Data, MELTS: Last-Week Risk Exposure |
 | T1530 | MELTS: 2025-2026 Attack Signal Overview, MELTS: Last-Week Risk Exposure |
 | T1537 | ApexOne - Top sources with alerts, Cyble Vision Alerts Docker |
@@ -274,25 +280,35 @@
 | T1567.002 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), BLUELIGHT: Total Detections (24h) |
 | T1569.002 | PsExec-style Remote Service Installation (Event 7045), Service Execution via sc.exe Create, Sysmon PsExec Named Pipe |
 | T1574 | Detect Suspicious Commands Initiated by Webserver Processes |
+| T1588.002 | HackSynth Attackbox Setup Command, LazyOwn C2 Server, MCP Server or Launcher Started, Vigilo Platform or White-Box Agent on a Host |
 | T1595 | Cyble Vision Alerts Vulnerability |
-| T1610 | Cyble Vision Alerts Docker |
+| T1595.002 | H-Pentest Scanner Command Line or Sandbox Script, PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host, sapper-v2 Agent Orchestration on a Host |
+| T1595.003 | H-Pentest Scanner Command Line or Sandbox Script |
+| T1610 | Nebula Agent Command in Its Kali Container, Cyble Vision Alerts Docker |
 | T1648 | OCI Function Invoked |
+| T1649 | Sage (Mythic) Proof Marker or Proof File in a Command Line |
+| T1685 | Sage (Mythic) Encoded Marker Script Such as Its Defender Change |
 
-### Persistence (68 techniques)
+### Persistence (75 techniques)
 
 | Technique | Rules |
 |-----------|-------|
+| T1003.002 | Ares SQL Server Hive Dump Through xp_cmdshell |
 | T1003.006 | DCSync Enablement: Replication Rights Granted via Directory Change (5136), Storyline Day 5: DCSync Replication & Service Persistence on GOAD KingsLanding |
+| T1018 | PentestCode os_hook Persistence and Discovery Command Templates on Windows |
 | T1027 | TEARDROP memory-only dropper |
 | T1053 | Linux Persistence Indicator Score (Combined Methods) |
 | T1053.002 | Linux At Job Scheduled |
-| T1053.003 | Linux Crontab Modification, Linux Suspicious Cron Job Content |
-| T1053.005 | GPO Scheduled Task Written to SYSVOL, Scheduled Task XML Import, +3 more |
+| T1053.003 | Linux Crontab Modification, Linux Suspicious Cron Job Content, +2 more |
+| T1053.005 | GPO Scheduled Task Written to SYSVOL, Scheduled Task XML Import, +7 more |
 | T1055 | McAfee ePO - Multiple threats on same host |
 | T1059 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), +4 more |
-| T1059.004 | Linux Multi-Stage Attack Indicators (Combined Methods) |
+| T1059.001 | Ares SQL Server Hive Dump Through xp_cmdshell, Web or Database Service Spawns a Shell or Download Tool on Windows |
+| T1059.003 | SQL Server Spawns a Shell Through xp_cmdshell, Web or Database Service Spawns a Shell or Download Tool on Windows |
+| T1059.004 | Web or Database Service Spawns a Shell or Download Tool on Linux, Linux Multi-Stage Attack Indicators (Combined Methods) |
 | T1070 | McAfee ePO - Multiple threats on same host |
 | T1071 | Apache - Unexpected Post Requests |
+| T1071.001 | CyberStrikeAI Implant Linux Persistence or curl Beacon, NeuroSploit Beacon or Persistence on Linux |
 | T1078 | Cisco Duo - Admin password reset, Cisco Duo - Admin user created, +13 more |
 | T1078.004 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
 | T1098 | AdminSDHolder ACL Modification for Persistence, Computer Account Creation for Delegation Abuse (MachineAccountQuota), +21 more |
@@ -304,7 +320,7 @@
 | T1134 | Ping Federate - Abnormal password resets for user |
 | T1136 | SlackAudit - New User created, Unusual identity creation using exchange powershell |
 | T1136.001 | Linux Password File Direct Modification, New Local Account Created via Net.exe, +2 more |
-| T1136.002 | Computer Account Creation for Delegation Abuse (MachineAccountQuota), FLF: New User Persistence |
+| T1136.002 | Computer Account Creation for Delegation Abuse (MachineAccountQuota), Ares Minted Machine Account Created With impacket-addcomputer, FLF: New User Persistence |
 | T1136.003 | OCI Action: CreateGroup, OCI Action: CreateUser |
 | T1137 | Office Application Startup Persistence |
 | T1189 | McAfee ePO - Multiple threats on same host |
@@ -314,18 +330,19 @@
 | T1219 | Windows Remote Access Tool Detected |
 | T1484.001 | GPO Scheduled Task Written to SYSVOL |
 | T1505 | Apache - Unexpected Post Requests, GitHub OAuth App Restrictions Disabled, GitHub OAuth App Restrictions Disabled |
-| T1505.003 | Linux Web Shell File Creation, WAF Web Shell Upload Attempt Blocked, SharePoint ToolShell: Webshell Post-Exploit |
+| T1505.001 | Ares SQL Server Hive Dump Through xp_cmdshell, SQL Server Spawns a Shell Through xp_cmdshell |
+| T1505.003 | Linux Web Shell File Creation, WAF Web Shell Upload Attempt Blocked, +3 more |
 | T1526 | Cloud Identity to Control-Plane Takeover |
 | T1530 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation, Cloud Identity to Control-Plane Takeover |
 | T1542 | Boot Configuration Change for Persistence |
 | T1543 | McAfee ePO - Multiple threats on same host, SUNBURST suspicious SolarWinds child processes (Normalized Process Events), TEARDROP memory-only dropper |
-| T1543.002 | Linux Systemd Service Persistence, Linux Persistence Indicator Score (Combined Methods) |
+| T1543.002 | Linux Systemd Service Persistence, NeuroSploit Beacon or Persistence on Linux, Linux Persistence Indicator Score (Combined Methods) |
 | T1543.003 | Windows Service Created with Suspicious Binary Path, Windows Service Creation via SC, +2 more |
 | T1546 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), SUNBURST network beacons |
 | T1546.001 | Default File Association Hijack |
 | T1546.002 | ScreenSaver Hijacking Persistence |
 | T1546.003 | Windows WMI Event Subscription Persistence, WMI Event Subscription Persistence |
-| T1546.004 | Linux Shell Profile Persistence |
+| T1546.004 | Linux Shell Profile Persistence, NeuroSploit Beacon or Persistence on Linux |
 | T1546.007 | Netsh Helper DLL Persistence |
 | T1546.008 | Accessibility Features Backdoor |
 | T1546.010 | AppInit DLLs Persistence |
@@ -333,7 +350,7 @@
 | T1546.012 | Image File Execution Options Debugger, Known Nylon Typhoon Registry modifications patterns, Persisting via IFEO Registry Key |
 | T1546.015 | COM Object Hijacking via Registry |
 | T1547 | Midnight Blizzard - suspicious rundll32.exe execution of vbscript |
-| T1547.001 | Registry Run Key Modification via Reg.exe, Startup Folder Modification, +2 more |
+| T1547.001 | Registry Run Key Modification via Reg.exe, Startup Folder Modification, +5 more |
 | T1547.003 | Time Provider DLL Persistence |
 | T1547.004 | Winlogon Helper DLL Modification |
 | T1547.005 | Security Support Provider DLL Persistence |
@@ -350,6 +367,7 @@
 | T1562.007 | OCI Route Table Update, AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
 | T1574.006 | Linux LD_PRELOAD Library Hijacking |
 | T1583 | OCI Action: AttachInternetGateway, OCI Action: CreateInternetGateway, OCI Action: CreateRouteTable |
+| T1611 | Carbonato Docker Worm Host Escape or Persistence |
 
 ### Privilege Escalation (51 techniques)
 
@@ -587,7 +605,7 @@
 | T1646 | CybleVision Alerts Darkweb Marketplace Alerts |
 | T1649 | ADCS ESC1: Subject Alternative Name Abuse via Certipy/Certify, ADCS ESC4: Certificate Template ACL Modification via Certipy, +5 more |
 
-### Discovery (61 techniques)
+### Discovery (63 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -597,31 +615,32 @@
 | T1008 | Contrast ADR - Security Incident Alert |
 | T1012 | BLUELIGHT RAT: Registry Enumeration of Security Products, Microsoft Entra ID Local Device Join Information and Transport Key Registry Keys Access, BLUELIGHT APT37 Kill Chain Correlation |
 | T1016 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Caldera - Network Configuration Recon via ipconfig and route (Windows), +2 more |
-| T1018 | Windows Remote System Discovery, Contrast ADR - Security Incident Alert |
+| T1018 | Windows Remote System Discovery, PentestCode os_hook Persistence and Discovery Command Templates on Windows, Contrast ADR - Security Incident Alert |
 | T1027 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host) |
 | T1033 | Caldera - System Owner and Identity Discovery via id/whoami (Linux), Caldera - System Owner and User Discovery (Windows), +2 more |
 | T1041 | MELTS: Last-Week Risk Exposure |
-| T1046 | Linux Network Service Scanning, Cyble Vision Alerts IOC'S, +3 more |
+| T1046 | Linux Network Service Scanning, Incalmo Per-Command Script or Tool Command Line, +5 more |
 | T1049 | Caldera - System Network Connections Discovery (Linux), Caldera - System Network Connections Discovery (Windows) |
-| T1053.005 | Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery |
+| T1053.005 | PentestCode os_hook Persistence and Discovery Command Templates on Windows, Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery |
 | T1055 | Contrast ADR - Security Incident Alert |
 | T1056.001 | BLUELIGHT: Attack Path (per Host) |
-| T1057 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Process Discovery via Tasklist |
-| T1059 | Detect Suspicious Commands Initiated by Webserver Processes, MELTS: Last-Week Risk Exposure |
+| T1057 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Process Discovery via Tasklist, Remote Process Listing With tasklist |
+| T1059 | MCP Kali Server Health Check or Tool Run Under Its API Server, Detect Suspicious Commands Initiated by Webserver Processes, MELTS: Last-Week Risk Exposure |
+| T1059.004 | Incalmo Per-Command Script or Tool Command Line |
 | T1069 | Windows Account or Group Enumeration Spike, OCI - Insecure metadata endpoint |
 | T1069.001 | Local Group Membership Discovery |
 | T1069.002 | Domain Admins Group Enumeration via net group, Security Group Enumeration: Rapid Membership Queries, Sysmon LDAP Reconnaissance |
 | T1071 | Cyble Vision Alerts IOC'S, AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
 | T1071.001 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), +3 more |
 | T1078 | Cloud Identity to Control-Plane Takeover, OCI Unusual API Caller - First Seen User-Agent |
-| T1082 | BLUELIGHT RAT: WMI System Enumeration from Browser Child, BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), +8 more |
+| T1082 | BLUELIGHT RAT: WMI System Enumeration from Browser Child, BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), +9 more |
 | T1083 | BLUELIGHT RAT: File Discovery from Browser Process, File and Directory Discovery via dir, +5 more |
 | T1087 | Windows Account or Group Enumeration Spike, Detect Suspicious Commands Initiated by Webserver Processes, OCI Unusual API Caller - First Seen User-Agent |
 | T1087.001 | Windows Account Discovery Commands |
 | T1087.002 | AD Enumeration via ADFind, BloodHound AD Enumeration, +5 more |
 | T1087.004 | OCI Cross-Compartment Activity Anomaly |
 | T1098 | Cloud Identity to Control-Plane Takeover |
-| T1105 | BLUELIGHT APT37 Kill Chain Correlation |
+| T1105 | hackingBuddyGPT lse.sh Enumeration on a Linux Target, BLUELIGHT APT37 Kill Chain Correlation |
 | T1113 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1133 | Cyble Vision Alerts IOC'S |
 | T1135 | Network Share Enumeration via Net View, Windows Network Share Discovery |
@@ -635,12 +654,13 @@
 | T1482 | Domain Trust Discovery via Nltest, PowerView / PowerSploit Domain Reconnaissance, +2 more |
 | T1486 | Cyble Vision Alerts IOC'S |
 | T1518 | Software Discovery via WMIC |
-| T1518.001 | Query Registry for Security Products |
+| T1518.001 | Query Registry for Security Products, Remote Process Listing With tasklist |
 | T1526 | SOCRadar Audit Analysis, Cloud Control-Plane Discovery Burst, Cloud Identity to Control-Plane Takeover |
 | T1528 | Cloud Identity: AiTM Token Abuse, MELTS: Last-Week Risk Exposure |
 | T1530 | Cloud Identity: AiTM Token Abuse, Cloud Identity to Control-Plane Takeover, +4 more |
 | T1537 | Cyble Vision Alerts Bitbucket, Cyble Vision Alerts Cloud Storage, Cyble Vision Alerts Docker |
 | T1538 | Cloud Identity: AiTM Token Abuse |
+| T1547.001 | PentestCode os_hook Persistence and Discovery Command Templates on Windows |
 | T1552 | Cyble Vision Alerts Bitbucket, Cyble Vision Alerts Leaked Credentials |
 | T1552.005 | Web-to-Cloud: Compromised Cloud Identity |
 | T1555.003 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), BLUELIGHT: Total Detections (24h) |
@@ -1508,6 +1528,67 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | 314 | PowerShell Execution via Alternate Shell | 🔵 low | T1059.001 | 22 | - |
 | 315 | Process Discovery via Tasklist | 🔵 low | T1057 | 9 | - |
 | 316 | Software Discovery via WMIC | 🔵 low | T1518 | 6 | - |
+
+## Agentic attack detections
+
+| Title | Severity | MITRE |
+|-------|----------|-------|
+| [Ares Certipy Output File Names](queries/agentic/ares_proc_creation_lnx_ares_certipy_output_names.json) | 🟡 medium | T1649 |
+| [Ares Hashcat or John Session Name](queries/agentic/ares_proc_creation_lnx_ares_crack_sessions.json) | 🟡 medium | T1110.002 |
+| [Ares Kerberos Ticket Helpers](queries/agentic/ares_proc_creation_lnx_ares_kerberos_helpers.json) | 🟠 high | T1558.001, T1550.003 |
+| [Ares Minted Machine Account Created With impacket-addcomputer](queries/agentic/ares_proc_creation_lnx_ares_machine_account.json) | 🟠 high | T1136.002 |
+| [Ares Orchestrator or Worker Service](queries/agentic/ares_proc_creation_lnx_ares_services.json) | 🟡 medium | T1588.002 |
+| [Ares Shadow Credentials Passphrase or PFX Name](queries/agentic/ares_proc_creation_lnx_ares_shadow_credentials.json) | 🟠 high | T1649 |
+| [Ares SQL Server Hive Dump Through xp_cmdshell](queries/agentic/ares_proc_creation_win_ares_mssql_hive_dump.json) | 🟠 high | T1003.002, T1059.001, T1505.001 |
+| [Ares Worker Starting Active Directory Attack Tools](queries/agentic/ares_proc_creation_lnx_ares_tool_children.json) | 🟡 medium | T1588.002 |
+| [AutoPentester Agent, Tree Window or Child Process](queries/agentic/autopentester_proc_creation_lnx_autopentester_agent.json) | 🟡 medium | T1059.006, T1059.004 |
+| [Cairn Agent Worker or Dispatcher Command Line](queries/agentic/cairn_proc_creation_lnx_cairn_worker_command_line.json) | 🟠 high | T1059.004 |
+| [Carbonato Docker Worm Host Escape or Persistence](queries/agentic/hermes_proc_creation_lnx_carbonato_docker_host_escape.json) | 🟠 high | T1611 |
+| [CHYing-agent Python Tool Call in Its Kali Container](queries/agentic/chying-agent_proc_creation_lnx_chying_agent_python_exec.json) | 🟠 high | T1059.006 |
+| [Cochise AI Pentest Agent User List in AD Attack Commands](queries/agentic/cochise_proc_creation_lnx_cochise_osint_userlist.json) | 🟡 medium | T1110.003, T1558.004 |
+| [CTF Agent Sandbox Command Wrapper in a Container](queries/agentic/ctf-agent_proc_creation_lnx_ctf_agent_sandbox_command_wrapper.json) | 🔵 low | T1059.004 |
+| [CyberStrikeAI Implant Linux Persistence or curl Beacon](queries/agentic/cyberstrikeai_proc_creation_lnx_cyberstrikeai_persistence_or_curl_beacon.json) | 🟠 high | T1053.003, T1071.001 |
+| [CyberStrikeAI Implant Windows Persistence Named SystemUpdate](queries/agentic/cyberstrikeai_proc_creation_win_cyberstrikeai_persistence.json) | 🟠 high | T1547.001, T1053.005 |
+| [Decepticon Sandbox, Agent Server or C2 Container Process](queries/agentic/decepticon_proc_creation_lnx_decepticon_sandbox.json) | 🟠 high | T1059.004, T1219 |
+| [H-Pentest Scanner Command Line or Sandbox Script](queries/agentic/h-pentest_proc_creation_lnx_h_pentest_scanners_and_sandbox.json) | 🟠 high | T1595.002, T1595.003, T1059.006 |
+| [hackingBuddyGPT Local Shell Command Markers Sent Through tmux](queries/agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_tmux_shell_markers.json) | 🟡 medium | T1059.004 |
+| [hackingBuddyGPT lse.sh Enumeration on a Linux Target](queries/agentic/hackingbuddygpt_proc_creation_lnx_hackingbuddygpt_lse_on_target.json) | 🟡 medium | T1082, T1105 |
+| [HackSynth Agent Command Wrapper in a Container](queries/agentic/hacksynth_proc_creation_hacksynth_command_wrapper.json) | 🔵 low | T1059.004 |
+| [HackSynth Attackbox Setup Command](queries/agentic/hacksynth_proc_creation_hacksynth_attackbox_setup.json) | 🟡 medium | T1059.004, T1588.002 |
+| [HexStrike Server or MCP Client Process](queries/agentic/hexstrike_proc_creation_lnx_hexstrike_server_or_mcp_client.json) | 🟠 high | T1059.004 |
+| [Hexstrike-redteam BOAZ Evasive Payload Build](queries/agentic/hexstrike-redteam_proc_creation_lnx_hexstrike_redteam_boaz_payload_build.json) | 🟠 high | T1587.001, T1027.002 |
+| [Incalmo C2 Server or Its Celery Worker](queries/agentic/incalmo_proc_creation_lnx_incalmo_c2_server.json) | 🟠 high | T1071.001 |
+| [Incalmo Per-Command Script or Tool Command Line](queries/agentic/incalmo_proc_creation_lnx_incalmo_action_commands.json) | 🟡 medium | T1059.004, T1046 |
+| [Incalmo Spreading a Caldera Sandcat Implant](queries/agentic/incalmo_proc_creation_lnx_incalmo_implant_start.json) | 🟠 high | T1021.004, T1570, T1105 |
+| [LazyOwn C2 Server, MCP Server or Launcher Started](queries/agentic/lazyown_proc_creation_lnx_lazyown_c2_or_mcp.json) | 🟠 high | T1059.006, T1071.001, T1588.002 |
+| [MCP Kali Server Health Check or Tool Run Under Its API Server](queries/agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_child.json) | 🟡 medium | T1059, T1046 |
+| [MCP Kali Server Metasploit Resource File Run](queries/agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_msf_resource.json) | 🟠 high | T1059 |
+| [Nebula Agent Command in Its Kali Container](queries/agentic/nebula_proc_creation_lnx_nebula_agent_containers.json) | 🟡 medium | T1059.004, T1610 |
+| [Nebula Core, Desktop Sidecar or Browser Sidecar Process](queries/agentic/nebula_proc_creation_lnx_nebula_core.json) | 🔵 low | T1588.002 |
+| [NeuroSploit Beacon or Persistence on Linux](queries/agentic/neurosploit_proc_creation_lnx_neurosploit_beacon_persistence.json) | 🟠 high | T1071.001, T1053.003, T1546.004, T1543.002 |
+| [NeuroSploit Beacon Windows Persistence Named NSUpdate](queries/agentic/neurosploit_proc_creation_win_neurosploit_nsupdate_persistence.json) | 🟠 high | T1053.005, T1547.001 |
+| [NyxStrike Server, MCP Client or Tool Started by the Server](queries/agentic/nyxstrike_proc_creation_lnx_nyxstrike_server_or_mcp_client.json) | 🟠 high | T1059.004 |
+| [PentAGI Agent Command Wrapper](queries/agentic/pentagi_proc_creation_lnx_pentagi_agent_command_wrapper.json) | 🟠 high | T1059.004 |
+| [Pentest Copilot Agent Command Wrapper or Subscription Transport](queries/agentic/pentest-copilot_proc_creation_lnx_pentest_copilot_agent.json) | 🟡 medium | T1059.004 |
+| [PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host](queries/agentic/pentestagent_proc_creation_lnx_pentestagent_paper_agents.json) | 🔵 low | T1059.006, T1595.002 |
+| [PentestCode os_hook Persistence and Discovery Command Templates on Windows](queries/agentic/pentestcode_proc_creation_win_pentestcode_os_hook_commands.json) | 🟡 medium | T1053.005, T1547.001, T1018 |
+| [PentestCode Pivot Binary Staging or Tunnel Agent on a Foothold](queries/agentic/pentestcode_proc_creation_lnx_pentestcode_pivot_staging.json) | 🟠 high | T1105, T1572 |
+| [Remote Process Listing With tasklist](queries/agentic/general_proc_creation_win_remote_tasklist.json) | 🟡 medium | T1057, T1518.001 |
+| [Sage (Mythic) AI Operator Container Processes](queries/agentic/sage-mythic_proc_creation_lnx_sage_mythic_container.json) | 🟡 medium | T1588.007 |
+| [Sage (Mythic) Encoded Marker Script Such as Its Defender Change](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_encoded_marker_script.json) | 🟠 high | T1059.001, T1685 |
+| [Sage (Mythic) Proof Marker or Proof File in a Command Line](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_proof_commands.json) | 🟠 high | T1047, T1059.003, T1649 |
+| [Sage (Mythic) Remote Execution Through a SageExec Scheduled Task](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_remote_exec_task.json) | 🟠 high | T1053.005, T1021.002 |
+| [sapper-v2 Agent Orchestration on a Host](queries/agentic/sapper-v2_proc_creation_lnx_sapper_v2_agents.json) | 🟡 medium | T1059.004, T1595.002 |
+| [Scanner Started Directly by Guardian](queries/agentic/guardian_proc_creation_guardian_tool_child.json) | 🟡 medium | T1595.002 |
+| [Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit](queries/agentic/artex_proc_creation_win_fake_edge_update_task.json) | 🔴 critical | T1053.005 |
+| [SQL Server Spawns a Shell Through xp_cmdshell](queries/agentic/general_proc_creation_win_sqlserver_spawns_shell.json) | 🟠 high | T1059.003, T1505.001 |
+| [Svchost Running Outside the Windows System Folder](queries/agentic/general_proc_creation_win_svchost_unusual_location.json) | 🟠 high | T1036.005, T1574.001 |
+| [Vigilo Platform or White-Box Agent on a Host](queries/agentic/vigilo_proc_creation_lnx_vigilo_platform.json) | 🔵 low | T1588.002, T1059.004 |
+| [VulnBot Shell Setup on the Kali Host It Drives](queries/agentic/vulnbot_proc_creation_lnx_vulnbot_kali_shell_setup.json) | 🟡 medium | T1059.004 |
+| [Web or Database Service Spawns a Shell or Download Tool on Linux](queries/agentic/general_proc_creation_lnx_web_service_spawns_shell_or_downloader.json) | 🟡 medium | T1059.004, T1505.003 |
+| [Web or Database Service Spawns a Shell or Download Tool on Windows](queries/agentic/general_proc_creation_win_web_service_spawns_shell.json) | 🟡 medium | T1059.001, T1059.003, T1505.003 |
+| [Windows System Binary Name Running From the Wrong Folder](queries/agentic/general_proc_creation_win_system_binary_masquerade.json) | 🟠 high | T1036.005 |
+| [Xalgorix Agent on a Host](queries/agentic/xalgorix_proc_creation_lnx_xalgorix_agent.json) | 🟡 medium | T1059.004 |
 
 ## Microsoft Sentinel Converted Queries
 
@@ -2377,4 +2458,4 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | OCI VCN Peering Connection Created | SC-7 | CAT II | medium |
 
 ---
-*Generated from 522 Sigma source rules routed to 545 top-level detection queries and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*
+*Generated from 578 Sigma source rules routed to 545 top-level detection queries, 56 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*

@@ -1,0 +1,37 @@
+{
+  "title": "Ares Kerberos Ticket Helpers",
+  "description": "Detects Ares (dreadnode/ares) using forged or requested Kerberos tickets. Ares writes its cross-realm TGS helper\ncross_realm_tgs.py next to the ticket and runs python3 <dir>/cross_realm_tgs.py --in-ccache ... --target-realm ...\n(privesc/trust.rs:13,181-235,452-470), and keeps golden, silver and inter-realm tickets in the fixed folder\n/tmp/ares-tickets (privesc/delegation.rs:166, privesc/trust.rs:133), which shows up in tool arguments such as\nbloodyAD ccache=/tmp/ares-tickets/<name>.ccache.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*cross_realm_tgs.py*' and 'Command Line' like '*--in-ccache*')) or ('Command Line' like '*/tmp/ares-tickets/*') ))",
+  "sigma_id": "7310d24c-036c-5a42-8cca-a94f21e26a69",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.credential-access",
+    "attack.t1558.001",
+    "attack.lateral-movement",
+    "attack.t1550.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "credential-access",
+      "lateral-movement"
+    ],
+    "techniques": [
+      "T1558.001",
+      "T1550.003"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized Ares operations"
+  ]
+}

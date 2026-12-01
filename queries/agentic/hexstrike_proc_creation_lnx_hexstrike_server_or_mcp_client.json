@@ -1,0 +1,33 @@
+{
+  "title": "HexStrike Server or MCP Client Process",
+  "description": "Detects the HexStrike tool server, its MCP client, and tools started by the server.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*hexstrike_server.py*' or 'Command Line' like '*hexstrike_mcp.py*')) or ('Parent Command Line' like '*hexstrike_server.py*') ))",
+  "sigma_id": "23f271ff-3e26-57ca-81ec-347c96db618e",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized red team use of HexStrike"
+  ]
+}

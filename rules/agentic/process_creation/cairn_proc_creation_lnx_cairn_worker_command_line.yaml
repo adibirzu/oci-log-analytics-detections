@@ -1,0 +1,40 @@
+title: Cairn Agent Worker or Dispatcher Command Line
+id: 47a4767c-bd74-5162-82ff-286d6b159e35
+status: experimental
+description: 'Detects command lines that only Cairn produces: the Codex worker''s
+  model_provider="cairn" override, the Pi worker''s
+
+  --provider cairn and /tmp/cairn-pi/ agent folder, the dispatcher and server entry
+  points, and the cairn-dispatch-
+
+  worker containers.
+
+  '
+references:
+- https://github.com/oritera/Cairn
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/cairn/sigma/process_creation/proc_creation_lnx_cairn_worker_command_line.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-21
+tags:
+- attack.execution
+- attack.t1059.004
+logsource:
+  product: linux
+  category: process_creation
+detection:
+  selection:
+    CommandLine|contains:
+    - model_provider="cairn"
+    - model_providers.cairn.base_url
+    - --provider cairn
+    - /tmp/cairn-pi/
+    - /tmp/cairn-prompts/
+    - cairn dispatch --config
+    - cairn-dispatch-
+    - cairn-worker-container
+  condition: selection
+falsepositives:
+- Authorized red team use of Cairn
+level: high
+version: 1

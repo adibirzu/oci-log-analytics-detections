@@ -1,0 +1,37 @@
+{
+  "title": "Vigilo Platform or White-Box Agent on a Host",
+  "description": "Detects Vigilo running (certeu/vigilo at 82c2d353): its white-box worker (src.temporal.worker on a vigilo- task\nqueue), its grey-box worker (src.greybox_web.worker), its API (src.webapi.main), the helper commands its agents run\n(vigilo-record, save-deliverable), and the coding agent CLIs it starts with approvals off whose prompt contains\n\"authorised security assessment run by Vigilo\".\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*src.temporal.worker --serve --task-queue vigilo-*' or 'Command Line' like '*-m src.greybox_web.worker*' or 'Command Line' like '*-m src.webapi.main*' or 'Command Line' like '*/usr/local/bin/vigilo-record*' or 'Command Line' like '*vigilo-record show *' or 'Command Line' like '*vigilo-record verdict *' or 'Command Line' like '*vigilo-record lead *')) or ( ('Command Line' like '*authorised security assessment run by Vigilo*') and (('Command Line' like '*--dangerously-skip-permissions*' or 'Command Line' like '*--dangerously-bypass-approvals-and-sandbox*')) ))",
+  "sigma_id": "1baadfc6-4123-5648-b8c8-891d07ba1ce8",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Security teams running Vigilo"
+  ]
+}

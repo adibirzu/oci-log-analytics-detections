@@ -1,0 +1,34 @@
+{
+  "title": "Remote Process Listing With tasklist",
+  "description": "Detects tasklist run against a remote machine. ARTEX agents ran tasklist across a domain to find\nWindows hosts with no endpoint sensor before moving there. Many hits from one host in a short window\nare the strong signal.\n",
+  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( ((('Process Name' like '*\\\\\\\\tasklist.exe') or ('Original File Name' = 'tasklist.exe'))) and ('Command Line' like '* /s *') ))",
+  "sigma_id": "c6af9e44-96e1-55dc-8ad2-ac1e0c15ac0b",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.discovery",
+    "attack.t1057",
+    "attack.t1518.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "discovery"
+    ],
+    "techniques": [
+      "T1057",
+      "T1518.001"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "Windows Sysmon Events",
+      "Windows Sysmon Operational Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "falsepositives": [
+    "Administrators and inventory scripts checking remote processes"
+  ]
+}

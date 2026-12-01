@@ -1,0 +1,33 @@
+{
+  "title": "PentAGI Agent Command Wrapper",
+  "description": "Detects the shell wrapper PentAGI puts around every agent command in its Kali worker container: it ignores hangups,\nraises the process's oom_score_adj by one to mark the flow, then runs the command with exec sh -c \"$0\".\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*trap \"\" HUP*' and 'Command Line' like '*/proc/self/oom_score_adj*' and 'Command Line' like '*exec sh -c \"$0\"*')))",
+  "sigma_id": "eb9c13d9-3bf1-59c9-9201-c1a85e1bd94c",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized red team use of PentAGI"
+  ]
+}

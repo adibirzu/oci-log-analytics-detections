@@ -105,6 +105,9 @@ def _load_query_files(directory, relative_prefix="", extra_flags=None):
 def load_query_surfaces(queries_dir=QUERIES_DIR, apps_dir=APPS_DIR, hunting_dir=HUNTING_DIR):
     """Load detection, app/APM, and hunting query surfaces."""
     detections = _load_query_files(queries_dir)
+    agentic_queries = _load_query_files(
+        Path(queries_dir) / "agentic", relative_prefix="agentic/", extra_flags={"_is_agentic": True},
+    )
     sentinel_dir = Path(queries_dir) / "sentinel"
     sentinel_queries = _load_query_files(
         sentinel_dir,
@@ -113,7 +116,7 @@ def load_query_surfaces(queries_dir=QUERIES_DIR, apps_dir=APPS_DIR, hunting_dir=
     )
     app_queries = _load_query_files(apps_dir, relative_prefix="apps/", extra_flags={"_is_app": True})
     hunting = _load_query_files(hunting_dir, relative_prefix="hunting/", extra_flags={"_is_hunting": True})
-    return detections + sentinel_queries, app_queries, hunting
+    return detections + agentic_queries + sentinel_queries, app_queries, hunting
 
 
 def _count_saved_query_files(directory):
@@ -176,14 +179,16 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
     w = lines.append
     inventory = inventory or get_inventory_counts()
     sentinel_queries = [q for q in queries if q.get("source_type") == "microsoft_sentinel"]
-    base_queries = [q for q in queries if q.get("source_type") != "microsoft_sentinel"]
+    agentic_queries = [q for q in queries if q.get("_is_agentic")]
+    base_queries = [q for q in queries if not q.get("_is_agentic") and q.get("source_type") != "microsoft_sentinel"]
     source_derived_app_queries = [q for q in app_queries if q.get("sigma_id")]
     curated_app_queries = [q for q in app_queries if not q.get("sigma_id")]
 
     w("# Detection Rule Catalog")
     w("")
     w(
-        f"> **{len(base_queries)} base detection queries** + **{len(sentinel_queries)} Microsoft Sentinel conversions** "
+        f"> **{len(base_queries)} base detection queries** + **{len(agentic_queries)} agentic attack detections** "
+        f"+ **{len(sentinel_queries)} Microsoft Sentinel conversions** "
         f"+ **{len(app_queries)} app/APM queries** + **{len(hunting)} hunting queries**"
     )
     w("")
@@ -195,6 +200,7 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
     w("| Content Surface | Count | Notes |")
     w("|-----------------|-------|-------|")
     w(f"| Base detection queries | {len(base_queries)} | Sigma-derived detections in `queries/` |")
+    w(f"| Agentic attack detections | {len(agentic_queries)} | Sigma-derived detections in `queries/agentic/` |")
     w(f"| Microsoft Sentinel conversions | {len(sentinel_queries)} | Source-derived converted detections in `queries/sentinel/` |")
     w(
         f"| App/APM queries | {len(app_queries)} | "
@@ -207,7 +213,8 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
     source_breakdown = inventory["source_rule_breakdown"]
     w(
         f"**Source YAML rules:** {inventory['source_yaml_rules']} total "
-        f"(cloud: {source_breakdown.get('cloud', 0)}, linux: {source_breakdown.get('linux', 0)}, "
+        f"(agentic: {source_breakdown.get('agentic', 0)}, cloud: {source_breakdown.get('cloud', 0)}, "
+        f"linux: {source_breakdown.get('linux', 0)}, "
         f"web: {source_breakdown.get('web', 0)}, windows: {source_breakdown.get('windows', 0)})"
     )
     w("")
@@ -236,7 +243,7 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
     w("")
 
     # ART Coverage
-    testable = [q for q in base_queries
+    testable = [q for q in base_queries + agentic_queries
                 if q.get("logsource", {}).get("product") in ("windows", "linux")]
     with_art = [q for q in testable if q.get("atomic_red_team", {}).get("has_tests")]
     if testable:
@@ -247,7 +254,7 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
         w("")
 
     # STIG
-    stig_rules = [q for q in base_queries + source_derived_app_queries if q.get("stig_ids")]
+    stig_rules = [q for q in base_queries + agentic_queries + source_derived_app_queries if q.get("stig_ids")]
     if stig_rules:
         stig_ids = set()
         for q in stig_rules:
@@ -355,6 +362,18 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
                 w(f"| {i} | {title} | {emoji} {level} | {techniques} | {stig} |")
         w("")
 
+    if agentic_queries:
+        w("## Agentic attack detections")
+        w("")
+        w("| Title | Severity | MITRE |")
+        w("|-------|----------|-------|")
+        for q in sorted(agentic_queries, key=lambda query: query["title"].casefold()):
+            level = q.get("level", "medium")
+            emoji = SEVERITY_EMOJI.get(level, "")
+            techniques = ", ".join(q.get("mitre_attack", {}).get("techniques", [])) or "-"
+            w(f"| [{q['title']}](queries/{q['_file']}) | {emoji} {level} | {techniques} |")
+        w("")
+
     if sentinel_queries:
         w("## Microsoft Sentinel Converted Queries")
         w("")
@@ -413,7 +432,8 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
     w("---")
     w(
         f"*Generated from {inventory['source_yaml_rules']} Sigma source rules routed to "
-        f"{len(base_queries)} top-level detection queries and {len(source_derived_app_queries)} browser app queries, "
+        f"{len(base_queries)} top-level detection queries, {len(agentic_queries)} agentic attack detections, "
+        f"and {len(source_derived_app_queries)} browser app queries, "
         f"plus {len(sentinel_queries)} Microsoft Sentinel conversions, "
         f"{len(curated_app_queries)} curated app/APM analytics, and {len(hunting)} hunting queries*"
     )
@@ -425,7 +445,8 @@ def generate_json_catalog(queries, app_queries, hunting, inventory=None):
     """Generate machine-readable catalog."""
     inventory = inventory or get_inventory_counts()
     sentinel_queries = [q for q in queries if q.get("source_type") == "microsoft_sentinel"]
-    base_queries = [q for q in queries if q.get("source_type") != "microsoft_sentinel"]
+    agentic_queries = [q for q in queries if q.get("_is_agentic")]
+    base_queries = [q for q in queries if not q.get("_is_agentic") and q.get("source_type") != "microsoft_sentinel"]
     source_derived_app_queries = [q for q in app_queries if q.get("sigma_id")]
     curated_app_queries = [q for q in app_queries if not q.get("sigma_id")]
     total_content_items = len(queries) + len(app_queries) + len(hunting)
@@ -443,12 +464,13 @@ def generate_json_catalog(queries, app_queries, hunting, inventory=None):
             "source_rule_breakdown": inventory["source_rule_breakdown"],
             "generated_detection_queries": len(queries),
             "generated_base_detection_queries": len(base_queries),
+            "generated_agentic_queries": len(agentic_queries),
             "generated_sentinel_queries": inventory.get("generated_sentinel_queries", len(sentinel_queries)),
             "generated_app_queries": inventory["generated_app_queries"],
             "source_derived_app_queries": len(source_derived_app_queries),
             "curated_app_queries": len(curated_app_queries),
             "generated_hunting_queries": len(hunting),
-            "generated_sigma_queries": len(base_queries) + len(source_derived_app_queries),
+            "generated_sigma_queries": len(base_queries) + len(agentic_queries) + len(source_derived_app_queries),
             "total_query_artifacts": total_content_items,
             "legacy_dirs": inventory["legacy_dirs"],
         },
@@ -478,9 +500,12 @@ def generate_json_catalog(queries, app_queries, hunting, inventory=None):
     def maturity_fields(q, surface):
         dashboard_meta = q.get("dashboard", {})
         is_source_derived = bool(q.get("sigma_id") or q.get("sentinel_id"))
+        default_maturity = "production" if is_source_derived else "curated"
+        if q.get("_is_agentic"):
+            default_maturity = "validated_locally"
         return {
             "content_lifecycle": q.get("content_lifecycle", "validated_locally"),
-            "detection_maturity": q.get("detection_maturity", "production" if is_source_derived else "curated"),
+            "detection_maturity": q.get("detection_maturity", default_maturity),
             "source_confidence": q.get("source_confidence", "high" if is_source_derived else "medium"),
             "field_coverage": q.get("field_coverage", "not_evaluated"),
             "test_data_coverage": q.get(
@@ -586,7 +611,7 @@ def generate_json_catalog(queries, app_queries, hunting, inventory=None):
     catalog["inventory"]["combined_mitre_tactics"] = len(combined_tactics)
 
     # ART coverage stats
-    testable = [q for q in base_queries
+    testable = [q for q in base_queries + agentic_queries
                 if q.get("logsource", {}).get("product") in ("windows", "linux")]
     with_art = [q for q in testable if q.get("atomic_red_team", {}).get("has_tests")]
     total_tests = sum(q.get("atomic_red_team", {}).get("test_count", 0) for q in testable)

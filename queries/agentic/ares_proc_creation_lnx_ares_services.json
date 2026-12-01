@@ -1,0 +1,34 @@
+{
+  "title": "Ares Orchestrator or Worker Service",
+  "description": "Detects the Ares (dreadnode/ares) processes on its attack box. The orchestrator is started as a transient unit,\nsystemd-run --unit=ares-orchestrator.service --slice=system-ares.slice ... /usr/local/bin/ares orchestrator\n(.taskfiles/ec2/scripts/launch-orchestrator.sh.tmpl:73-108), and each worker role runs from the ares@<role>.service\ntemplate as /usr/local/bin/ares worker (ansible/roles/redis/templates/ares@.service.j2:8,31). The single binary\nis named ares, a common word, so the rule needs the install path or the unit names.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*/usr/local/bin/ares orchestrator*' or 'Command Line' like '*/usr/local/bin/ares worker*' or 'Command Line' like '*--unit=ares-orchestrator.service*' or 'Command Line' like '*--slice=system-ares.slice*')))",
+  "sigma_id": "2006b526-b24f-5657-8a0e-505f46cc5025",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ]
+  },
+  "falsepositives": [
+    "Authorized Ares deployments",
+    "Unrelated software installed as /usr/local/bin/ares with orchestrator or worker subcommands"
+  ]
+}

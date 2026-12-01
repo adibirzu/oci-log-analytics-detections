@@ -51,7 +51,10 @@ jobs:
       - name: Verify rule count
         run: |
           RULE_COUNT=$(find rules -name '*.yaml' -type f | wc -l)
-          QUERY_COUNT=$(find queries -name '*.json' -not -name 'manifest.json' -not -name 'catalog.json' -maxdepth 1 | wc -l)
+          QUERY_COUNT=$({
+            find queries -maxdepth 1 -name '*.json' -not -name 'manifest.json' -not -name 'catalog.json'
+            find queries/agentic -maxdepth 1 -type f -name '*.json'
+          } | wc -l)
           echo "Rules: $RULE_COUNT, Queries: $QUERY_COUNT"
           # Some rules (multi-selection Sigma rules) generate more than one
           # query, so exact equality is wrong. Every rule must generate at

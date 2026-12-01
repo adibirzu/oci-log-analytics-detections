@@ -1,0 +1,34 @@
+{
+  "title": "Svchost Running Outside the Windows System Folder",
+  "description": "Detects svchost.exe started from any folder other than System32 or SysWOW64. In the VAPOR PANDA\ncampaign a renamed GameHook binary named svchost.exe side-loaded the BLOODALCHEMY backdoor.\n",
+  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (('Process Name' like '*\\\\\\\\svchost.exe') and not ( (('Process Name' like 'C:\\\\\\\\Windows\\\\\\\\System32\\\\\\\\*' or 'Process Name' like 'C:\\\\\\\\Windows\\\\\\\\SysWOW64\\\\\\\\*' or 'Process Name' like 'C:\\\\\\\\Windows\\\\\\\\WinSxS\\\\\\\\*')) ))",
+  "sigma_id": "eae4b702-9723-5393-8d23-37295c6d40ea",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.stealth",
+    "attack.t1036.005",
+    "attack.t1574.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "stealth"
+    ],
+    "techniques": [
+      "T1036.005",
+      "T1574.001"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "Windows Sysmon Events",
+      "Windows Sysmon Operational Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "falsepositives": [
+    "Unknown"
+  ]
+}

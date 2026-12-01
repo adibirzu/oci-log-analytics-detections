@@ -66,7 +66,9 @@ def run_live(args, report):
         with query_deadline(args.timeout):
             wait_for_upload(
                 la, namespace, uploads,
-                lambda: query_hits(la, namespace, compartment, None, marker, start, end) == 2 * len(samples),
+                lambda: query_hits(
+                    la, namespace, compartment, None, marker, start, end, max_count=2 * len(samples) + 1,
+                ) == 2 * len(samples),
                 args.timeout,
             )
     except TimeoutError:

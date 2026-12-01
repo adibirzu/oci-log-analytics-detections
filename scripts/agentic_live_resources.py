@@ -211,7 +211,7 @@ def wait_for_upload(client, namespace, uploads, visible, timeout):
     raise HarnessStop("Timed out waiting for uploaded marker records to become searchable.")
 
 
-def query_hits(client, namespace, compartment, query, marker, start, end, control=None, source=None):
+def query_hits(client, namespace, compartment, query, marker, start, end, control=None, source=None, *, max_count=100):
     if not re.fullmatch(r"agentic-[a-zA-Z0-9-]+", marker):
         raise ValueError("Unexpected synthetic run marker")
     if control not in {None, "positive", "negative"}:
@@ -227,7 +227,7 @@ def query_hits(client, namespace, compartment, query, marker, start, end, contro
         compartment_id=compartment, compartment_id_in_subtree=False,
         query_string=f"{scope} and ({query})" if query else scope, sub_system="LOG",
         time_filter=oci.log_analytics.models.TimeRange(time_start=start, time_end=end, time_zone="UTC"),
-        max_total_count=100, should_include_total_count=True,
+        max_total_count=max_count, should_include_total_count=True,
     )
     result = client.query(namespace_name=namespace, query_details=details, retry_strategy=NO_RETRY).data
     return result.total_count if result.total_count is not None else len(result.items or [])

@@ -43,4 +43,5 @@ detection:
 falsepositives:
 - Penetration testers and security teams running Nebula
 level: low
+sigma_value_escapes: true
 version: 1

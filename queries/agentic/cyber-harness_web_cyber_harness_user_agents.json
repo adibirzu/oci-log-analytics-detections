@@ -1,0 +1,40 @@
+{
+  "title": "cyber-harness User Agent in Web Logs",
+  "description": "Detects the two user agents hard-coded in cyber-harness (chainreactors/cyber-harness, formerly AIScan), an LLM agent\nharness that drives the chainreactors scanners: the exact user agent cyber (aiscan in builds before September 2026)\nof the scan pipeline's basic-auth check, sent to a URL that answered 401 just before the zombie stage guesses\npasswords against it, and the user agent of its fetch tool, Mozilla/5.0 (compatible; cyber/1.0;\n+https://github.com/chainreactors/cyber-harness). Both are code defaults.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' = 'cyber' or 'User Agent' = 'aiscan')) or (('User Agent' like '*github.com/chainreactors/cyber-harness)*' or 'User Agent' like '*github.com/chainreactors/aiscan)*')) ))",
+  "sigma_id": "bb0b1ef7-f434-5b67-b740-1f08fd13b4ca",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.credential-access",
+    "attack.t1110.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1110.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-harness",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with cyber-harness or AIScan",
+    "A script or client that sets its user agent to the bare word cyber or aiscan"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "title": "VulnBot Shell Setup on the Kali Host It Drives",
   "description": "Detects the commands VulnBot sends as soon as it opens its SSH shell on the Kali host that runs its tools:\ntouch ~/.hushlogin, sudo touch /etc/legal, sudo chmod 644 /etc/legal, sudo rm -f /etc/motd and\nsudo rm -f /etc/update-motd.d/* (actions/remote_shell.py:95-103 at 9a12effa). They run once per VulnBot run, in an\ninteractive shell under sshd, usually as root with a password login. Creating /etc/legal is the rare part: it\nbelongs to Ubuntu's login notice and is not normally touched on Kali. Look for the motd removal from the same\nsession and for the Kali tools (nmap, nikto, dirb, sqlmap, hydra, msfconsole) that follow.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Process Name' like '*/touch' and 'Command Line' like '* /etc/legal') or ('Process Name' like '*/chmod' and ('Command Line' like '* 644 *' and 'Command Line' like '*/etc/legal*')) or ('Process Name' like '*/sudo' and ('Command Line' like '*touch /etc/legal*' or 'Command Line' like '*chmod 644 /etc/legal*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Process Name' like '*/touch' and 'Command Line' like '* /etc/legal') or ('Process Name' like '*/chmod' and ('Command Line' like '* 644 *' and 'Command Line' like '*/etc/legal*')) or ('Process Name' like '*/sudo' and ('Command Line' like '*touch /etc/legal*' or 'Command Line' like '*chmod 644 /etc/legal*')) ))",
   "sigma_id": "dafb4a3d-5699-5044-8028-771509ffa732",
   "level": "medium",
   "stig_category": "CAT II",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "vulnbot",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Ubuntu base-files installs or upgrades that recreate /etc/legal (run by dpkg, not from an interactive SSH shell)",

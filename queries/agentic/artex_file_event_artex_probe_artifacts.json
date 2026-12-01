@@ -1,0 +1,35 @@
+{
+  "title": "ARTEX Probe Artifact Created",
+  "description": "Detects files created with the names and folders ARTEX agents use for their own test artifacts.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and ((('Target Filename' like '*artex-probe-*' or 'Target Filename' like '*\\\\ProgramData\\\\artx5v\\\\*' or 'Target Filename' like '*zzartx0000.php*')))",
+  "sigma_id": "c5af5255-c664-5237-9359-34a102f431d1",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

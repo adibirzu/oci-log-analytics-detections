@@ -1,0 +1,35 @@
+{
+  "title": "0security Cloud Host Lookup",
+  "description": "Detects a lookup of cloud.0.security, the default host of 0security's cloud service (cloud credentials and the\nWindows evidence worker). It is used only when an operator has configured a cloud token.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (('Query Name' = 'cloud.0.security'))",
+  "sigma_id": "b2286c95-c336-5cbf-9579-4e315fcc1913",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "zerosecurity",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Developers and security teams who use the 0security cloud service"
+  ]
+}

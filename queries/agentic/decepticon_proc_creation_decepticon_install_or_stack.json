@@ -1,0 +1,39 @@
+{
+  "title": "Decepticon AI Red Team Agent Installed or Started",
+  "description": "Detects the Decepticon installer (curl https://decepticon.red/install | bash, irm https://decepticon.red/install.ps1),\nthe Decepticon launcher commands, and its containers being pulled or run from ghcr.io/bittersecurity/decepticon-*\n(litellm, sandbox, langgraph, cli, skillogy, rea, c2-sliver, c2-havoc).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*decepticon.red/install*' or 'Command Line' like '*raw.githubusercontent.com/BitterSecurity/Decepticon/*')) or ('Command Line' matches '(^|[/\\\\\\\\\\\\s])decepticon(\\\\.exe)?[\"\\']?\\\\s+(onboard|start|stop|status|doctor|update|attach|resume|mcp\\\\s+serve)(\\\\s|$)') or ('Command Line' like '*ghcr.io/bittersecurity/decepticon-*') or (('Command Line' like '*decepticon-sandbox*' or 'Command Line' like '*decepticon-langgraph*' or 'Command Line' like '*decepticon-c2-sliver*' or 'Command Line' like '*decepticon-c2-havoc*') and 'Command Line' like '*docker*') ))",
+  "sigma_id": "b2cc9abb-091b-552c-9671-43932c67be6d",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1610"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1610"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "decepticon",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests and research with Decepticon"
+  ]
+}

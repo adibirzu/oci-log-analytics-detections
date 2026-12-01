@@ -1,0 +1,40 @@
+{
+  "title": "CAI Cybersecurity AI CLI, Install, Continuous Ops Worker or Kali Container",
+  "description": "Detects the CAI (Cybersecurity AI, aliasrobotics/cai) command line started as an API backend, Textual UI, with\nparallel agents, an initial prompt, --yolo or --unrestricted; the cai-framework package being installed (also from\nAlias's private index on packages.aliasrobotics.com:664); its continuous-ops loop runner; and the Kali container\nits /virtualization command starts as kali-security with host networking and seccomp off.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' matches '(^|[/\\\\\\\\\\\\s])cai(\\\\.exe)?[\"\\']?\\\\s(.*\\\\s)?(--api|--api-host|--api-port|--tui|--yaml|--prompt|--yolo|--unrestricted)([\\\\s=]|$)') or ('Command Line' matches '((pip|pip3|pipx)\\\\s+install|uv\\\\s+(tool\\\\s+install|tool\\\\s+run|pip\\\\s+install|add)|uvx)\\\\s(.*\\\\s)?[\"\\']?cai-framework') or ('Command Line' like '*packages.aliasrobotics.com*') or ('Command Line' like '*cai.continuous_ops.loop_runner*') or (('Command Line' like '*docker*' and 'Command Line' like '*--name kali-security*' and 'Command Line' like '*--security-opt=seccomp=unconfined*')) ))",
+  "sigma_id": "7d11f287-f002-5e4e-83d9-52042784cebb",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cai",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests and research with CAI",
+    "Other tools that name a container kali-security with seccomp turned off"
+  ]
+}

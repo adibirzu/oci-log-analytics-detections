@@ -1,0 +1,39 @@
+{
+  "title": "NeuroSploit Harness on a Host",
+  "description": "Detects NeuroSploit running: the neurosploit binary, its C2 control daemon (neurosploit c2 daemon --port 0 --dir\n<...>/.neurosploit/c2), its Kali and Neo4j containers (neurosploit-kali, neurosploit-neo4j), its Playwright\npre-fetch script /tmp/ns_browser_prefetch.js, and the coding agent CLIs it starts without approval prompts\n(claude --dangerously-skip-permissions, codex --dangerously-bypass-approvals-and-sandbox) as children of neurosploit.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Process Name' like '*/neurosploit' or 'Process Name' like '*\\\\neurosploit.exe')) or (('Command Line' like '*c2 daemon --port 0 --dir*' or 'Command Line' like '*neurosploit-kali*' or 'Command Line' like '*neurosploit-neo4j*' or 'Command Line' like '*ns_browser_prefetch.js*' or 'Command Line' like '*neurosploit-mcp*')) or ( (('Parent Process Name' like '*/neurosploit' or 'Parent Process Name' like '*\\\\neurosploit.exe')) and (('Command Line' like '*--dangerously-skip-permissions*' or 'Command Line' like '*--dangerously-bypass-approvals-and-sandbox*')) ))",
+  "sigma_id": "ec1e9ac1-280c-5e4f-a77c-2b8ceb295512",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Security teams running NeuroSploit"
+  ]
+}

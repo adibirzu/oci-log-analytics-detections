@@ -1,0 +1,34 @@
+{
+  "title": "CAI Continuous Ops Systemd User Unit Written",
+  "description": "Detects the systemd user unit the CAI continuous-ops wizard writes and enables (systemctl --user enable --now):\ncai-cops-run_<12 hex>.service, which restarts python -m cai.continuous_ops.loop_runner forever, so CAI agents keep\nrunning on a schedule after the operator logs off.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( ('Target Filename' like '*/systemd/user/cai-cops-*' and 'Target Filename' like '*.service') or ('Target Filename' like '*/.cai/continuous_ops/run_*' and 'Target Filename' like '*.service') ))",
+  "sigma_id": "d07fdeeb-eb47-511a-b04d-adeeae7e3de1",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.persistence",
+    "attack.t1543.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "persistence"
+    ],
+    "techniques": [
+      "T1543.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cai",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams running CAI continuous operations on purpose"
+  ]
+}

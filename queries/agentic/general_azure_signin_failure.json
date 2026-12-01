@@ -1,0 +1,34 @@
+{
+  "title": "Entra ID Sign-In Failure",
+  "description": "Failed Entra ID sign-in. Base rule for the password spray correlation.\n",
+  "query": "'Log Source' = 'Azure Entra ID Sign-in Logs' and ((('Azure Result Type' = '50126' or 'Azure Result Type' = '50053' or 'Azure Result Type' = '50055' or 'Azure Result Type' = '50056')))",
+  "sigma_id": "71a8ff91-4a7d-58dc-a90f-c3d6c1e676a2",
+  "level": "informational",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.credential-access",
+    "attack.t1110.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "credential-access"
+    ],
+    "techniques": [
+      "T1110.003"
+    ]
+  },
+  "logsource": {
+    "product": "azure",
+    "service": "signinlogs",
+    "candidates": [
+      "Azure Entra ID Sign-in Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "signinlogs"
+  },
+  "falsepositives": [
+    "Users mistyping passwords"
+  ]
+}

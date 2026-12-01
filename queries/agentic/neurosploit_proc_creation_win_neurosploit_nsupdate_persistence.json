@@ -1,7 +1,7 @@
 {
   "title": "NeuroSploit Beacon Windows Persistence Named NSUpdate",
   "description": "Detects the Windows persistence commands NeuroSploit's C2 hands an agent: a scheduled task NSUpdate\n(schtasks /Create /F /SC ONLOGON /TN \"NSUpdate\") or a Run value NSUpdate added with reg.exe, both starting\npowershell -NoProfile -ExecutionPolicy Bypass -EncodedCommand with the PowerShell beacon.\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( (('Command Line' like '*schtasks*' and 'Command Line' like '*/create*' and 'Command Line' like '*NSUpdate*')) or (('Command Line' like '*reg*' and 'Command Line' like '* add *' and 'Command Line' like '*\\\\CurrentVersion\\\\Run*' and 'Command Line' like '*NSUpdate*')) ))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (( (('Command Line' like '*schtasks*' and 'Command Line' like '*/create*' and 'Command Line' like '*NSUpdate*')) or (('Command Line' like '*reg*' and 'Command Line' like '* add *' and 'Command Line' like '*\\\\CurrentVersion\\\\Run*' and 'Command Line' like '*NSUpdate*')) ))",
   "sigma_id": "95e1ccf2-4522-5571-bec7-f883b2f97acc",
   "level": "high",
   "stig_category": "CAT I",
@@ -23,10 +23,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Software that really names its updater task or Run value NSUpdate (check the command it starts)"

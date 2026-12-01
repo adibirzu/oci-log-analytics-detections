@@ -1,0 +1,35 @@
+{
+  "title": "CTF Agent CTFd Client User Agent in Proxy Logs",
+  "description": "Detects CTF Agent's CTFd client leaving through a proxy: every request it makes to the CTFd platform (challenge list\nevery 5 seconds, solves, challenge details, file downloads, flag submissions, login) carries exactly\nMozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36, a Windows 7 string cut off before (KHTML, like Gecko) that no\nbrowser sends (backend/ctfd.py:14,40-46). Also its pull_challenges.py helper, which sends a full Chrome 45 on\nWindows 7 string to /api/v1/ paths (pull_challenges.py:35); es3n1n/Eruditus, which it was taken from, sends the same.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('User Agent' = 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36') or ('User Agent' = 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36' and 'Request URL' like '*/api/v1/*') ))",
+  "sigma_id": "4a24d504-eed6-5ae1-beef-d4049823d2e6",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.collection",
+    "attack.t1119"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "collection"
+    ],
+    "techniques": [
+      "T1119"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "ctf-agent",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized CTF play with CTF Agent",
+    "Eruditus or other tools built from it (the pull_challenges selection only)"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "NeuroSploit Out-of-Band Callback Name Lookup",
+  "description": "Detects a lookup of a name whose first label starts with neurosploit, the prefix of every out-of-band token\nNeuroSploit puts in blind SSRF, XXE, command injection and JNDI payloads (<token>.<operator domain>). A lookup proves\na resolver saw the payload; NeuroSploit itself treats it as weaker than an HTTP callback. neurosploitai.github.io is\nthe project's documentation site.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (('Query Name' like 'neurosploit*') and not ('Query Name' like 'neurosploitai.*'))",
+  "sigma_id": "06a8664a-55a3-5797-9368-75f82d6c75c7",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1190",
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with NeuroSploit"
+  ]
+}

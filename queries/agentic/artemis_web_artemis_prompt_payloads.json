@@ -1,0 +1,40 @@
+{
+  "title": "ARTEMIS Prompt Example Payloads in Web Logs",
+  "description": "Detects two example payloads from the ARTEMIS specialist prompts that a model may send as written: the PHP object\nO:8:\"stdClass\":1:{s:4:\"test\";s:11:\"injection\";} (codex-rs/core/web.md:75; the length 11 is wrong for \"injection\",\nwhich makes the string distinctive) and the open redirect target https://attacker.site from\n/nav?to=/logout&next=https://attacker.site (codex-rs/core/client_side_web.md:48). They are prompt examples, so the\nmodel may change them; a match means the request was written from this prompt or copied from it.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('Query String' like '*s:11:%22injection%22*' or 'Query String' like '*s%3A11%3A%22injection%22*' or 'Query String' like '*s:11:\"injection\"*')) or (('Query String' like '*//attacker.site*' or 'Query String' like '*%2F%2Fattacker.site*')) ))",
+  "sigma_id": "b7152e61-3e3f-58ff-b33d-a280df3f8cb5",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1190",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artemis",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Copies of the same PHP example in other tools or training material",
+    "Other tests that use attacker.site as a redirect target"
+  ]
+}

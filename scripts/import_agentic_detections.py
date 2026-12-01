@@ -13,6 +13,8 @@ from tempfile import TemporaryDirectory
 import audit_rule_quality as audit
 import yaml
 from convert_sigma import convert_rule, load_config, query_syntax_issues
+from sigma_converter.agentic import agentic_fields, agentic_source_key
+from sigma_converter.modifiers import modifier_error
 
 ROOT = Path(__file__).resolve().parents[1]
 RULES = ROOT / "rules/agentic"
@@ -20,7 +22,7 @@ SUMMARY = ROOT / "docs/AGENTIC_ATTACK_DETECTIONS.md"
 UPSTREAM = "https://github.com/ThreatDefence/agentic-attack-detections"
 AUTHOR = "ThreatDefence Pty Ltd and contributors (MIT)"
 SIGMA_PATH = re.compile(r"(?:frameworks/([^/]+)|(general|behaviors))/sigma/.+\.yml")
-SUPPORTED_OPERATORS = {"contains", "startswith", "endswith", "re", "exists", "gt", "gte", "lt", "lte"}
+BASELINE_IMPORTED = 53
 RULE_CHECKS = (
     audit.check_ioc_only,
     audit.check_missing_falsepositives,
@@ -44,7 +46,6 @@ def selection_items(selection):
 def selection_rejection(detection, field_map):
     unmapped = set()
     unsupported = set()
-    escaped_backslash = False
     for name, selection in detection.items():
         if name in {"condition", "timeframe"}:
             continue
@@ -53,18 +54,13 @@ def selection_rejection(detection, field_map):
                 field, *modifiers = key.split("|")
                 if not field_map.get(field):
                     unmapped.add(field)
-                operators = [token.strip().lower() for token in modifiers if token.strip().lower() != "all"]
-                unsupported.update(set(operators) - SUPPORTED_OPERATORS)
-                unsupported.update(operators[1:])
-            values = value if isinstance(value, list) else [value]
-            escaped_backslash |= any(isinstance(item, str) and r"\\" in item for item in values)
+                if error := modifier_error([token.strip().lower() for token in modifiers]):
+                    unsupported.add(error)
 
     if unmapped:
         return "unmapped field(s): " + ", ".join(sorted(unmapped))
     if unsupported:
-        return "unsupported modifier: " + ", ".join(sorted(token or "(empty)" for token in unsupported))
-    if escaped_backslash:
-        return "sigma escape not supported by converter"
+        return "; ".join(sorted(unsupported))
     return None
 
 
@@ -72,18 +68,11 @@ def git(source_dir, *args):
     return subprocess.check_output(["git", "-C", str(source_dir), *args], encoding="utf-8")
 
 
-def rejection_reason(rule, result, field_map, accepted_queries):
+def rejection_reason(rule, result, converter_warning, accepted_queries):
     if result is None:
-        return "conversion failed"
-    if result.get("logsource_fallback"):
-        source = rule["logsource"]
-        category = source.get("category") or source.get("service") or "(none)"
-        if category == "proxy":
-            return "proxy (no proxy log source in target)"
-        return f"no logsource mapping: {source.get('product') or '(none)'}/{category}"
-    reason = selection_rejection(rule["detection"], field_map)
-    if reason:
-        return reason
+        return "conversion failed: " + (converter_warning or "no query returned")
+    if result.get("requires_aggregation"):
+        return "correlation: detection requires faithful windowed aggregation"
     warnings = query_syntax_issues(result["query"])
     if warnings:
         return "validation warning: " + ", ".join(warnings)
@@ -109,6 +98,7 @@ def render_summary(commit, total, imported, excluded):
         "| Sigma rules | Count |",
         "| --- | ---: |",
         f"| Upstream Sigma total | {total} |",
+        f"| Imported at PR #28 | {BASELINE_IMPORTED} |",
         f"| Imported | {imported} |",
         f"| Unmapped | {len(excluded)} |",
         "",
@@ -127,6 +117,28 @@ def render_summary(commit, total, imported, excluded):
     ]
     for path, sigma_id, title, reason in excluded:
         lines.append(f"| `{path}` | `{sigma_id}` | {escape(title)} | {escape(reason)} |")
+    lines.extend(["", "## Input contracts", "",
+                  "- Generic process creation, file events and DNS queries use both JSON endpoint sources.",
+                  "  Windows uses Sysmon event IDs 1, 11 and 22 respectively. Registry value sets use ID 13.",
+                  "  Linux producers set `EventType` to `process_creation`, `file_event` or `dns_query`.",
+                  "  They supply the executable path in `Process` when the rule matches an image path.",
+                  "- Web rules use SOC Web Application Logs and the custom load balancer parser when",
+                  "  that parser exposes all fields the rule tests. Request host, referrer and headers",
+                  "  must come from the HTTP request rather than the logging server identity.",
+                  "- SOC Proxy Logs accepts normalized JSON with the Sigma proxy keys, including",
+                  "  `c-uri`, `c-useragent`, `cs-host` and `cs-method`.",
+                  "- The existing Azure Activity and Entra table routes use scalar JSON parser fields.",
+                  "  Entra audit predicates require `properties.message`. CloudTrail uses the raw",
+                  "  scalars in its table mapping and excludes the unbound `userAttributes` array.",
+                  "", "## Offline and operator verification", "",
+                  "Run `python3 scripts/generate_agentic_attack_logs.py` for deterministic records",
+                  "under `test_data/agentic/`. Each fixture has one matching event and one near miss.",
+                  "Run `python3 scripts/agentic_live_test.py` to print the offline test plan.",
+                  "An operator can run the same command with `--live --profile <demo-profile>`",
+                  "and an explicit test compartment. The harness checks existing source, parser and",
+                  "field bindings before creating any test-group or dashboard resources.",
+                  "It records results for every compiled rule and marks rule/source pairs without",
+                  "an expected positive hit as `no_positive_control`."])
     return "\n".join(lines) + "\n"
 
 
@@ -139,6 +151,7 @@ def import_rules(source_dir, commit):
         raise ValueError("Pinned upstream commit has no Sigma rules")
 
     field_map, logsource_map = load_config()
+    validation_fields = agentic_fields(field_map)
     existing_rules, errors = audit.load_all_rules()
     if errors:
         raise ValueError("Existing rule YAML must load before importing")
@@ -155,28 +168,42 @@ def import_rules(source_dir, commit):
         for path in source_paths:
             rule = yaml.safe_load(git(source_dir, "show", f"{commit}:{path}"))
             if "detection" not in rule:
-                excluded.append((path, rule["id"], rule["title"], "correlation"))
+                excluded.append((path, rule["id"], rule["title"],
+                                 "correlation: source rule bindings and exact sliding-window semantics unavailable"))
                 continue
 
+            source = rule["logsource"]
+            category = source.get("category") or source.get("service")
+            source_key = agentic_source_key(source)
+            if source_key not in logsource_map:
+                reason = f"no log source for {source.get('product') or category} in this repo"
+                excluded.append((path, rule["id"], rule["title"], reason))
+                continue
+            reason = selection_rejection(rule["detection"], validation_fields)
+            if reason:
+                excluded.append((path, rule["id"], rule["title"], reason))
+                continue
+
+            rule["sigma_value_escapes"] = True
             rule["author"] = AUTHOR
             reference = f"{UPSTREAM}/blob/{commit}/{path}"
             rule["references"] = list(dict.fromkeys([*rule.get("references", []), reference]))
             rule["version"] = 1
             body = yaml.safe_dump(rule, sort_keys=False, allow_unicode=True).encode("utf-8")
             candidate.write_bytes(body)
-            with redirect_stderr(io.StringIO()):
-                result = convert_rule(candidate, field_map, logsource_map)
-            source = rule["logsource"]
-            if result and not result.get("logsource_fallback"):
-                mapped[(source.get("product") or "(none)", source.get("category") or source.get("service"))] += 1
-            reason = rejection_reason(rule, result, field_map, accepted_queries)
+            warnings = io.StringIO()
+            with redirect_stderr(warnings):
+                result = convert_rule(candidate, field_map, logsource_map, agentic=True)
+            if result:
+                mapped[(source.get("product") or "(none)", category)] += 1
+            warning = warnings.getvalue().strip().partition(": ")[2].partition(": ")[2]
+            reason = rejection_reason(rule, result, warning, accepted_queries)
             if reason:
                 excluded.append((path, rule["id"], rule["title"], reason))
                 continue
 
             framework, group = SIGMA_PATH.fullmatch(path).groups()
             stem = f"{framework or group}_{Path(path).stem}"
-            category = source.get("category")
             if not isinstance(category, str) or not re.fullmatch(r"[a-z0-9_]+", category):
                 raise ValueError(f"Invalid output category for {path}: {category!r}")
             if rule["id"] in used_ids or stem in used_stems:

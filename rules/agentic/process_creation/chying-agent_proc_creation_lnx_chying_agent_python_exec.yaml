@@ -35,4 +35,5 @@ detection:
 falsepositives:
 - Authorized tests or contest work with CHYing-agent
 level: high
+sigma_value_escapes: true
 version: 1

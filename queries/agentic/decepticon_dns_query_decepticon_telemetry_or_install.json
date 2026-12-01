@@ -1,0 +1,40 @@
+{
+  "title": "Decepticon Telemetry or Installer Domain Lookup",
+  "description": "Detects lookups of the Decepticon telemetry gateway (decepticon-telemetry-gateway.purpleailab.workers.dev), which\nthe launcher's setup wizard enables unless the operator declines, and of decepticon.red, which serves the installer\nand the hosted console.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (( ((('Query Name' = 'decepticon-telemetry-gateway.purpleailab.workers.dev') or ('Query Name' like '*.decepticon-telemetry-gateway.purpleailab.workers.dev'))) or ((('Query Name' = 'decepticon.red') or ('Query Name' like '*.decepticon.red'))) ))",
+  "sigma_id": "105f6b2a-35dc-54c6-9fa5-18fa67bbc576",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.004",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1071.004",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "decepticon",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with Decepticon",
+    "Visits to the Decepticon web site (selection_site)"
+  ]
+}

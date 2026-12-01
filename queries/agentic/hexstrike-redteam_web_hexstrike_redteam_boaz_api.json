@@ -1,0 +1,35 @@
+{
+  "title": "Hexstrike-redteam BOAZ API in Web Server Logs",
+  "description": "Detects requests to the BOAZ routes of a Hexstrike-redteam server in the logs of a web server or reverse proxy in\nfront of it. The server has no authentication, so a request from an unexpected address means someone else can\nbuild payloads and run commands on it.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('URI Path' like '/api/boaz/generate-payload*' or 'URI Path' like '/api/boaz/list-loaders*' or 'URI Path' like '/api/boaz/list-encoders*' or 'URI Path' like '/api/boaz/analyze-binary*' or 'URI Path' like '/api/boaz/validate-options*')))",
+  "sigma_id": "3914c63a-0a6b-50b4-ad2b-7cc6348b4375",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1587.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1587.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hexstrike-redteam",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Hexstrike-redteam"
+  ]
+}

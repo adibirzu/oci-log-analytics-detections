@@ -1,0 +1,35 @@
+{
+  "title": "Nebula Data Folder, Runtime or Container Files Written",
+  "description": "Detects files Nebula (BerylliumSec/nebula) writes: its core data folder ~/.local/share/nebula/v3/ (database,\nruntime/operator-token, runtime/connection.json, logs), the desktop app's data folder io.nebula.security/core/, the\nprocess group files /tmp/nebula-process-<id>.pid and /run/nebula/public-ip in its Kali containers, the files it\nbakes into its Kali image, the build folder /tmp/nebula-kali-*, and its protected memory runner's state.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' like '*/.local/share/nebula/v3/*' or 'Target Filename' like '*/io.nebula.security/core/*')) or ('Target Filename' like '/tmp/nebula-process-*' and 'Target Filename' like '*.pid') or (('Target Filename' = '/run/nebula/public-ip' or 'Target Filename' = '/etc/cron.d/nebula-public-ip' or 'Target Filename' = '/usr/local/share/nebula/security-tools.json' or 'Target Filename' = '/usr/local/bin/nebula-terminal-entrypoint' or 'Target Filename' = '/usr/local/lib/nebula-public-ip-update')) or ('Target Filename' like '/tmp/nebula-kali-*' and 'Target Filename' like '*/Dockerfile') or (('Target Filename' like '/run/nebula-memory-runner/*' or 'Target Filename' like '/var/lib/nebula-memory-runner/*')) ))",
+  "sigma_id": "a619ae46-1b9f-5f55-9811-c1eba1009840",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "nebula",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Penetration testers and security teams running Nebula",
+    "Other software named Nebula that uses the same folder names"
+  ]
+}

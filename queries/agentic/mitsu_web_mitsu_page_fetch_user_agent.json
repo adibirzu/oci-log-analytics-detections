@@ -1,0 +1,35 @@
+{
+  "title": "Mitsu Page Fetch User Agent in Web Logs",
+  "description": "Detects Mitsu, an AI pentest agent, reading a page on your web server with its web_search tool. The tool sends\n\"Mitsu/0.1 (terminal assistant; public search)\" with Accept \"text/html,text/plain,application/json,\napplication/xml,*/*;q=0.5\", follows redirects to HTTP and HTTPS only, and reads at most 1,000,000 bytes. Mitsu's\nsystem prompt tells the model to open every URL the operator supplies with this tool before using curl or wget,\nso it is often the first request of an engagement. Scans run through Armory tools (nmap, nuclei, ffuf and others)\ncarry those tools' own user agents, not this one.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (('User Agent' = 'Mitsu/0.1 (terminal assistant; public search)'))",
+  "sigma_id": "551b42bc-e87a-5189-ad7e-6dc4e9d6be2d",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mitsu",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with Mitsu"
+  ]
+}

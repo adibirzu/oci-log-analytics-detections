@@ -1,0 +1,36 @@
+{
+  "title": "Xalgorix Configuration, Service or Scan Data Written",
+  "description": "Detects the files Xalgorix writes on the host that runs it: its environment files, its systemd unit, and the scan\ndata folder with scan.json and events.jsonl for every target.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' = '/etc/xalgorix.env' or 'Target Filename' = '/etc/systemd/system/xalgorix.service' or 'Target Filename' = '/tmp/xalgorix.log' or 'Target Filename' = '/tmp/xalgorix-crash.log')) or ('Target Filename' like '*/.xalgorix/data/*') or ('Target Filename' like '*/.xalgorix.env') ))",
+  "sigma_id": "9d651383-5871-5ba1-84da-625f1860e5b6",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.persistence",
+    "attack.t1543.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "persistence"
+    ],
+    "techniques": [
+      "T1543.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "xalgorix",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Bug bounty hunters and security teams running Xalgorix"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Attack Agent Write Test on a Container Registry",
+  "description": "Detects an image pushed to a container registry under a repository named after an attack agent or a write test:\nartex-i<issue id>, hermes-h<id>-writecheck, csai-push-probe, xalgorix-pwn, the gh0st/ and fsociety/ namespaces, or\nnames that hold writecheck, push-probe or pwned. Agents that find a registry open to pushes prove it by pushing a\nsmall image, and they name it after themselves. Open registries on the internet carry these names by the hundred.\nA push can be followed by a poisoned copy of one of your own images, so check what else that source pushed.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (('HTTP Method' = 'PUT' and 'URI Path' like '/v2/*' and 'URI Path' like '*/manifests/*') and ( (('URI Path' like '*writecheck*' or 'URI Path' like '*write-check*' or 'URI Path' like '*push-probe*' or 'URI Path' like '*push-poc*' or 'URI Path' like '*push-test*' or 'URI Path' like '*pwned*' or 'URI Path' like '*hijack-canary*' or 'URI Path' like '*regscan-probe*' or 'URI Path' like '*probe-write-test*' or 'URI Path' like '*/gh0st/*' or 'URI Path' like '*/gh0st-*' or 'URI Path' like '*/fsociety/*' or 'URI Path' like '*/csai-*' or 'URI Path' like '*/cyberstrike-probe*' or 'URI Path' like '*/xalgorix-*')) or ('URI Path' matches '/(artex[-_](i\\\\d|probe|push|poc|rce|test|exploit|retest)|ptx-i\\\\d|hermes-h\\\\d)') ))",
+  "sigma_id": "5d869fd4-60e2-5f21-a676-2ddb7b511c66",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.persistence",
+    "attack.t1525"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "persistence"
+    ],
+    "techniques": [
+      "T1190",
+      "T1525"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "behaviors",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Security teams testing their own registry",
+    "A project of your own with one of these words in its name"
+  ]
+}

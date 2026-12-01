@@ -1,0 +1,35 @@
+{
+  "title": "numasec AI Security Agent on a Host",
+  "description": "Detects numasec, an open-source terminal agent for application security and penetration testing built on OpenCode:\nits binary from the numasec-<os>-<arch> npm packages, the npm, bun or Docker commands that install or run it, and the\ninteractsh-client process its out-of-band tool starts with a log file in the numasec data folder.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/bin/numasec' or 'Process Name' like '*\\\\bin\\\\numasec.exe')) or (('Command Line' like '*install -g numasec*' or 'Command Line' like '*add -g numasec*' or 'Command Line' like '*francescostabile/numasec*')) or (('Process Name' like '*/interactsh-client' or 'Process Name' like '*\\\\interactsh-client.exe') and ('Command Line' like '*/numasec/log/int_*' or 'Command Line' like '*\\\\numasec\\\\log\\\\int_*')) ))",
+  "sigma_id": "6521d3e9-170f-5ca5-b9ff-6df115949750",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "numasec",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Security teams and testers who use numasec"
+  ]
+}

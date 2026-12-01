@@ -1,0 +1,39 @@
+{
+  "title": "NeuroSploit Scan Markers in Web Logs",
+  "description": "Detects NeuroSploit testing a web server: its user agent NeuroSploit/<version>, the soft-404 probe path\n/nrsplt_baseline_404_check_9x7 it requests at the start of every run, the NEUROSPLOIT canaries it puts in paths and\nparameters (NEUROSPLOITsub<hex> soft-404 checks, NEUROSPLOITnsxss<hex> XSS payloads), its open redirect test host\nneurosploit.example, and the user agent of its web shell manager. All strings are in the NeuroSploit code at 54d8e860.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ((('User Agent' like 'NeuroSploit/*') or ('User Agent' like '*NeuroSploit-WebShell/*'))) or (('URI Path' like '*nrsplt_baseline_404_check_9x7*' or 'URI Path' like '*NEUROSPLOITsub*')) or (('Query String' like '*NEUROSPLOITns*' or 'Query String' like '*neurosploit.example*' or 'Query String' like '*oob.invalid*')) ))",
+  "sigma_id": "40eb9798-d25b-5238-9307-dcefb97a4d8a",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with NeuroSploit"
+  ]
+}

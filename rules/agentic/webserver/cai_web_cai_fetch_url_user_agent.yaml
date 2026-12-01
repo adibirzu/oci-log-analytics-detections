@@ -1,0 +1,37 @@
+title: CAI fetch_url User Agent in Web Logs
+id: bdfb6624-6b40-502b-a893-8e545a831f47
+status: experimental
+description: 'Detects the user agent of CAI''s fetch_url tool, Mozilla/5.0 (X11; Linux
+  x86_64) AppleWebKit/537.36 (KHTML, like
+
+  Gecko) Chrome/124.0 Safari/537.36. The Chrome version has two parts where real Chrome
+  sends four (124.0.0.0). The
+
+  operator can change it with CAI_FETCH_USER_AGENT; other scrapers may copy the same
+  short form.
+
+  '
+references:
+- https://github.com/aliasrobotics/cai
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/cai/sigma/web/web_cai_fetch_url_user_agent.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1594
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent:
+    - Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0
+      Safari/537.36
+    - Mozilla/5.0+(X11;+Linux+x86_64)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/124.0+Safari/537.36
+  condition: selection
+falsepositives:
+- Scrapers that send the same shortened Chrome version
+- Authorized tests with CAI
+level: low
+sigma_value_escapes: true
+version: 1

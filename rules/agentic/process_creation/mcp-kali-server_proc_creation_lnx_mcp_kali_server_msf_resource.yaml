@@ -29,4 +29,5 @@ detection:
 falsepositives:
 - Authorized tests driven through MCP Kali Server
 level: high
+sigma_value_escapes: true
 version: 1

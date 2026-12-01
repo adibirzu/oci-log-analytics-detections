@@ -1,0 +1,31 @@
+title: CyberStrikeAI Implant Run Key Value SystemUpdate
+id: 5dbb150e-eefe-5b43-96ae-b374d59417f1
+status: experimental
+description: 'Detects a Run value named SystemUpdate, which the CyberStrikeAI implant
+  writes under
+
+  HKCU\Software\Microsoft\Windows\CurrentVersion\Run to start at logon.
+
+  '
+references:
+- https://github.com/AIPentest/CyberStrikeAI
+- https://securelist.com/cyberstrikeai-attacks/121715/
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/cyberstrikeai/sigma/registry_set/registry_set_cyberstrikeai_run_key.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-21
+tags:
+- attack.persistence
+- attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|endswith: \CurrentVersion\Run\SystemUpdate
+  condition: selection
+falsepositives:
+- Software that really names its Run value SystemUpdate
+level: high
+sigma_value_escapes: true
+version: 1

@@ -1,0 +1,35 @@
+{
+  "title": "Agentic Bug Hunter Toolkit on a Host",
+  "description": "Detects Agentic Bug Hunter (awarexone/Agentic-Bug-Hunter at 82f4512e) being installed or run: the pip, pipx or uv\ninstall of agentic-bug-hunter or a clone of its repository, the bughunter and bughunter-agent commands, the stdio\nMCP server (bughunter mcp serve), its recon and scanner scripts, the OOB helper and the Hunt Dashboard server.\nThe toolkit is driven by coding assistants (Claude Code, Codex, OpenCode, Gemini/Antigravity) or by its own\nReAct agent, which runs scanners without a human between steps.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*agentic-bug-hunter*') or (('Command Line' like '*/bin/bughunter-agent*' or 'Command Line' like '*/bin/bughunter mcp serve*' or 'Command Line' like '*bughunter/engine.py*' or 'Command Line' like '*bughunter/agent.py*')) or (('Command Line' like '*bughunter/tools/recon_engine.sh*' or 'Command Line' like '*bughunter/tools/vuln_scanner.sh*' or 'Command Line' like '*bughunter/tools/bypass_403.sh*' or 'Command Line' like '*bughunter/tools/oob_listener.py*' or 'Command Line' like '*hunt_dashboard.py serve*' or 'Command Line' like '*waf_response_analyzer.py --calibrate*')) ))",
+  "sigma_id": "d98bc6b4-1575-5ada-9278-9b05e0d9145b",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "agentic-bug-hunter",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Security staff who use Agentic Bug Hunter"
+  ]
+}

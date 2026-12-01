@@ -1,0 +1,35 @@
+{
+  "title": "Cochise AI Pentest Agent Run Log Created",
+  "description": "Detects Python creating logs/run-<YYYYmmdd-HHMMSS>.json, the JSON-lines log Cochise opens at the start of every run in\nits working directory (logger.py:33-48). The log holds every prompt, command, command output and credential the run\nfound. Other Python tools can use the same name pattern; check for a cochise clone next to it.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( ('Target Filename' like '*/logs/run-20*' and 'Target Filename' like '*.json') and ('Target Filename' matches '/logs/run-\\\\d{8}-\\\\d{6}\\\\.json$') and ('Process Name' like '*python*') ))",
+  "sigma_id": "3cf82d57-e000-53fc-81da-ab752c10313e",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cochise",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Other Python tools that name their logs logs/run-<date>-<time>.json"
+  ]
+}

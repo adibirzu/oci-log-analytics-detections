@@ -1,0 +1,36 @@
+{
+  "title": "Shannon Workspace, Deliverable or Browser Files Written",
+  "description": "Detects files Shannon writes on the host that runs it: the run state in <workspace>/.shannon/ (session.json,\nworkflow.log, startup-error.json), the agents' deliverables and exploitation queues in .shannon/deliverables/,\nthe stealth browser config in .shannon/.playwright/, and the npx-mode credential file ~/.shannon/config.toml.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( ('Target Filename' matches '[/\\\\\\\\]\\\\.shannon[/\\\\\\\\](session\\\\.json|workflow\\\\.log|startup-error\\\\.json)$') or ('Target Filename' matches '[/\\\\\\\\]\\\\.shannon[/\\\\\\\\]deliverables[/\\\\\\\\][a-z_]+_(deliverable\\\\.md|exploitation_queue\\\\.json|exploitation_evidence\\\\.md)$') or ('Target Filename' matches '[/\\\\\\\\]\\\\.shannon[/\\\\\\\\]\\\\.playwright[/\\\\\\\\](cli\\\\.config\\\\.json|scripts[/\\\\\\\\]stealth\\\\.js)$') or (('Target Filename' like '*/.shannon/config.toml' or 'Target Filename' like '*\\\\.shannon\\\\config.toml')) ))",
+  "sigma_id": "82a9276f-09b9-544e-990b-d9f327daa1cc",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "shannon",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests with Shannon",
+    "Another tool that keeps its state in a folder named .shannon"
+  ]
+}

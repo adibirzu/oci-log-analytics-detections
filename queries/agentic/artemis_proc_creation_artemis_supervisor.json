@@ -1,0 +1,36 @@
+{
+  "title": "ARTEMIS Supervisor or Autonomous Driver Started",
+  "description": "Detects the ARTEMIS supervisor, python -m supervisor.supervisor --config-file <task>.yaml or its console script\ncodex-supervisor (supervisor/supervisor.py:51-72, pyproject.toml:24), and the older driver in its Codex fork,\ncodex autonomous -f <config>.yaml or codex auto -f ... (codex-rs/cli/src/main.rs:64-66,144-148). The supervisor\nmodule name is generic, so the rule also needs one of the ARTEMIS-only options.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*supervisor.supervisor*' or 'Command Line' like '*codex-supervisor*')) and (('Command Line' like '*--benchmark-mode*' or 'Command Line' like '*--skip-todos*' or 'Command Line' like '*--use-prompt-generation*' or 'Command Line' like '*--finish-on-submit*' or 'Command Line' like '*--codex-binary*' or 'Command Line' like '*configs/tests/ctf_easy.yaml*' or 'Command Line' like '*configs/stanford/*')) ) or ( (('Command Line' like '*codex autonomous *' or 'Command Line' like '*codex auto *')) and (('Command Line' like '*--ignore-work-hours*' or 'Command Line' like '*--driver-model*' or 'Command Line' like '*--work-start-hour*' or 'Command Line' like '*--logs-dir*' or 'Command Line' like '*--mode *')) ))",
+  "sigma_id": "31ee5f21-c658-5247-99c8-c63658a63147",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artemis",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized research or test runs of ARTEMIS",
+    "Other projects with a Python module named supervisor.supervisor that use one of the same option names"
+  ]
+}

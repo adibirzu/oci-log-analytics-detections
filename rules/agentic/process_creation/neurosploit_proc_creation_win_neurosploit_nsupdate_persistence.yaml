@@ -41,4 +41,5 @@ falsepositives:
 - Software that really names its updater task or Run value NSUpdate (check the command
   it starts)
 level: high
+sigma_value_escapes: true
 version: 1

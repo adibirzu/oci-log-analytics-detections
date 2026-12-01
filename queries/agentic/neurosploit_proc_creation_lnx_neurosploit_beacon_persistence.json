@@ -1,7 +1,7 @@
 {
   "title": "NeuroSploit Beacon or Persistence on Linux",
   "description": "Detects NeuroSploit's bash beacon and the Linux persistence commands its C2 hands an agent. The whole beacon is on\nthe command line (nohup bash -c '...' started directly, from an @reboot crontab entry or from ~/.bashrc), so it\ncarries the X-Implant-Token header and the /api/beacon path; the systemd variant writes\n~/.config/systemd/user/nsupdate.service and enables it with systemctl --user.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*X-Implant-Token*' and 'Command Line' like '*/api/beacon*')) or ('Command Line' like '*nsupdate.service*') or (('Command Line' like '*# NSUpdate*' and 'Command Line' like '*.bashrc*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Command Line' like '*X-Implant-Token*' and 'Command Line' like '*/api/beacon*')) or ('Command Line' like '*nsupdate.service*') or (('Command Line' like '*# NSUpdate*' and 'Command Line' like '*.bashrc*')) ))",
   "sigma_id": "936d9e3d-22cf-55c0-9745-d8d4e1e79923",
   "level": "high",
   "stig_category": "CAT I",
@@ -29,11 +29,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized tests with NeuroSploit"

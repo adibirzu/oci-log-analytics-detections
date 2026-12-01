@@ -64,4 +64,5 @@ falsepositives:
 - Research use of Incalmo in a lab
 - An administrator who happens to run nmap or nikto with the same options
 level: medium
+sigma_value_escapes: true
 version: 1

@@ -1,0 +1,35 @@
+{
+  "title": "DNS Query for Reported ARTEX Infrastructure",
+  "description": "Detects DNS lookups for command and control domains reported in ARTEX campaigns (VAPOR PANDA\nBLOODALCHEMY) and community-reported ARTEX hosting.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (( (('Query Name' = 'nginxmysql.com' or 'Query Name' = 'sqlserver-sqlite.com' or 'Query Name' = 'www.ddduuuppp.com')) or (((('Query Name' = 'artex.lol' or 'Query Name' = 'artex.tokena2b.top' or 'Query Name' = 'artex.ok7777.eu.cc' or 'Query Name' = 'artex.noog2infra.site')) or (('Query Name' like '*.artex.lol' or 'Query Name' like '*.artex.tokena2b.top' or 'Query Name' like '*.artex.ok7777.eu.cc' or 'Query Name' like '*.artex.noog2infra.site')))) ))",
+  "sigma_id": "7229e832-84df-55f9-b5bc-3d9591d5abbb",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Unknown"
+  ]
+}

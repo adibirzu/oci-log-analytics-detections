@@ -1,0 +1,35 @@
+{
+  "title": "Cyber-AutoAgent AI Pentest Agent Started",
+  "description": "Detects the Cyber-AutoAgent Python agent starting an assessment (cyberautoagent.py with --target, or the\n--objective via environment placeholder its terminal front end always passes), its idle compose container\n(--service-mode), its front end, or a container from the cyber-autoagent image.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*cyberautoagent.py*') and (('Command Line' like '*--target*' or 'Command Line' like '*--service-mode*')) ) or ('Command Line' like '*--objective via environment*') or ('Command Line' like '*/interfaces/react/dist/index.js*') or ('Command Line' like '*cyber-autoagent:latest*'))",
+  "sigma_id": "8951bac6-de2e-5ab6-87f0-c6cd8af00f7e",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-autoagent",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with Cyber-AutoAgent"
+  ]
+}

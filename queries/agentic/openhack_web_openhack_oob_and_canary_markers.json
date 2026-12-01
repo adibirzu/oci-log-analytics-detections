@@ -1,0 +1,39 @@
+{
+  "title": "OpenHack Collector or Canary Marker in Web Requests",
+  "description": "Detects the OpenHack v0.x pentest agent (PyPI openhack 0.2.4) in web server logs: its out-of-band collector\noob.openhack.com placed in a URL parameter (an SSRF or callback probe), or its canary marker __openhack_test_ (rows\nnamed __openhack_test_probe and __openhack_test_probe_updated, the email __openhack_test_@example.com) in the path\nor query, as in GET /rest/v1/<table>?name=eq.__openhack_test_probe after a canary insert.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('Query String' like '*__openhack_test_*' or 'Query String' like '*oob.openhack.com*')) or ('URI Path' like '*__openhack_test_*') ))",
+  "sigma_id": "6ca9ddde-7760-5bbb-850b-914c664cb0e8",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1190",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with OpenHack"
+  ]
+}

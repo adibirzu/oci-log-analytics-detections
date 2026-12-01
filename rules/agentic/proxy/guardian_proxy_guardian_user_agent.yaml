@@ -1,0 +1,35 @@
+title: Guardian Screenshot User Agent in Proxy Logs
+id: 600f6baf-0738-55e6-b3f9-d0e9ebef5c49
+status: experimental
+description: 'Detects a host on your network running the playwright_screenshot tool
+  of Guardian (zakirkun/guardian-cli), an AI
+
+  pentest CLI. Headless Chromium loads each target URL, and every resource on the
+  page, with the user agent
+
+  "Guardian-CLI/4 (security testing; +authorized engagement)". Most targets are HTTPS,
+  so a proxy sees the user agent
+
+  only with TLS inspection; the destination host is still logged.
+
+  '
+references:
+- https://github.com/zakirkun/guardian-cli
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/guardian/sigma/proxy/proxy_guardian_user_agent.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1594
+logsource:
+  category: proxy
+detection:
+  selection:
+    c-useragent: Guardian-CLI/4 (security testing; +authorized engagement)
+  condition: selection
+falsepositives:
+- Authorized tests with Guardian
+level: medium
+sigma_value_escapes: true
+version: 1

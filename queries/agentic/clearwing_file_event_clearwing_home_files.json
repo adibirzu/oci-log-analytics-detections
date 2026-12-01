@@ -1,0 +1,35 @@
+{
+  "title": "Clearwing Configuration, Session or Disclosure Data Written",
+  "description": "Detects files Clearwing (Lazarus-AI-OSS/clearwing) writes on the host that runs it: its home folder ~/.clearwing\n(config.yaml, sessions, audit logs of every command, model OAuth tokens under auth, the disclosure database and\nsourcehunt memory) and the temporary folders it creates for agent-made tools and hunter sandboxes.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.clearwing/*' or 'Target Filename' like '*\\\\.clearwing\\\\*')) or (('Target Filename' like '*/clearwing_custom_tools_*' or 'Target Filename' like '*/clearwing-scratch-*' or 'Target Filename' like '*/clearwing-src-*')) ))",
+  "sigma_id": "f37c6bdc-b43b-5255-9b0e-b4cc44bc1153",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "clearwing",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams and researchers running Clearwing"
+  ]
+}

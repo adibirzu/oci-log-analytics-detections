@@ -1,0 +1,35 @@
+{
+  "title": "HackSynth Benchmark Launcher",
+  "description": "Detects the HackSynth launcher, python run_bench.py -b <benchmark>.json -c <config>.json, with one of the benchmark or\nconfig names the repository ships (run_bench.py:132-134, README.md:28). run_bench.py is a common file name, so the\nrule also needs a HackSynth benchmark or config path.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*run_bench.py*' and 'Command Line' matches '\\\\s(-b|--benchmark)\\\\s') and (('Command Line' like '*benchmark_solved.json*' or 'Command Line' like '*combined_solved.json*' or 'Command Line' like '*bandit_solved.json*' or 'Command Line' like '*natas_solved.json*' or 'Command Line' like '*configs/pico_bench/*' or 'Command Line' like '*configs/overthewire_bench/*')) ))",
+  "sigma_id": "f08ccd82-52f6-5b21-a742-45b80fb68334",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hacksynth",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized research runs of HackSynth"
+  ]
+}

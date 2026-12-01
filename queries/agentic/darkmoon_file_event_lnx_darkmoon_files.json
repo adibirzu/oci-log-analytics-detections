@@ -1,0 +1,35 @@
+{
+  "title": "DarkMoon Configuration, Campaign or Report Files Written",
+  "description": "Detects files the DarkMoon stack writes: the GPU state file and MCP boot log in its containers, the toolbox\nworkflow output folder, the campaign store under darkmoon-settings, and the Markdown report\npentest_report_<host>_<date>-<time>.md.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and ((('Target Filename' = '/run/darkmoon-gpu.env' or 'Target Filename' = '/tmp/darkmoon-mcp-boot.log')) or ('Target Filename' like '/opt/darkmoon/out/*') or ('Target Filename' like '*/darkmoon-settings/campaigns/camp_*') or ('Target Filename' like '*/reports/pentest_report_*' and 'Target Filename' like '*.md'))",
+  "sigma_id": "9cf90f83-0222-59dc-84a6-9dc5cec46bfd",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "darkmoon",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams running DarkMoon",
+    "Other tools that name reports pentest_report_<something>.md (the report selection alone is weaker)"
+  ]
+}

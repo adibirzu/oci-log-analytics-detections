@@ -1,0 +1,35 @@
+{
+  "title": "Pensar Apex User Agent in Web Server Logs",
+  "description": "Detects the two user agents Pensar Apex sends to the sites it tests: pensar-apex, the default session header on\nits http_request tool and on the curl, wget and scanner commands it rewrites (src/core/config/config.ts:19,\nsrc/core/session/index.ts:36-38, src/core/http/targetHeaders.ts:242-316), and\nMozilla/5.0 (compatible; PensarBot/1.0; +https://pensar.dev) from its get_page tool\n(src/core/tools/backends/local.ts:83-84). Its browser uses an ordinary Chrome user agent and is not covered here.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like 'pensar-apex*') or ('User Agent' like '*PensarBot/1.0*') ))",
+  "sigma_id": "f181a426-daa5-50b4-9928-25087e51b8ba",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "apex",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized penetration tests run with Pensar Apex or Pensar Console"
+  ]
+}

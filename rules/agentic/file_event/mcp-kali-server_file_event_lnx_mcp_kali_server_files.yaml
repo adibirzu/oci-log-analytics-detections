@@ -1,0 +1,44 @@
+title: MCP Kali Server Files Written
+id: b8a0d660-48cf-505b-bf00-5001068dda48
+status: experimental
+description: 'Detects files of MCP Kali Server: the Metasploit resource file /tmp/mks_msf_resource.rc
+  its API server writes before
+
+  every Metasploit run (inside a systemd private /tmp under the Kali package''s service),
+  and the files the Kali package
+
+  mcp-kali-server installs (/usr/share/mcp-kali-server/, the wrapper scripts, their
+  /etc/default files and the
+
+  kali-server-mcp and mcp-server systemd units).
+
+  '
+references:
+- https://github.com/Wh0am123/MCP-Kali-Server
+- https://gitlab.com/kalilinux/packages/mcp-kali-server
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/mcp-kali-server/sigma/file_event/file_event_lnx_mcp_kali_server_files.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: file_event
+  product: linux
+detection:
+  selection_msf:
+    TargetFilename|endswith: /mks_msf_resource.rc
+  selection_package:
+    TargetFilename|startswith: /usr/share/mcp-kali-server/
+  selection_package_files:
+    TargetFilename|endswith:
+    - /usr/bin/kali-server-mcp
+    - /etc/default/kali-server-mcp
+    - /systemd/system/kali-server-mcp.service
+  condition: 1 of selection_*
+falsepositives:
+- Kali users who installed mcp-kali-server for authorized testing or CTF work
+level: medium
+sigma_value_escapes: true
+version: 1

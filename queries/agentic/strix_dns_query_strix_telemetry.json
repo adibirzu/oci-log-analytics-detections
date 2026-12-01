@@ -1,0 +1,35 @@
+{
+  "title": "Strix Telemetry DNS Query",
+  "description": "Detects DNS lookups of strix.gateway.scarf.sh, which Strix calls at the start and end of every scan and for every\nfinding unless STRIX_TELEMETRY is turned off.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (((('Query Name' = 'strix.gateway.scarf.sh') or ('Query Name' like '*.strix.gateway.scarf.sh'))))",
+  "sigma_id": "1e26975c-a563-5eae-95b7-4d1f848b9afc",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "strix",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with Strix"
+  ]
+}

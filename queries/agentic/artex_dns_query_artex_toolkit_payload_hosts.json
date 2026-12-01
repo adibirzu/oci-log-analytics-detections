@@ -1,0 +1,35 @@
+{
+  "title": "DNS Query for Payload Hosts Active in ARTEX Operator Toolkits",
+  "description": "Detects lookups for payload hosts that ThreatDefence saw active in ARTEX operator toolkits on November 20, 2026.\nFortinet separately reports the vietnam852.com hosts serving Gh0st RAT and an XMRig miner to brute-forced SQL Servers.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and ((((('Query Name' = 'vietnam852.com' or 'Query Name' = 'zhzy999.net' or 'Query Name' = 'jiancai008.com')) or (('Query Name' like '*.vietnam852.com' or 'Query Name' like '*.zhzy999.net' or 'Query Name' like '*.jiancai008.com')))))",
+  "sigma_id": "bfe42b74-3709-50d9-ab8c-33f20bd53185",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1105"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1105"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Unknown"
+  ]
+}

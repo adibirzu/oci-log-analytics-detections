@@ -1,0 +1,35 @@
+{
+  "title": "Custom AI Agent (burp-ai-agent) Extension Files Written",
+  "description": "Detects the Custom AI Agent Burp extension on a host: its release JARs (Custom-AI-Agent-full-<version>.jar,\nCustom-AI-Agent-bapp-<version>.jar, custom-ai-agent-bapp.jar) and the files it writes under ~/.burp-ai-agent/\n(audit.jsonl, logs/ai-request-log.jsonl, cache/, AGENTS/, certs/mcp-keystore.p12, backends/).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.burp-ai-agent/*' or 'Target Filename' like '*\\\\.burp-ai-agent\\\\*')) or (('Target Filename' like '*Custom-AI-Agent-full-*' or 'Target Filename' like '*Custom-AI-Agent-bapp-*' or 'Target Filename' like '*custom-ai-agent-bapp.jar*')) ))",
+  "sigma_id": "c7589efb-ab20-5f4a-af6f-c730e0b8bca3",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "burp-ai-agent",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Penetration testers and security teams who use the extension"
+  ]
+}

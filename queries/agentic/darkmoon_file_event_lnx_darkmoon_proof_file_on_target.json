@@ -1,0 +1,38 @@
+{
+  "title": "DarkMoon Proof File /tmp/.dm_proof Written on a Server",
+  "description": "Detects /tmp/.dm_proof, the file DarkMoon's database and cache agents write on a target to prove command\nexecution or file write: PostgreSQL COPY ... TO PROGRAM 'id > /tmp/.dm_proof', MySQL INTO OUTFILE, sys_exec,\nand a Redis cron line. A database or cache server process writing it means an attack worked.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (('Target Filename' = '/tmp/.dm_proof'))",
+  "sigma_id": "b26984be-1655-5687-afda-bbfd614f19fb",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "execution"
+    ],
+    "techniques": [
+      "T1190",
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "darkmoon",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests with DarkMoon"
+  ]
+}

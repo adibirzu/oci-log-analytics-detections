@@ -1,0 +1,34 @@
+{
+  "title": "MCP Kali Server API Called Across the Network",
+  "description": "Detects calls to an MCP Kali Server API server through a proxy or a firewall that logs URLs: the raw command route\nand the tool routes on the default port 5000 (/api/command, /api/tools/<tool>), and the stub route\n/mcp/tools/kali_tools/ that only MKS has. The server has no authentication, so a\ncall from outside the Kali host is either an operator who exposed it or someone using it.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('Request URL' like '*:5000/api/command*' or 'Request URL' like '*:5000/api/tools/nmap*' or 'Request URL' like '*:5000/api/tools/gobuster*' or 'Request URL' like '*:5000/api/tools/dirb*' or 'Request URL' like '*:5000/api/tools/nikto*' or 'Request URL' like '*:5000/api/tools/sqlmap*' or 'Request URL' like '*:5000/api/tools/metasploit*' or 'Request URL' like '*:5000/api/tools/hydra*' or 'Request URL' like '*:5000/api/tools/john*' or 'Request URL' like '*:5000/api/tools/wpscan*' or 'Request URL' like '*:5000/api/tools/enum4linux*')) or ('Request URL' like '*/mcp/tools/kali_tools/*') ))",
+  "sigma_id": "fabd2ce9-5bb9-537f-afd8-7ab4f2f01aaf",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mcp-kali-server",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Another web application on port 5000 with a route named /api/command or /api/tools/<tool name>"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Xalgorix Verifier Marker or Canary in Web Logs",
+  "description": "Detects the paths Xalgorix's verifier requests when it confirms a finding (<path>-xalgorix-nonexistent-<id> for\naccess control, xalgorix-missing-<id> before a path traversal), the reflection canary XALG0R1XTEST from its system\nprompt, and its own user agents. The verifier strings are in the code; the canary is an example the model may vary.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('URI Path' like '*xalgorix-nonexistent-*' or 'URI Path' like '*xalgorix-missing-*')) or ('Query String' like '*XALG0R1XTEST*') or ('User Agent' like 'xalgorix*') ))",
+  "sigma_id": "e0695ca0-fe5f-50ca-bbcd-5223ee61e805",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "xalgorix",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Xalgorix"
+  ]
+}

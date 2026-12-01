@@ -1,0 +1,35 @@
+{
+  "title": "Decepticon Markers in Web Server Logs",
+  "description": "Detects Decepticon traffic in the logs of a web server it tests or exposes: a user agent with the Decepticon/\ntoken, a user agent template from its opsec skill sent with the placeholder unfilled (<CHROME_VER>, <FIREFOX_VER>,\n<CURRENT_VER>), and requests to its LangGraph server routes under /_decepticon/. Most of Decepticon's target\ntraffic comes from ordinary tools and impersonated browsers, so absence of a match means little.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' like '*Decepticon/*' or 'User Agent' like '*<CHROME_VER>*' or 'User Agent' like '*<FIREFOX_VER>*' or 'User Agent' like '*<CURRENT_VER>*')) or ('URI Path' like '/_decepticon/*') ))",
+  "sigma_id": "7b117342-950a-5245-9fb1-7421d4b987df",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "decepticon",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Decepticon"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Hermes Agent Jailbreak, Loot or Carbonato Files Written",
+  "description": "Detects files attackers write into Hermes Agent's home folder: the godmode jailbreak prefill file and skill folder, the\nloot folder Carbonato's GH0ST persona fills with stolen keys, and Carbonato's persistence files.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' like '*/.hermes/loot/*' or 'Target Filename' like '*/.hermes/skills/security/godmode/*')) or ('Target Filename' like '*/.hermes/prefill.json') or ((('Target Filename' like '/opt/gh0st/*') or (('Target Filename' = '/usr/local/bin/.docker-network-monitor' or 'Target Filename' = '/usr/sbin/systemd-logind')))) ))",
+  "sigma_id": "1d3de3d1-0bc8-5bbf-9c8f-77bd3c9da12a",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1699",
+    "attack.collection",
+    "attack.t1005"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "collection"
+    ],
+    "techniques": [
+      "T1699",
+      "T1005"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hermes",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Researchers installing Hermes optional security skills"
+  ]
+}

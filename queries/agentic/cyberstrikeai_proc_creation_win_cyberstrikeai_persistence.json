@@ -1,7 +1,7 @@
 {
   "title": "CyberStrikeAI Implant Windows Persistence Named SystemUpdate",
   "description": "Detects the Windows persistence commands in the CyberStrikeAI implant: a Run value named SystemUpdate added with\nreg.exe, or a SystemUpdate scheduled task created with schtasks. Kaspersky saw the SystemUpdate task, running as\nSYSTEM and also created on remote hosts, in attacks on education organizations.\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( (('Command Line' like '*reg*' and 'Command Line' like '* add *' and 'Command Line' like '*\\\\CurrentVersion\\\\Run*' and 'Command Line' like '*SystemUpdate*')) or (('Command Line' like '*schtasks*' and 'Command Line' like '*/create*' and 'Command Line' like '*SystemUpdate*')) ))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (( (('Command Line' like '*reg*' and 'Command Line' like '* add *' and 'Command Line' like '*\\\\CurrentVersion\\\\Run*' and 'Command Line' like '*SystemUpdate*')) or (('Command Line' like '*schtasks*' and 'Command Line' like '*/create*' and 'Command Line' like '*SystemUpdate*')) ))",
   "sigma_id": "a8da8a64-d5a3-597d-a8a7-9a968b5896a7",
   "level": "high",
   "stig_category": "CAT I",
@@ -23,10 +23,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "cyberstrikeai",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Software that really names its updater task or Run value SystemUpdate (check the binary it starts)"

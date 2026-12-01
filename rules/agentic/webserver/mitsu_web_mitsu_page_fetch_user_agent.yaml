@@ -1,0 +1,40 @@
+title: Mitsu Page Fetch User Agent in Web Logs
+id: 551b42bc-e87a-5189-ad7e-6dc4e9d6be2d
+status: experimental
+description: 'Detects Mitsu, an AI pentest agent, reading a page on your web server
+  with its web_search tool. The tool sends
+
+  "Mitsu/0.1 (terminal assistant; public search)" with Accept "text/html,text/plain,application/json,
+
+  application/xml,*/*;q=0.5", follows redirects to HTTP and HTTPS only, and reads
+  at most 1,000,000 bytes. Mitsu''s
+
+  system prompt tells the model to open every URL the operator supplies with this
+  tool before using curl or wget,
+
+  so it is often the first request of an engagement. Scans run through Armory tools
+  (nmap, nuclei, ffuf and others)
+
+  carry those tools'' own user agents, not this one.
+
+  '
+references:
+- https://github.com/ARCANGEL0/Mitsu
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/mitsu/sigma/web/web_mitsu_page_fetch_user_agent.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1594
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-user-agent: Mitsu/0.1 (terminal assistant; public search)
+  condition: selection
+falsepositives:
+- Authorized tests, CTF and lab work with Mitsu
+level: medium
+sigma_value_escapes: true
+version: 1

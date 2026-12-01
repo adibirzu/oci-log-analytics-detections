@@ -1,7 +1,7 @@
 {
   "title": "HackSynth Agent Command Wrapper in a Container",
   "description": "Detects the wrapper HackSynth puts around every command its Planner model writes: timeout 10s /bin/bash -c <command>,\nstarted through a Docker exec in the attackbox container, so the parent is the container runtime\n(pentest_agent.py:81). The timeout comes from timeout_duration, 10 in every shipped config. Scripts use the same\nwrapper, so look for many of them from one container in a short time, each followed by a security tool.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (('Process Name' like '*/timeout' and 'Command Line' matches '^(\\\\S*/)?timeout \\\\d+s /bin/bash -c ' and ('Parent Process Name' like '*/containerd-shim' or 'Parent Process Name' like '*/containerd-shim-runc-v2' or 'Parent Process Name' like '*/runc')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (('Process Name' like '*/timeout' and 'Command Line' matches '^(\\\\S*/)?timeout \\\\d+s /bin/bash -c ' and ('Parent Process Name' like '*/containerd-shim' or 'Parent Process Name' like '*/containerd-shim-runc-v2' or 'Parent Process Name' like '*/runc')))",
   "sigma_id": "94fad7a0-f8b9-56de-af95-58b1ad11ef2e",
   "level": "low",
   "stig_category": "CAT III",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "hacksynth",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Health checks and scripts run with docker exec that wrap a command in timeout and bash"

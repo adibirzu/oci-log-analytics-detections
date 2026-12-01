@@ -1,7 +1,7 @@
 {
   "title": "Ares Minted Machine Account Created With impacket-addcomputer",
   "description": "Detects Ares (dreadnode/ares) adding a machine account for resource-based constrained delegation. Its add_computer\nwrapper ignores any name the model asks for and mints ARES-<8 uppercase hex> with the password Ar<16 hex>!7z, then\nruns impacket-addcomputer -computer-name ARES-XXXXXXXX -computer-pass ... (privesc/delegation.rs:321-378). The\nfixed prefix is there so Ares can tell its own residue from lab loot, which also makes it easy to spot.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*addcomputer*') and ('Command Line' matches '-computer-name\\\\s+ARES-[0-9A-F]{8}(\\\\s|$)') ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Command Line' like '*addcomputer*') and ('Command Line' matches '-computer-name\\\\s+ARES-[0-9A-F]{8}(\\\\s|$)') ))",
   "sigma_id": "3677dece-25bf-5667-92bc-36b7951a6616",
   "level": "high",
   "stig_category": "CAT I",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "ares",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized Ares operations",

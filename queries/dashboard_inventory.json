@@ -1,10 +1,10 @@
 {
   "version": "1.0",
-  "generated_at": "2026-10-21T05:35:07.433614+00:00",
+  "generated_at": "2026-12-01T16:29:11.581646+00:00",
   "source": "scripts/deploy_dashboard.py:DASHBOARDS",
   "summary": {
-    "total_dashboards": 35,
-    "total_widgets": 541,
+    "total_dashboards": 36,
+    "total_widgets": 556,
     "advanced_visualization_widgets": 161,
     "visualization_types": {
       "bar": 7,
@@ -13,13 +13,13 @@
       "link": 11,
       "map": 2,
       "summary_table": 110,
-      "table": 380,
+      "table": 395,
       "tile": 20
     },
     "levels": {
       "critical": 129,
       "high": 218,
-      "informational": 21,
+      "informational": 36,
       "low": 17,
       "medium": 156
     }
@@ -40161,6 +40161,1113 @@
               "type": "log_explorer_field_pivot",
               "field": "Event Type",
               "label": "Pivot by Event Type"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "agentic-Attack detections",
+      "description": "Agentic attack detections by framework, tactic, source, host and user.",
+      "widget_count": 15,
+      "widgets": [
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 0,
+          "title": "agentic-Hits by framework",
+          "query_file": "agentic/dashboard/framework.json",
+          "query_title": "agentic-Hits by framework",
+          "description": "Agentic attack detections by framework, tactic, source, host and user.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Command Line",
+              "label": "Pivot by Command Line"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query String",
+              "label": "Pivot by Query String"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 1,
+          "title": "agentic-Top hosts",
+          "query_file": "agentic/dashboard/hosts.json",
+          "query_title": "agentic-Top hosts",
+          "description": "Agentic attack detections by framework, tactic, source, host and user.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Command Line",
+              "label": "Pivot by Command Line"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query String",
+              "label": "Pivot by Query String"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 2,
+          "title": "agentic-Hits by log source",
+          "query_file": "agentic/dashboard/source.json",
+          "query_title": "agentic-Hits by log source",
+          "description": "Agentic attack detections by framework, tactic, source, host and user.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Command Line",
+              "label": "Pivot by Command Line"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query String",
+              "label": "Pivot by Query String"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 3,
+          "title": "agentic-Hits by tactic",
+          "query_file": "agentic/dashboard/tactic.json",
+          "query_title": "agentic-Hits by tactic",
+          "description": "Agentic attack detections by framework, tactic, source, host and user.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query Name",
+              "label": "Pivot by Query Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request URL",
+              "label": "Pivot by Request URL"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 4,
+          "title": "agentic-Top users",
+          "query_file": "agentic/dashboard/users.json",
+          "query_title": "agentic-Top users",
+          "description": "Agentic attack detections by framework, tactic, source, host and user.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Command Line",
+              "label": "Pivot by Command Line"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query String",
+              "label": "Pivot by Query String"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 5,
+          "title": "agentic-activitylogs",
+          "query_file": "agentic/dashboard/activitylogs.json",
+          "query_title": "agentic-activitylogs",
+          "description": "Events matching agentic activitylogs detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Azure Operation Name",
+              "label": "Pivot by Azure Operation Name"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 6,
+          "title": "agentic-auditlogs",
+          "query_file": "agentic/dashboard/auditlogs.json",
+          "query_title": "agentic-auditlogs",
+          "description": "Events matching agentic auditlogs detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Azure Audit Message",
+              "label": "Pivot by Azure Audit Message"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 7,
+          "title": "agentic-cloudtrail",
+          "query_file": "agentic/dashboard/cloudtrail.json",
+          "query_title": "agentic-cloudtrail",
+          "description": "Events matching agentic cloudtrail detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "AWS Error Code",
+              "label": "Pivot by AWS Error Code"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "AWS Event Source",
+              "label": "Pivot by AWS Event Source"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "AWS Filter Pattern",
+              "label": "Pivot by AWS Filter Pattern"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 8,
+          "title": "agentic-dns query",
+          "query_file": "agentic/dashboard/dns_query.json",
+          "query_title": "agentic-dns query",
+          "description": "Events matching agentic dns query detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query Name",
+              "label": "Pivot by Query Name"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 9,
+          "title": "agentic-file event",
+          "query_file": "agentic/dashboard/file_event.json",
+          "query_title": "agentic-file event",
+          "description": "Events matching agentic file event detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Process Name",
+              "label": "Pivot by Process Name"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 10,
+          "title": "agentic-process creation",
+          "query_file": "agentic/dashboard/process_creation.json",
+          "query_title": "agentic-process creation",
+          "description": "Events matching agentic process creation detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Command Line",
+              "label": "Pivot by Command Line"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Parent Process Name",
+              "label": "Pivot by Parent Process Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Parent Command Line",
+              "label": "Pivot by Parent Command Line"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Process Name",
+              "label": "Pivot by Process Name"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 11,
+          "title": "agentic-proxy",
+          "query_file": "agentic/dashboard/proxy.json",
+          "query_title": "agentic-proxy",
+          "description": "Events matching agentic proxy detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request URL",
+              "label": "Pivot by Request URL"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "HTTP Request Host",
+              "label": "Pivot by HTTP Request Host"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "HTTP Method",
+              "label": "Pivot by HTTP Method"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 12,
+          "title": "agentic-registry set",
+          "query_file": "agentic/dashboard/registry_set.json",
+          "query_title": "agentic-registry set",
+          "description": "Events matching agentic registry set detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Object",
+              "label": "Pivot by Target Object"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 13,
+          "title": "agentic-signinlogs",
+          "query_file": "agentic/dashboard/signinlogs.json",
+          "query_title": "agentic-signinlogs",
+          "description": "Events matching agentic signinlogs detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Azure Result Type",
+              "label": "Pivot by Azure Result Type"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "agentic-Attack detections",
+          "dashboard_index": 35,
+          "widget_index": 14,
+          "title": "agentic-webserver",
+          "query_file": "agentic/dashboard/webserver.json",
+          "query_title": "agentic-webserver",
+          "description": "Events matching agentic webserver detections.",
+          "level": "informational",
+          "type": "curated",
+          "sigma_id": "",
+          "tags": [],
+          "references": [],
+          "logsource": {
+            "product": "agentic",
+            "candidates": [
+              "Azure Activity Logs",
+              "Azure Entra ID Audit Logs",
+              "Azure Entra ID Sign-in Logs",
+              "SOC AWS CloudTrail Logs",
+              "SOC Linux Syslog Logs",
+              "SOC Load Balancer Access Logs",
+              "SOC Proxy Logs",
+              "SOC Web Application Logs",
+              "SOC Windows Sysmon Logs"
+            ]
+          },
+          "mitre_attack": {},
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l21d"
+          },
+          "layout": {
+            "width": 12,
+            "height": 5
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Query String",
+              "label": "Pivot by Query String"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "URI Path",
+              "label": "Pivot by URI Path"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request Headers",
+              "label": "Pivot by Request Headers"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "HTTP Method",
+              "label": "Pivot by HTTP Method"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "HTTP Request Host",
+              "label": "Pivot by HTTP Request Host"
             }
           ],
           "dashboard_quality": {

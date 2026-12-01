@@ -754,7 +754,7 @@ if __name__ == "__main__":
                              'tenancy outside the LogAnalytics subtree (or set OCI_ALLOW_PROD_WRITE=1).')
     args = parser.parse_args()
 
-    if args.validate:
+    if args.validate and not args.dry_run:
         ok = validate_oci_setup(['ocid', 'cli', 'namespace', 'compartment', 'query_files'])
         inventory = build_dashboard_inventory()
         inventory_errors = validate_dashboard_inventory(inventory)

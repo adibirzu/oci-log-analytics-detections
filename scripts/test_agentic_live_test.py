@@ -10,7 +10,9 @@ def test_default_dry_run_and_explicit_profile(capsys):
     from scripts import agentic_live_test as live
 
     assert live.main([]) == 0
-    assert "agentic-detection-test" in capsys.readouterr().out
+    plan = capsys.readouterr().out
+    assert "agentic-detection-test" in plan
+    assert "Upload 1044 synthetic records and evaluate 335 rules." in plan
     for args in (["--live"], ["--live", "--profile", "DEFAULT"]):
         with pytest.raises(SystemExit) as exc:
             live.main(args)
@@ -63,6 +65,19 @@ def test_upload_requires_exact_documented_log_group_scope():
     assert "'Log Group' = 'agentic-detection-test'" in details.query_string
     assert "agentic-run" in details.query_string
     assert not details.compartment_id_in_subtree
+
+
+def test_query_hit_count_can_cover_expanded_fixture_batch():
+    from scripts.agentic_live_resources import query_hits
+
+    client = Mock()
+    client.query.return_value.data = SimpleNamespace(items=[], total_count=1044)
+    hits = query_hits(client, "test-scope", "test-target", None, "agentic-run", None, None,
+                      max_count=1045)
+    assert hits == 1044
+    details = client.query.call_args.kwargs["query_details"]
+    assert details.max_total_count == 1045
+    assert details.should_include_total_count
 
 
 def test_unavailable_parser_or_source_stops_before_upsert():

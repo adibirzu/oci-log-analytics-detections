@@ -14,6 +14,7 @@ COMMIT = "4fe185e671b52d94acdb1007372f72862d1df5c3"
 UPSTREAM = "https://github.com/ThreatDefence/agentic-attack-detections"
 AUTHOR = "ThreatDefence Pty Ltd and contributors (MIT)"
 COPYRIGHT = "Copyright (c) 2026 ThreatDefence Pty Ltd and contributors"
+SUPPORTED_OPERATORS = {"contains", "startswith", "endswith", "re", "exists", "gt", "gte", "lt", "lte"}
 MIT_TEXT = """
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -77,13 +78,56 @@ def test_agentic_sigma_rules_compile_with_attribution_and_unique_ids():
 
         query_name = f"{path.stem}.json"
         assert query_name not in expected_queries, path
-        expected_queries[query_name] = rule["id"]
+        expected_queries[query_name] = (rule["id"], result["query"])
 
     compiled_paths = sorted((ROOT / "queries/agentic").glob("*.json"))
     assert {path.name for path in compiled_paths} == expected_queries.keys()
     for compiled_path in compiled_paths:
         compiled = json.loads(compiled_path.read_text())
-        assert compiled["sigma_id"] == expected_queries[compiled_path.name], compiled_path
+        sigma_id, query = expected_queries[compiled_path.name]
+        assert compiled["sigma_id"] == sigma_id, compiled_path
+        assert compiled["query"] == query, compiled_path
+
+
+def agentic_selections():
+    for path in sorted(AGENTIC_RULES.rglob("*.yaml")):
+        detection = yaml.safe_load(path.read_text())["detection"]
+        for name, selection in detection.items():
+            if name not in {"condition", "timeframe"}:
+                yield path, selection
+
+
+def test_agentic_sigma_fields_and_modifiers_are_supported():
+    field_map, _ = load_config()
+    for path, selection in agentic_selections():
+        entries = selection if isinstance(selection, list) else [selection]
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            for key in entry:
+                field, *modifiers = key.split("|")
+                assert field_map.get(field), (path, field)
+                operators = [token.strip().lower() for token in modifiers if token.strip().lower() != "all"]
+                assert set(operators) <= SUPPORTED_OPERATORS, (path, key)
+                assert len(operators) <= 1, (path, key)
+
+
+def test_agentic_sigma_values_do_not_use_escaped_backslashes():
+    def strings(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                yield from strings(item)
+        elif isinstance(value, list):
+            for item in value:
+                yield from strings(item)
+        elif isinstance(value, str):
+            yield value
+
+    escaped_paths = {
+        path.name for path, selection in agentic_selections()
+        if any(r"\\" in value for value in strings(selection))
+    }
+    assert not escaped_paths, sorted(escaped_paths)
 
 
 def test_agentic_third_party_notice_contains_full_mit_license():

@@ -1,0 +1,92 @@
+[
+  {
+    "rule": "pentesterflow_proc_creation_pentesterflow_agent",
+    "source": "SOC Windows Sysmon Logs",
+    "positive": {"Image": "C:\\Example\\pentesterflow.exe"},
+    "negative": {"Image": "C:\\Example\\sample.exe"}
+  },
+  {
+    "rule": "pentesterflow_proc_creation_pentesterflow_agent",
+    "source": "SOC Linux Syslog Logs",
+    "positive": {"Process": "/opt/example/pentesterflow"},
+    "negative": {"Process": "/opt/example/sample"}
+  },
+  {
+    "rule": "general_proc_creation_win_remote_tasklist",
+    "source": "SOC Windows Sysmon Logs",
+    "positive": {"Image": "C:\\Example\\tasklist.exe", "CommandLine": "tasklist.exe /s example.org"},
+    "negative": {"Image": "C:\\Example\\tasklist.exe", "CommandLine": "tasklist.exe /v"}
+  },
+  {
+    "rule": "apex_file_event_apex_files",
+    "source": "SOC Windows Sysmon Logs",
+    "positive": {"TargetFilename": "C:\\Example\\.pensar\\sessions\\demo.json"},
+    "negative": {"TargetFilename": "C:\\Example\\.pensar\\scratch\\demo.json"}
+  },
+  {
+    "rule": "apex_file_event_apex_files",
+    "source": "SOC Linux Syslog Logs",
+    "positive": {"TargetFilename": "/opt/example/.pensar/sessions/demo.json"},
+    "negative": {"TargetFilename": "/opt/example/.pensar/scratch/demo.json"}
+  },
+  {
+    "rule": "agentic-bug-hunter_dns_query_agentic_bug_hunter_oob_markers",
+    "source": "SOC Windows Sysmon Logs",
+    "positive": {"QueryName": "ssrf-012345abcdef.example.org"},
+    "negative": {"QueryName": "test-012345abcdef.example.org"}
+  },
+  {
+    "rule": "agentic-bug-hunter_dns_query_agentic_bug_hunter_oob_markers",
+    "source": "SOC Linux Syslog Logs",
+    "positive": {"QueryName": "ssrf-012345abcdef.example.org"},
+    "negative": {"QueryName": "test-012345abcdef.example.org"}
+  },
+  {
+    "rule": "neurosploit_registry_set_neurosploit_nsupdate_run_key",
+    "source": "SOC Windows Sysmon Logs",
+    "positive": {"TargetObject": "HKCU\\Software\\Example\\CurrentVersion\\Run\\NSUpdate"},
+    "negative": {"TargetObject": "HKCU\\Software\\Example\\CurrentVersion\\Run\\ExampleUpdate"}
+  },
+  {
+    "rule": "pentesterflow_web_pentesterflow_user_agents",
+    "source": "SOC Load Balancer Access Logs",
+    "positive": {"userAgent": "pentesterflow/fixture"},
+    "negative": {"userAgent": "example-browser/fixture"}
+  },
+  {
+    "rule": "pentesterflow_web_pentesterflow_user_agents",
+    "source": "SOC Web Application Logs",
+    "positive": {"userAgent": "pentesterflow/fixture"},
+    "negative": {"userAgent": "example-browser/fixture"}
+  },
+  {
+    "rule": "guardian_proxy_guardian_user_agent",
+    "source": "SOC Proxy Logs",
+    "positive": {"c-useragent": "Guardian-CLI/4 (security testing; +authorized engagement)"},
+    "negative": {"c-useragent": "Guardian-CLI/5 (security testing; +authorized engagement)"}
+  },
+  {
+    "rule": "behaviors_azure_activity_arm_validate",
+    "source": "Azure Activity Logs",
+    "positive": {"operationName": "Microsoft.Resources/deployments/validate/action"},
+    "negative": {"operationName": "Microsoft.Resources/deployments/read"}
+  },
+  {
+    "rule": "general_azure_audit_app_credential_added",
+    "source": "Azure Entra ID Audit Logs",
+    "positive": {"properties": {"message": "Add service principal credentials"}},
+    "negative": {"properties": {"message": "Read service principal metadata"}}
+  },
+  {
+    "rule": "general_azure_signin_failure",
+    "source": "Azure Entra ID Sign-in Logs",
+    "positive": {"resultType": "50126"},
+    "negative": {"resultType": "0"}
+  },
+  {
+    "rule": "behaviors_aws_cloudtrail_access_denied",
+    "source": "SOC AWS CloudTrail Logs",
+    "positive": {"errorCode": "AccessDenied"},
+    "negative": {"errorCode": "NoSuchResource"}
+  }
+]

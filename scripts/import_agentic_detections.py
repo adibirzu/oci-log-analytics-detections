@@ -130,15 +130,51 @@ def render_summary(commit, total, imported, excluded):
                   "- The existing Azure Activity and Entra table routes use scalar JSON parser fields.",
                   "  Entra audit predicates require `properties.message`. CloudTrail uses the raw",
                   "  scalars in its table mapping and excludes the unbound `userAttributes` array.",
-                  "", "## Offline and operator verification", "",
-                  "Run `python3 scripts/generate_agentic_attack_logs.py` for deterministic records",
-                  "under `test_data/agentic/`. Each fixture has one matching event and one near miss.",
-                  "Run `python3 scripts/agentic_live_test.py` to print the offline test plan.",
-                  "An operator can run the same command with `--live --profile <demo-profile>`",
-                  "and an explicit test compartment. The harness checks existing source, parser and",
-                  "field bindings before creating any test-group or dashboard resources.",
-                  "It records results for every compiled rule and marks rule/source pairs without",
-                  "an expected positive hit as `no_positive_control`."])
+                  ""])
+    lines.extend(r"""## Offline and operator verification
+
+Run `python3 scripts/generate_agentic_attack_logs.py` for deterministic records
+under `test_data/agentic/`. Each fixture has one matching event and one near miss.
+Run `python3 scripts/agentic_live_test.py` to print the offline test plan.
+
+### Run in the demo tenancy
+
+Set `OCI_PROTECTED_PROFILE` to the protected profile. Set
+`AGENTIC_DEMO_PROFILE` to your named SDK profile and
+`AGENTIC_TEST_COMPARTMENT_NAME` to the exact name of the approved demo
+compartment. Use a compartment with Logging Analytics already enabled in the
+profile's region and with capacity for the test within the approved allowance.
+
+```bash
+.venv/bin/python scripts/agentic_live_test.py --live --provision-clones \
+  --profile "$AGENTIC_DEMO_PROFILE" --compartment-name "$AGENTIC_TEST_COMPARTMENT_NAME" \
+  --seed 17 --timeout 300 --max-upload-bytes 5242880 --output test_data/agentic
+```
+
+Run one provisioning session at a time for the namespace. The SDK exposes
+parser and source upserts without an atomic create-if-absent condition.
+The script lists the clone display name and reads the internal name before it
+calls an upsert. Fields with matching names and types are reused. Missing
+fields, parsers, and sources get an `agentic-` prefix. A conflicting definition
+stops the run. Omit `--provision-clones` to require existing clone definitions.
+
+The script uploads seed 17 synthetic positive and near-miss records to
+`agentic-detection-test`. It caps each run at 2,000 records and 5 MiB. Use
+`--max-upload-bytes` to lower the byte cap. `--timeout` bounds the wait for the
+uploads to become searchable. Rule queries are scoped to the compartment, log
+group, source clone, fixture marker, and time window. A `HIT` means the rule
+found its expected positive and returned zero hits for its paired near miss.
+
+The script also checks provider acceptance of all 15 dashboard queries and
+creates or reuses the saved searches for
+`agentic-Attack detections (adidemo test)`. If the provider rejects a query or
+saved search for size, the dashboard omits that widget. A repeat run uploads a
+new set of fixture records and reuses matching resource definitions.
+
+Read `live-results.json` or `live-results.md` for rule and dashboard query
+outcomes. Read `live-resources.md` for display names and dispositions. The
+default report directory is gitignored. A stopped run, rule miss or error,
+rejected dashboard query, or skipped widget returns exit status 1.""".splitlines())
     return "\n".join(lines) + "\n"
 
 

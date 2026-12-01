@@ -1,20 +1,27 @@
 """Bounded OCI operations for the operator-run agentic live test."""
 
 import io
+import json
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import oci
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from agentic_ocl import parse
-from dashboards.agentic import NAME
+from agentic_ocl import unquote
+from dashboards.agentic import load_agentic_dashboard
 from logsources.agentic_sources import source_registry
+from logsources.builders import build_parser_details, build_source_details
+from logsources.field_helpers import field_data_type_for
 
 GROUP = "agentic-detection-test"
+DASHBOARD = "agentic-Attack detections (adidemo test)"
 NO_RETRY = oci.retry.NoneRetryStrategy()
+LA_MODELS = oci.log_analytics.models
+PROVIDER_ERRORS = (oci.exceptions.ServiceError, oci.exceptions.RequestException, TimeoutError)
 
 
 class HarnessStop(RuntimeError):
@@ -25,7 +32,7 @@ def pages(call, *args, **kwargs):
     page = None
     seen = set()
     while True:
-        response = call(*args, **kwargs, **({"page": page} if page else {}))
+        response = call(*args, retry_strategy=NO_RETRY, **kwargs, **({"page": page} if page else {}))
         data = response.data
         yield from data if isinstance(data, list) else data.items
         page = response.headers.get("opc-next-page")
@@ -40,100 +47,298 @@ def record(inventory, kind, name, status):
     inventory.append({"type": kind, "display_name": name, "status": status})
 
 
-def unique(display_name, resources):
-    matches = [row for row in resources if row.display_name == display_name]
+def clone(name):
+    return name if name.startswith("agentic-") else "agentic-" + name
+
+
+def require_clone(*names):
+    if not all(name.startswith("agentic-") for name in names):
+        raise HarnessStop("Create-only resource names require the agentic- prefix.")
+
+
+def exact(kind, name, resources):
+    matches = [row for row in resources if row.display_name.casefold() == name.casefold()]
     if len(matches) > 1:
-        raise HarnessStop("A resource display name is ambiguous in the selected scope.")
+        raise HarnessStop(f"The {kind} name {name} is ambiguous.")
     return matches[0] if matches else None
 
 
-def ensure(kind, name, existing, create, inventory):
-    if not name.startswith("agentic-"):
-        raise ValueError("Create-only test resource names require the agentic- prefix")
-    found = unique(name, existing)
-    if found is not None:
-        record(inventory, kind, name, "reused")
-        return found
-    created = create()
-    record(inventory, kind, name, "created")
-    return created
+def absent_on_404(call, *args):
+    try:
+        return call(*args, retry_strategy=NO_RETRY).data
+    except oci.exceptions.ServiceError as exc:
+        if exc.status != 404:
+            raise
+        return None
 
 
-def search_fields(tree):
-    if tree[0] == "compare":
-        return {tree[1]}
-    fields = set()
-    for child in tree[1:]:
-        fields.update(search_fields(child))
-    return fields
+def check_equal(kind, name, actual, desired, equal):
+    if not equal(actual, desired):
+        raise HarnessStop(f"The existing {kind} {name} differs from its test definition.")
 
 
-def source_requirements(compiled, samples):
-    requirements = {case.source: {"time"} for case in samples}
-    for _, rule in compiled:
-        fields = search_fields(parse(rule["query"])) - {"Log Source"}
-        for name in set(rule["logsource"]["candidates"]) & requirements.keys():
-            available = {field for field, _, _ in source_registry()[name].fields}
-            requirements[name].update(fields & available)
-    return requirements
+def ensure_named(kind, desired, listed, read, create, equal, inventory, provision):
+    require_clone(desired.name, desired.display_name)
+    actual = read()
+    if actual is not None:
+        if listed is not None and listed.name != actual.name:
+            raise HarnessStop(f"The {kind} name {desired.display_name} is ambiguous.")
+        check_equal(kind, desired.display_name, actual, desired, equal)
+        record(inventory, kind, desired.display_name, "reused")
+        return
+    if listed is not None:
+        raise HarnessStop(f"The existing {kind} {desired.display_name} occupies its clone display name.")
+    if not provision:
+        raise HarnessStop(f"The {kind} {desired.display_name} is missing. Use --provision-clones.")
+    create(desired)
+    record(inventory, kind, desired.display_name, "created")
 
 
-def check_sources(client, namespace, compartment, names, requirements, inventory):
-    """Check all reused parser contracts before any live fixture is written."""
-    definitions = source_registry()
-    existing = list(pages(client.list_sources, namespace, compartment, limit=1000, is_system="ALL"))
-    missing = [name for name in sorted(names) if unique(name, existing) is None]
-    if missing:
-        raise HarnessStop("Missing compatible log sources: " + ", ".join(missing)
-                          + ". Provision their repository parser contracts before the test.")
+def selected_equal(actual, desired, *, omit=()):
+    for key in desired.attribute_map:
+        if key in omit:
+            continue
+        value = oci.util.to_dict(getattr(desired, key))
+        existing = oci.util.to_dict(getattr(actual, key, None))
+        if existing == value:
+            continue
+        defaults = (None, {}, [])
+        if existing not in defaults or value not in defaults:
+            return False
+    return True
+
+
+def parser_equal(actual, desired):
+    def mappings(parser):
+        return Counter(
+            (m.parser_field_sequence, m.parser_field_name, m.storage_field_name,
+             m.structured_column_info, m.field.name if m.field else m.storage_field_name)
+            for m in parser.field_maps or []
+        )
+
+    return (
+        not getattr(actual, "is_user_deleted", False)
+        and not getattr(actual, "parser_filter", None)
+        and not getattr(actual, "mapped_parsers", None)
+        and not any(m.actions or m.parser_field_expression or m.parser_field_integrator_name
+                    for m in actual.field_maps or [])
+        and selected_equal(actual, desired, omit=("edit_version", "log_type_test_request_version", "field_maps"))
+        and mappings(actual) == mappings(desired)
+    )
+
+
+def source_equal(actual, desired):
+    def parsers(source):
+        return [(p.name, p.is_default) for p in source.parsers or []]
+
+    def entities(source):
+        return [(e.entity_type, e.entity_type_category, e.entity_type_display_name)
+                for e in source.entity_types or []]
+
+    return (
+        getattr(actual, "lifecycle_state", "ACTIVE") in {None, "ACTIVE"}
+        and not getattr(actual, "is_auto_association_enabled", False)
+        and not getattr(actual, "oob_parsers", None)
+        and (not actual.user_parsers or {p.name for p in actual.user_parsers} == {p.name for p in desired.parsers})
+        and selected_equal(actual, desired, omit=(
+            "edit_version", "source_id", "rule_id", "parsers", "entity_types", "user_parsers", "oob_parsers",
+        ))
+        and parsers(actual) == parsers(desired)
+        and entities(actual) == entities(desired)
+    )
+
+
+def resolve_fields(client, namespace, definitions, inventory, provision):
     fields = list(pages(client.list_fields, namespace, limit=1000))
-    field_names = {field.name.casefold(): field.display_name for field in fields}
-    types = {field.name.casefold(): field.data_type for field in fields}
+    wanted = sorted({field for definition in definitions for field, _, _ in definition.fields})
+    selected = {}
+    missing = {}
+    for name in wanted:
+        builtin = name in {"msg", "time"}
+        expected = "Time" if name == "time" else field_data_type_for(name)
+        field = (
+            next((item for item in fields if item.name.casefold() == name), None)
+            if builtin else exact("field", name, fields)
+        )
+        if field is None and not builtin:
+            field = exact("field", clone(name), fields)
+            if field is not None and (
+                field.display_name != clone(name) or getattr(field, "is_multi_valued", None) is not False
+            ):
+                raise HarnessStop(f"The existing field {clone(name)} differs from its test definition.")
+        if field is not None:
+            if not field.data_type or field.data_type.casefold() != expected.casefold():
+                raise HarnessStop(f"The existing field {name} has a conflicting data type. Expected {expected}.")
+            selected[name] = field
+            display = {"msg": "Message", "time": "Time"}.get(name, name)
+            record(inventory, "field", clone(name) if field.display_name == clone(name) else display, "reused")
+        elif builtin or not provision:
+            raise HarnessStop(f"The required field {name} is missing from the clone bindings.")
+        else:
+            missing[name] = expected
+
+    for name, data_type in missing.items():
+        display = clone(name)
+        require_clone(display)
+        # The SDK documents that omitting the internal name requests a new field.
+        details = LA_MODELS.UpsertLogAnalyticsFieldDetails(
+            display_name=display, data_type=data_type, is_multi_valued=False,
+        )
+        field = client.upsert_field(namespace, details, retry_strategy=NO_RETRY).data
+        record(inventory, "field", display, "created")
+        if field.display_name != display or not field.name or not field.data_type or (
+            field.data_type.casefold() != data_type.casefold()
+        ):
+            raise HarnessStop(f"The provider did not return the expected field definition for {display}.")
+        selected[name] = field
+
+    aliases = {
+        name: clone(name) for name, field in selected.items()
+        if field.display_name == clone(name)
+    }
+    return {name: field.name for name, field in selected.items()}, aliases
+
+
+def clone_sources(client, namespace, compartment, names, inventory, *, provision):
+    registry = source_registry()
+    definitions = [registry[name] for name in sorted(names)]
+    field_map, aliases = resolve_fields(client, namespace, definitions, inventory, provision)
     sources = {}
-    seen_fields = set()
-    for name in sorted(names):
-        listed = unique(name, existing)
-        binding = definitions[name]
-        source = client.get_source(namespace, listed.name, compartment).data
-        default_parsers = [parser for parser in source.parsers or [] if parser.is_default]
-        if len(default_parsers) != 1 or default_parsers[0].name.casefold() != binding.parser.casefold():
-            raise HarnessStop(f"Default parser for {name} differs from its repository contract.")
-        parser = client.get_parser(namespace, default_parsers[0].name).data
-        if parser.type.upper() != "JSON":
-            raise HarnessStop(f"Default parser for {name} requires JSON bindings.")
-        actual = {}
-        for mapping in parser.field_maps or []:
-            internal = (getattr(mapping.field, "name", None) or mapping.storage_field_name or "").casefold()
-            for field in (field_names.get(internal), internal):
-                if field:
-                    actual.setdefault(field.casefold(), set()).add(mapping.structured_column_info)
-        for display, path, _ in binding.fields:
-            if display not in requirements[name]:
-                continue
-            if path not in actual.get(display.casefold(), set()):
-                raise HarnessStop(f"Existing parser for {name} lacks the {display} binding.")
-            if display in {"Event ID", "Azure Result Type"}:
-                allowed = {types[field.name.casefold()].casefold() for field in fields
-                           if field.display_name == display and field.data_type}
-                if allowed != {"string"}:
-                    raise HarnessStop(f"Existing field {display} must store a string.")
-            if display not in seen_fields:
-                record(inventory, "field", display, "reused")
-                seen_fields.add(display)
-        record(inventory, "parser", binding.parser_display, "reused")
-        record(inventory, "log source", name, "reused")
-        sources[name] = source.name
-    return sources
+    for spec in definitions:
+        parser = build_parser_details(
+            clone(spec.parser), clone(spec.parser_display), spec.description, spec.fields, field_map, spec.sample,
+        )
+        listed = exact("parser", parser.display_name, pages(
+            client.list_parsers, namespace, parser_display_text=parser.display_name, is_system="ALL",
+        ))
+        ensure_named(
+            "parser", parser, listed, lambda: absent_on_404(client.get_parser, namespace, parser.name),
+            lambda details: client.upsert_parser(namespace, details, retry_strategy=NO_RETRY),
+            parser_equal, inventory, provision,
+        )
+        source = build_source_details(clone(spec.internal), clone(spec.display), spec.description, parser.name)
+        listed = exact("log source", source.display_name, pages(
+            client.list_sources, namespace, compartment, source_display_text=source.display_name,
+            is_system="ALL", lifecycle_state="ALL",
+        ))
+        ensure_named(
+            "log source", source, listed,
+            lambda: absent_on_404(client.get_source, namespace, source.name, compartment),
+            lambda details: client.upsert_source(namespace, details, retry_strategy=NO_RETRY),
+            source_equal, inventory, provision,
+        )
+        sources[spec.display] = source.name
+    return sources, aliases
 
 
 def log_group(client, namespace, compartment, inventory):
-    found = list(pages(client.list_log_analytics_log_groups, namespace, compartment, display_name=GROUP))
-    details = oci.log_analytics.models.CreateLogAnalyticsLogGroupDetails(
+    found = exact("log group", GROUP, pages(
+        client.list_log_analytics_log_groups, namespace, compartment, display_name=GROUP,
+    ))
+    if found is not None:
+        if found.display_name != GROUP or getattr(found, "compartment_id", compartment) != compartment:
+            raise HarnessStop("The existing test log group differs from its scoped name.")
+        record(inventory, "log group", GROUP, "reused")
+        return found
+    require_clone(GROUP)
+    details = LA_MODELS.CreateLogAnalyticsLogGroupDetails(
         display_name=GROUP, description="Synthetic agentic detection test logs", compartment_id=compartment,
     )
-    return ensure("log group", GROUP, found,
-                  lambda: client.create_log_analytics_log_group(namespace, details, retry_strategy=NO_RETRY).data,
-                  inventory)
+    created = client.create_log_analytics_log_group(namespace, details, retry_strategy=NO_RETRY).data
+    record(inventory, "log group", GROUP, "created")
+    return created
+
+
+OCL_TOKEN = re.compile(r"""'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|>=|<=|!=|[(),|=<>]|[^\s'"+(),|=<>!]+|\S""")
+COMPARATORS = {"=", "!=", "<", ">", "<=", ">=", "like", "matches", "in", "is"}
+SOURCE_CLAUSE = "A Log Source clause cannot be rewritten unambiguously."
+
+
+def quote(value):
+    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def rewrite_query(query, field_aliases, *, expected_sources=None):
+    """Rewrite exact source operands and any clone field references in compiled OCL."""
+    matches = list(OCL_TOKEN.finditer(query))
+    tokens = [match[0] for match in matches]
+    originals = source_registry()
+    rhs = {i + 1 for i, token in enumerate(tokens) if token.lower() in COMPARATORS}
+    source_slots = {}
+    for i, token in enumerate(tokens):
+        if i in rhs or token not in {"'Log Source'", '"Log Source"'}:
+            continue
+        if token == "'Log Source'" and tokens[i - 1:i] == ["by"] and "stats" in tokens[:i]:
+            continue
+        if token != "'Log Source'" or tokens[i + 1:i + 2] != ["="] or i + 2 >= len(tokens):
+            raise HarnessStop(SOURCE_CLAUSE)
+        value = tokens[i + 2]
+        following = tokens[i + 3:i + 4]
+        if (not value.startswith("'") or unquote(value) not in originals
+                or following and following[0] not in {"and", "or", ")", "|", ","}):
+            raise HarnessStop(SOURCE_CLAUSE)
+        source_slots[i + 2] = unquote(value)
+    if not source_slots or expected_sources is not None and set(source_slots.values()) != set(expected_sources):
+        raise HarnessStop(SOURCE_CLAUSE)
+
+    chunks = []
+    end = rewritten_sources = 0
+    in_group = False
+    for i, match in enumerate(matches):
+        token = match[0]
+        if token == "|":
+            in_group = False
+        elif token == "by":
+            in_group = True
+        if i in source_slots:
+            replacement = quote(clone(source_slots[i]))
+            rewritten_sources += 1
+        elif i not in rhs and (
+            in_group or i + 1 < len(tokens) and tokens[i + 1].lower() in COMPARATORS
+        ) and unquote(token) in field_aliases:
+            replacement = quote(field_aliases[unquote(token)])
+        else:
+            continue
+        chunks.extend((query[end:match.start()], replacement))
+        end = match.end()
+    if rewritten_sources != len(source_slots):
+        raise HarnessStop(SOURCE_CLAUSE)
+    return "".join(chunks) + query[end:]
+
+
+def scoped_query(query, filters):
+    if query is None:
+        return filters
+    pipe = next((token.start() for token in OCL_TOKEN.finditer(query) if token[0] == "|"), len(query))
+    return f"{filters} and ({query[:pipe].strip()})" + (" " + query[pipe:] if pipe < len(query) else "")
+
+
+def provider_message(exc):
+    # Provider text and service codes can contain arbitrary input. Classify them without echoing either.
+    if isinstance(exc, oci.exceptions.ServiceError):
+        status = exc.status if type(exc.status) is int and 100 <= exc.status <= 599 else None
+        if oversized(exc):
+            return "Provider rejected the query or saved search size." + (f" HTTP {status}." if status else "")
+        return f"Provider returned HTTP {status}." if status else "Provider rejected the request."
+    return "Provider request timed out or failed in transport."
+
+
+def oversized(exc):
+    if not isinstance(exc, oci.exceptions.ServiceError):
+        return False
+    if exc.status in {413, 414}:
+        return True
+    if exc.status not in {400, 422}:
+        return False
+    message = str(exc.message).lower()
+    request = r"\b(?:query|request|payload|saved search)\b"
+    size = r"\b(?:length|size|bytes|characters)\b"
+    return bool(re.search(
+        rf"{request}.{{0,40}}\btoo (?:long|large)\b"
+        rf"|{request}.{{0,40}}{size}.{{0,40}}(?:exceed|maximum|limit)"
+        rf"|{request}.{{0,40}}(?:exceed|maximum|limit).{{0,40}}{size}",
+        message,
+    ))
 
 
 def model(model_class, payload, omit=()):
@@ -141,55 +346,116 @@ def model(model_class, payload, omit=()):
                           if alias in payload and alias not in omit})
 
 
-def dashboard(client, compartment, inventory):
-    from deploy_dashboard import build_dashboard_json, build_scope_filters, load_query_info
-    from dashboards.catalog import DASHBOARDS
+def dashboard_searches(queries_dir, field_aliases):
+    declared = next(iter(load_agentic_dashboard(queries_dir).values()))
+    return [
+        (widget, info | {"query": rewrite_query(info["query"], field_aliases)})
+        for widget in declared["widgets"]
+        for info in [json.loads((queries_dir / widget["query_file"]).read_text())]
+    ]
+
+
+def dashboard(client, compartment, searches, skip, inventory):
+    from deploy_dashboard import build_dashboard_json, build_scope_filters
+    from dashboards.agentic import DESCRIPTION
 
     models = oci.management_dashboard.models
-    declared = DASHBOARDS[NAME]
-    widgets = declared["widgets"]
-    payload = build_dashboard_json(
-        "agentic-dashboard-test", NAME, declared["description"], widgets,
-        [load_query_info(widget["query_file"]) for widget in widgets],
-    )
-    payload["compartmentId"] = compartment
-    for parameter in payload["parametersConfig"]:
-        if parameter["paramType"] == "LogAnalyticsLogGroupCompartment":
-            parameter["defaultValue"] = compartment
-    existing_dashboards = list(pages(client.list_management_dashboards, compartment))
+    require_clone(DASHBOARD)
+
+    def payload_for(entries):
+        return build_dashboard_json(
+            "agentic-dashboard-test", DASHBOARD, DESCRIPTION,
+            [widget for widget, _ in entries], [info for _, info in entries], compartment_id=compartment,
+        )
+
+    unscoped = [(widget, info | {"query": scoped_query(info["query"], f"'Log Group' = {quote(GROUP)}")})
+                for widget, info in searches]
+    payload = payload_for(unscoped)
     existing_searches = list(pages(client.list_management_saved_searches, compartment))
+    existing_dashboards = list(pages(client.list_management_dashboards, compartment))
+    listed_dashboard = exact("dashboard", DASHBOARD, existing_dashboards)
     search_ids = {}
+    to_create = []
     for search in payload["savedSearches"]:
         name = search["displayName"]
-        search["compartmentId"] = compartment
-        search["uiConfig"]["scopeFilters"] = build_scope_filters(compartment)
+        require_clone(name)
+        scope = build_scope_filters(compartment)
+        scope["LogGroup"]["flags"]["IncludeSubCompartments"] = False
+        scope["filters"][0]["flags"]["IncludeSubCompartments"] = False
+        search["uiConfig"]["scopeFilters"] = scope
         details = model(models.CreateManagementSavedSearchDetails, search, omit=("id",))
-        result = ensure("saved search", name, existing_searches,
-                        lambda: client.create_management_saved_search(details, retry_strategy=NO_RETRY).data,
-                        inventory)
-        search_ids[search["id"]] = result.id
-    details = model(models.CreateManagementDashboardDetails, payload, omit=("dashboardId", "tiles"))
-    details.tiles = [
-        model(models.ManagementDashboardTileDetails, {**tile, "savedSearchId": search_ids[tile["savedSearchId"]]})
-        for tile in payload["tiles"]
-    ]
-    return ensure("dashboard", NAME, existing_dashboards,
-                  lambda: client.create_management_dashboard(details, retry_strategy=NO_RETRY).data, inventory)
+        listed = exact("saved search", name, existing_searches)
+        if listed is not None:
+            actual = client.get_management_saved_search(listed.id, retry_strategy=NO_RETRY).data
+            check_equal("saved search", name, actual, details,
+                        lambda a, d: selected_equal(a, d, omit=("id",)))
+            if name not in skip:
+                search_ids[search["id"]] = listed.id
+                record(inventory, "saved search", name, "reused")
+        elif name not in skip:
+            to_create.append((search["id"], details))
+        if name in skip:
+            record(inventory, "saved search", name, "skipped")
+
+    def dashboard_details():
+        included = [(widget, info) for widget, info in unscoped if widget["title"] not in skip]
+        payload = payload_for(included)
+        details = model(models.CreateManagementDashboardDetails, payload, omit=("dashboardId", "tiles"))
+        details.tiles = [
+            model(models.ManagementDashboardTileDetails, {**tile, "savedSearchId": search_ids[tile["savedSearchId"]]})
+            for tile in payload["tiles"]
+        ]
+        return details
+
+    actual_dashboard = None
+    if listed_dashboard is not None:
+        actual_dashboard = client.get_management_dashboard(listed_dashboard.id, retry_strategy=NO_RETRY).data
+        header = model(models.CreateManagementDashboardDetails, payload, omit=("dashboardId", "tiles"))
+        check_equal("dashboard", DASHBOARD, actual_dashboard, header,
+                    lambda a, d: selected_equal(a, d, omit=("dashboard_id", "tiles")))
+
+    for search_id, details in to_create:
+        try:
+            created = client.create_management_saved_search(details, retry_strategy=NO_RETRY).data
+        except oci.exceptions.ServiceError as exc:
+            if not oversized(exc):
+                raise
+            skip[details.display_name] = provider_message(exc)
+            record(inventory, "saved search", details.display_name, "skipped")
+            continue
+        search_ids[search_id] = created.id
+        record(inventory, "saved search", details.display_name, "created")
+    details = dashboard_details()
+    if actual_dashboard is not None:
+        check_equal("dashboard", DASHBOARD, actual_dashboard, details,
+                    lambda a, d: selected_equal(a, d, omit=("dashboard_id",)))
+        record(inventory, "dashboard", DASHBOARD, "reused")
+    else:
+        client.create_management_dashboard(details, retry_strategy=NO_RETRY)
+        record(inventory, "dashboard", DASHBOARD, "created")
 
 
 def upload(client, namespace, log_group_id, sources, batches, run, inventory):
-    submitted = {}
+    uploads = []
     for index, (source, body) in enumerate(batches.items(), 1):
         name = f"agentic-{run}-{index:02d}"
         filename = f"{name}.ndjson"
+        source_name = sources[source]
+        require_clone(source_name, name, filename)
+        if any(row.name == name for row in pages(client.list_uploads, namespace, name=name)):
+            raise HarnessStop("A synthetic upload container already exists for this run.")
+        uploads.append((source_name, name, filename, body))
+
+    submitted = {}
+    for source_name, name, filename, body in uploads:
         response = client.upload_log_file(
-            namespace_name=namespace, log_source_name=sources[source], filename=filename,
-            opc_meta_loggrpid=log_group_id, upload_log_file_body=io.BytesIO(body.encode("utf-8")),
+            namespace_name=namespace, log_source_name=source_name, filename=filename,
+            opc_meta_loggrpid=log_group_id, upload_log_file_body=io.BytesIO(body),
             upload_name=name, content_type="application/octet-stream", char_encoding="UTF-8",
             retry_strategy=NO_RETRY,
         )
-        submitted[filename] = response.data.reference
         record(inventory, "upload", filename, "created")
+        submitted[filename] = response.data.reference
     return submitted
 
 
@@ -198,7 +464,7 @@ def wait_for_upload(client, namespace, uploads, visible, timeout):
     pending = dict(uploads)
     while time.monotonic() < deadline:
         for filename, reference in list(pending.items()):
-            for row in pages(client.list_upload_files, namespace, reference, retry_strategy=NO_RETRY):
+            for row in pages(client.list_upload_files, namespace, reference):
                 if row.name == filename:
                     if row.status == "FAILED":
                         raise HarnessStop("A synthetic upload failed parsing or ingestion.")
@@ -211,23 +477,28 @@ def wait_for_upload(client, namespace, uploads, visible, timeout):
     raise HarnessStop("Timed out waiting for uploaded marker records to become searchable.")
 
 
-def query_hits(client, namespace, compartment, query, marker, start, end, control=None, source=None, *, max_count=100):
+def query_hits(client, namespace, compartment, query, marker, start, end, source=None, *,
+               case_marker=None, max_count=100, check_only=False):
     if not re.fullmatch(r"agentic-[a-zA-Z0-9-]+", marker):
         raise ValueError("Unexpected synthetic run marker")
-    if control not in {None, "positive", "negative"}:
-        raise ValueError("Unexpected synthetic control")
-    pattern = marker + ("-*-" + control if control else "-*")
+    if case_marker is not None and not re.fullmatch(re.escape(marker) + r"-\d+-(positive|negative)", case_marker):
+        raise ValueError("Unexpected synthetic control marker")
+    pattern = case_marker or marker + "-*"
     marker_filter = f"""'Original Log Content' like '*"agentic_case": "{pattern}"*'"""
-    scope = f"'Log Group' = '{GROUP}' and {marker_filter}"
+    scope = f"'Log Group' = {quote(GROUP)} and {marker_filter}"
     if source is not None:
         if source not in source_registry():
             raise ValueError("Unexpected synthetic source")
-        scope += f" and 'Log Source' = '{source}'"
-    details = oci.log_analytics.models.QueryDetails(
+        scope += f" and 'Log Source' = {quote(clone(source))}"
+    details = LA_MODELS.QueryDetails(
         compartment_id=compartment, compartment_id_in_subtree=False,
-        query_string=f"{scope} and ({query})" if query else scope, sub_system="LOG",
-        time_filter=oci.log_analytics.models.TimeRange(time_start=start, time_end=end, time_zone="UTC"),
-        max_total_count=max_count, should_include_total_count=True,
+        query_string=scoped_query(query, scope), sub_system="LOG", should_run_async=False,
+        time_filter=LA_MODELS.TimeRange(time_start=start, time_end=end, time_zone="UTC"),
+        max_total_count=max_count, should_include_total_count=not check_only,
     )
-    result = client.query(namespace_name=namespace, query_details=details, retry_strategy=NO_RETRY).data
-    return result.total_count if result.total_count is not None else len(result.items or [])
+    result = client.query(namespace_name=namespace, query_details=details, limit=1, retry_strategy=NO_RETRY).data
+    if check_only:
+        return None
+    if result.total_count is None:
+        raise HarnessStop("Provider did not return a total count for the bounded search.")
+    return result.total_count

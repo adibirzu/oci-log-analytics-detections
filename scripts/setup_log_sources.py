@@ -42,12 +42,8 @@ from oci_config import (
 )
 
 import oci
-from oci.log_analytics.models import (
-    LogAnalyticsField,
-    LogAnalyticsParserField,
-    UpsertLogAnalyticsFieldDetails,
-    UpsertLogAnalyticsParserDetails,
-)
+from oci.log_analytics.models import UpsertLogAnalyticsFieldDetails
+from logsources.builders import build_parser_details, build_source_details
 
 # ─── Static definitions + pure helpers (extracted to the logsources package) ───
 from logsources.definitions import *  # noqa: F401,F403,E402
@@ -200,38 +196,17 @@ def create_fields(client, namespace, field_display_names):
 def create_parser(client, namespace, parser_name, display_name, description,
                   field_mappings, field_map, example_log):
     """Create or upsert a JSON parser with field mappings."""
-    parser_field_maps = []
-    for name_or_display, json_path, seq in field_mappings:
-        internal = field_map.get(name_or_display) or field_map.get(name_or_display.lower())
+    resolved = {}
+    mappings = []
+    for field, path, sequence in field_mappings:
+        internal = field_map.get(field) or field_map.get(field.lower())
         if not internal:
-            print(f"  WARNING: Field '{name_or_display}' not found in field_map, skipping from parser")
+            print(f"  WARNING: Field '{field}' not found in field_map, skipping from parser")
             continue
-        parser_field_maps.append(
-            LogAnalyticsParserField(
-                field=LogAnalyticsField(name=internal),
-                parser_field_name=internal,
-                parser_field_sequence=seq,
-                storage_field_name=internal,
-                structured_column_info=json_path,
-            )
-        )
-
-    example_content = json.dumps(example_log, indent=2)
-
-    parser_details = UpsertLogAnalyticsParserDetails(
-        name=parser_name,
-        display_name=display_name,
-        description=description,
-        type="JSON",
-        language="en_US",
-        encoding="UTF-8",
-        is_default=True,
-        is_single_line_content=False,
-        is_system=False,
-        header_content="$:0",
-        content=example_content,
-        example_content=example_content,
-        field_maps=parser_field_maps,
+        resolved[field] = internal
+        mappings.append((field, path, sequence))
+    parser_details = build_parser_details(
+        parser_name, display_name, description, mappings, resolved, example_log,
     )
 
     etag = None
@@ -303,12 +278,12 @@ def create_source(client, namespace, compartment_id, source_internal_name,
     except Exception:
         pass
 
-    parsers_json = json.dumps([{"name": parser_name, "isDefault": True}])
-    entity_types_json = json.dumps(
-        [{"entityType": "oci_generic_resource",
-          "entityTypeCategory": "Undefined",
-          "entityTypeDisplayName": "OCI Generic Resource"}]
-    )
+    details = build_source_details(source_name, source_display_name, source_description, parser_name)
+    parsers_json = json.dumps([{"name": parser.name, "isDefault": parser.is_default} for parser in details.parsers])
+    entity_types_json = json.dumps([
+        {alias: getattr(entity, key) for key, alias in entity.attribute_map.items() if getattr(entity, key) is not None}
+        for entity in details.entity_types
+    ])
 
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as pf:
         pf.write(parsers_json)
@@ -321,12 +296,12 @@ def create_source(client, namespace, compartment_id, source_internal_name,
         cmd = [
             "oci", "log-analytics", "source", "upsert-source",
             "--namespace-name", namespace,
-            "--name", source_name,
-            "--display-name", source_display_name,
-            "--description", source_description,
-            "--type-name", "os_file",
-            "--is-system", "false",
-            "--is-for-cloud", "false",
+            "--name", details.name,
+            "--display-name", details.display_name,
+            "--description", details.description,
+            "--type-name", details.type_name,
+            "--is-system", str(details.is_system).lower(),
+            "--is-for-cloud", str(details.is_for_cloud).lower(),
             "--parsers", f"file://{parsers_path}",
             "--entity-types", f"file://{entity_path}",
         ]

@@ -10,7 +10,8 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from oci_config import COMPARTMENT_ID, QUERIES_DIR
+import oci_config
+from oci_config import QUERIES_DIR
 from query_artifacts import is_saved_search_query_file
 
 
@@ -234,12 +235,13 @@ def build_scope_filters(compartment_id):
     }
 
 
-def resolve_widget_ui_config(widget, query_info):
+def resolve_widget_ui_config(widget, query_info, *, compartment_id=None):
     """Resolve visualization and investigation metadata for a widget.
 
     Query-local dashboard metadata is the default. Explicit widget-level
     overrides win if they are provided in ``DASHBOARDS``.
     """
+    compartment_id = oci_config.COMPARTMENT_ID if compartment_id is None else compartment_id
     dashboard_meta = query_info.get("dashboard", {}) if isinstance(query_info, dict) else {}
 
     visualization_type = widget.get(
@@ -259,7 +261,7 @@ def resolve_widget_ui_config(widget, query_info):
     return {
         "enableWidgetInApp": True,
         "queryString": query_info["query"],
-        "scopeFilters": build_scope_filters(COMPARTMENT_ID),
+        "scopeFilters": build_scope_filters(compartment_id),
         "showTitle": widget.get("show_title", dashboard_meta.get("showTitle", True)),
         "timeSelection": widget.get(
             "time_selection",
@@ -283,17 +285,18 @@ def _coerce_layout_dimension(value, fallback, lower_bound, upper_bound=None):
     return dimension
 
 
-def build_saved_search_json(search_id, title, query, description="", tags=None, ui_config=None):
+def build_saved_search_json(search_id, title, query, description="", tags=None, ui_config=None, *, compartment_id=None):
     """Build a saved search JSON definition for embedding in a dashboard import.
 
     The import_dashboard API requires saved searches to be embedded in the
     dashboard JSON. Tiles reference them by their 'id' field (not OCID).
     """
+    compartment_id = oci_config.COMPARTMENT_ID if compartment_id is None else compartment_id
     if ui_config is None:
         ui_config = {
             "enableWidgetInApp": True,
             "queryString": query,
-            "scopeFilters": build_scope_filters(COMPARTMENT_ID),
+            "scopeFilters": build_scope_filters(compartment_id),
             "showTitle": True,
             "timeSelection": {"timePeriod": DEFAULT_DASHBOARD_TIME_PERIOD},
             "visualizationOptions": {},
@@ -307,7 +310,7 @@ def build_saved_search_json(search_id, title, query, description="", tags=None, 
         "providerId": "log-analytics",
         "providerName": "Log Analytics",
         "providerVersion": "3.0.0",
-        "compartmentId": COMPARTMENT_ID,
+        "compartmentId": compartment_id,
         "isOobSavedSearch": False,
         "description": description,
         "nls": {},

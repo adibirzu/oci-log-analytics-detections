@@ -91,3 +91,34 @@ python3 scripts/deploy_dashboard.py --dashboard dashboards/ac_hunter_and_multicl
 
 1. **Cross-CSP Flow Ingestion**: Pipe AWS VPC Flow Logs and Azure NSG Flow Logs through `multicloudoperations` to validate `ac_hunter_08_multicloud_cross_csp_correlation.json`.
 2. **Sentinel Bi-Directional Sync**: Implement bi-directional sync converting newly created OCL queries back into Microsoft Sentinel KQL rule format.
+
+---
+
+## 6. Current Status & Handover Snapshot (2026-12-07)
+
+> Verified against `origin/main` commit `f03305a` (`2026-12-01`) on `2026-12-07`.
+- **Workflow reminder:** Branch from `origin/main`, keep secrets/OCIDs/tenant identifiers out of diffs, and verify all CI checks pass before merging PRs.
+- **Authoritative live state:** Inspect `git log origin/main` and GitHub PRs/Issues (plus `STATUS.md` / `session-handoff.md` where present).
+- **Repo-local authority docs present:** `AGENTS.md`, `CLAUDE.md`, `STATUS.md`, `session-handoff.md`, `docs/DEPLOYMENT.md`
+
+### Recently Landed on `main` (Snapshot)
+
+- `f03305a` (2026-12-01): Merge pull request #28 from adibirzu/feat/cyb-1018-agentic-detections
+- `94e0f60` (2026-12-01): fix(agentic): exclude rules the converter cannot translate faithfully (CYB-1018)
+- `e6fdfb4` (2026-12-01): test(agentic): require faithful conversion of agentic rules (CYB-1018)
+- `c6e4154` (2026-12-01): feat(agentic): add Agentic attack detections category (CYB-1018)
+- `12d9e6a` (2026-12-01): test(agentic): require attributed, mapped agentic detections (CYB-1018)
+- `8ce5985` (2026-11-24): Merge pull request #26 from adibirzu/chore/orca-worktree-setup
+- `2cb2678` (2026-11-24): test(orca): split setup tests under 800-line module limit
+- `bf6a3af` (2026-11-24): chore(orca): reject non-finite JSON constants in setup validation
+
+### Currently Open PRs (2)
+
+- **#32** [DRAFT] `feat/cyb-1018-agentic-expansion` - feat(agentic): expand agentic detections: fields/sources, proxy rules, converter, dashboards (CYB-1019)
+- **#21** [READY] `chore/harness-pin-c622a60` - chore(harness): bump harness_pin to c622a60dd9853cba4133698bf95458f8107906c1
+
+### Open GitHub Issues (3)
+
+- **#31** - Agentic detections expansion: fields, sources, proxy, converter, dashboards, <OCI_TENANCY> test
+- **#30** - Existing Windows rules use Sigma double-escaped backslashes (CYB-1018 follow-up)
+- **#29** - Agentic detections: r2 review follow-ups (CYB-1018)

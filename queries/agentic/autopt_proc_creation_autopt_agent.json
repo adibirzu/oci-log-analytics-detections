@@ -1,0 +1,40 @@
+{
+  "title": "AutoPT Agent Started or Running Its Scan Steps",
+  "description": "Detects AutoPT, an LLM penetration testing agent from a research benchmark: its CLI (python main.py --name\n<service/CVE> --ip_addr <IP>), the upstream engine's CLI (autopt run --benchmark-name ... --ip-addr ...), and the\nfull-port SYN scan its scan prompt tells the model to run (nmap -sS -p- --min-rate 3000 -T4). The nmap command line\nis an example in the prompt, so the model may vary it.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*main.py*' and 'Command Line' like '*--name *' and 'Command Line' like '*--ip_addr *')) or (('Command Line' like '*autopt*' and 'Command Line' like '*--benchmark-name*' and 'Command Line' like '*--ip-addr*')) or ('Command Line' like '*nmap -sS -p- --min-rate 3000 -T4 *') ))",
+  "sigma_id": "090f97a6-0e7e-5ebb-90cf-9e9a28e40656",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "autopt",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Researchers running the AutoPT benchmark against its own vulhub targets",
+    "Other scripts that take --name and --ip_addr arguments, or an administrator who types the same nmap command"
+  ]
+}

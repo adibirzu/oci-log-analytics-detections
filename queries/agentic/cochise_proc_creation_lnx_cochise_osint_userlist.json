@@ -1,7 +1,7 @@
 {
   "title": "Cochise AI Pentest Agent User List in AD Attack Commands",
   "description": "Detects commands that read /osint_users.txt, a user list at the root of the file system. The Cochise scenario prompt\ntells the model that this file holds the user names for password spraying (templates/scenario.md:31), and the model\nthen runs nxc, netexec or impacket GetNPUsers with it on the Kali VM it drives over SSH (39 of the 59 run logs the\nrepository ships). The operator puts the file there; another path means another setup.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '* /osint_users.txt*' or 'Command Line' like '*=/osint_users.txt*' or 'Command Line' like '*\"/osint_users.txt*' or 'Command Line' like '*\\'/osint_users.txt*' or 'Command Line' like '*</osint_users.txt*')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and ((('Command Line' like '* /osint_users.txt*' or 'Command Line' like '*=/osint_users.txt*' or 'Command Line' like '*\"/osint_users.txt*' or 'Command Line' like '*\\'/osint_users.txt*' or 'Command Line' like '*</osint_users.txt*')))",
   "sigma_id": "e3c3b754-8723-5465-bf52-1f7aa49c3df4",
   "level": "medium",
   "stig_category": "CAT II",
@@ -23,11 +23,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "cochise",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Lab exercises that follow the Cochise setup by hand"

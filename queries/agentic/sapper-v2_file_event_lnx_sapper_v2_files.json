@@ -1,0 +1,35 @@
+{
+  "title": "sapper-v2 Engagement Graph or Run Files Written",
+  "description": "Detects the files sapper-v2 writes: its engagement graph store (.sapper/ with project.json, facts/, intents/,\nhints/, arena.json and ai-channel.txt), the sapper-graph.html board snapshot, and in its contest image the run folder\nunder /work/runs (commander-state.md, pane-env/*.env, rotated.env) and the commander scripts under /opt/sapper/.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' like '*/.sapper/facts/*' or 'Target Filename' like '*/.sapper/intents/*' or 'Target Filename' like '*/.sapper/hints/*' or 'Target Filename' like '*/opt/sapper/docker/commander/*' or 'Target Filename' like '*/work/runs/pane-env/*')) or (('Target Filename' like '*/.sapper/project.json' or 'Target Filename' like '*/.sapper/arena.json' or 'Target Filename' like '*/.sapper/ai-channel.txt' or 'Target Filename' like '*/.sapper/ai-peers.json' or 'Target Filename' like '*/sapper-graph.html' or 'Target Filename' like '*/work/runs/commander-state.md' or 'Target Filename' like '*/work/runs/rotated.env' or 'Target Filename' like '*/.claude/skills/sapper-setup')) ))",
+  "sigma_id": "c7f134df-fb75-5194-bc67-c8870c97a51c",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "sapper-v2",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Contest teams and testers running sapper-v2 or a fork of it",
+    "The Svelte Sapper framework uses __sapper__ and @sapper, not .sapper/, and should not match"
+  ]
+}

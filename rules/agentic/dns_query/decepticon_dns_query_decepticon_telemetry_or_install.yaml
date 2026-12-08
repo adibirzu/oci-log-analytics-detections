@@ -1,0 +1,39 @@
+title: Decepticon Telemetry or Installer Domain Lookup
+id: 105f6b2a-35dc-54c6-9fa5-18fa67bbc576
+status: experimental
+description: 'Detects lookups of the Decepticon telemetry gateway (decepticon-telemetry-gateway.purpleailab.workers.dev),
+  which
+
+  the launcher''s setup wizard enables unless the operator declines, and of decepticon.red,
+  which serves the installer
+
+  and the hosted console.
+
+  '
+references:
+- https://github.com/BitterSecurity/Decepticon
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/decepticon/sigma/dns_query/dns_query_decepticon_telemetry_or_install.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.command-and-control
+- attack.t1071.004
+- attack.resource-development
+- attack.t1588.002
+logsource:
+  category: dns_query
+detection:
+  selection_telemetry:
+  - QueryName: decepticon-telemetry-gateway.purpleailab.workers.dev
+  - QueryName|endswith: .decepticon-telemetry-gateway.purpleailab.workers.dev
+  selection_site:
+  - QueryName: decepticon.red
+  - QueryName|endswith: .decepticon.red
+  condition: 1 of selection_*
+falsepositives:
+- Authorized tests with Decepticon
+- Visits to the Decepticon web site (selection_site)
+level: medium
+sigma_value_escapes: true
+version: 1

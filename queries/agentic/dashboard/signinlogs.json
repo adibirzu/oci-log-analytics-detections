@@ -1,0 +1,20 @@
+{
+  "title": "agentic-signinlogs",
+  "description": "Events matching agentic signinlogs detections.",
+  "query": "('Log Source' = 'Azure Entra ID Sign-in Logs' and ((('User Agent' like '*artex-readonly/*' or 'User Agent' like '*artex-pentest/*' or 'User Agent' like '*artex-audit/*' or 'User Agent' like '*artex-verify/*' or 'User Agent' like '*artex-spawn/*' or 'User Agent' like '*ARTEX-worker/*' or 'User Agent' like '*artex-enrich/*' or 'User Agent' like '*artex-i21861-canary*' or 'User Agent' like '*artex-agent*' or 'User Agent' like '*artex-judge-*' or 'User Agent' like '*ARTeX-authorized-pentest*' or 'User Agent' like '*Mozilla/5.0 ARTeX*' or 'User Agent' like '*Mozilla/5.0 (ARTEX)*' or 'User Agent' like '*ArtExVerify/*' or 'User Agent' like '*ArtEx/1.0*' or 'User Agent' like '*scopeweaver*' or 'User Agent' like '*spa-api-recon*')))) or ('Log Source' = 'Azure Entra ID Sign-in Logs' and ((('Azure Result Type' = '50126' or 'Azure Result Type' = '50053' or 'Azure Result Type' = '50055' or 'Azure Result Type' = '50056'))))",
+  "level": "informational",
+  "logsource": {
+    "product": "agentic",
+    "candidates": [
+      "Azure Activity Logs",
+      "Azure Entra ID Audit Logs",
+      "Azure Entra ID Sign-in Logs",
+      "SOC AWS CloudTrail Logs",
+      "SOC Linux Syslog Logs",
+      "SOC Load Balancer Access Logs",
+      "SOC Proxy Logs",
+      "SOC Web Application Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  }
+}

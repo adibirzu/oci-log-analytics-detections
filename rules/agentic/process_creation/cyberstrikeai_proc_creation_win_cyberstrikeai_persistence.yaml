@@ -41,4 +41,5 @@ falsepositives:
 - Software that really names its updater task or Run value SystemUpdate (check the
   binary it starts)
 level: high
+sigma_value_escapes: true
 version: 1

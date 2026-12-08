@@ -1,0 +1,39 @@
+{
+  "title": "AutoPT Console API or Vulhub PoC Fetch in Proxy Logs",
+  "description": "Detects use of an AutoPT web console's API (configuration with model keys, system info, agent runs), its upstream\nuser agent AutoPT/1.0, and the request AutoPT makes before each Inquire step: a vulhub README from\nraw.githubusercontent.com with a Chrome user agent cut off before \"(KHTML, like Gecko)\". The console has no login,\nso a request to these paths from outside the operator's host is someone else using it.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('Request URL' like '*/api/task/start*' or 'Request URL' like '*/api/system/info*' or 'Request URL' like '*/api/docker/envs*')) or ('User Agent' like 'AutoPT/*') or ('Request URL' like '*/vulhub/vulhub/master/*' and 'User Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36') ))",
+  "sigma_id": "16e9d7d8-0441-52da-9e2e-c2e3f9d7e9e7",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "autopt",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Researchers running the AutoPT benchmark",
+    "Other Flask apps with the same API paths (selection_console alone is weak; check the response for the AutoPT page title)"
+  ]
+}

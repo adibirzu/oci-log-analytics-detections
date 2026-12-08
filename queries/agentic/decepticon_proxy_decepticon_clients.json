@@ -1,0 +1,38 @@
+{
+  "title": "Decepticon Telemetry, Discovery, Sandbox or Model Gateway Requests in Proxy Logs",
+  "description": "Detects the user agents Decepticon's own HTTP clients send from the host that runs it: decepticon-telemetry/1.0 to\nits telemetry gateway, decepticon-roe/1 to crt.sh when an engagement is created, decepticon-http-sandbox/1 to its\nsandbox daemon, Decepticon/1.0 on one model gateway entry, and the placeholder ChatGPT subscription user agent\ncodex_cli_rs/0.0.0. Also matches the telemetry gateway host. Needs TLS inspection for the HTTPS requests.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('User Agent' = 'decepticon-telemetry/1.0' or 'User Agent' = 'decepticon-roe/1' or 'User Agent' = 'decepticon-http-sandbox/1' or 'User Agent' = 'codex_cli_rs/0.0.0 (Unknown 0; unknown) unknown')) or ('User Agent' like '*Decepticon/*') or ((('HTTP Request Host' = 'decepticon-telemetry-gateway.purpleailab.workers.dev') or ('HTTP Request Host' like '*.decepticon-telemetry-gateway.purpleailab.workers.dev'))) ))",
+  "sigma_id": "8363827c-25d4-5c8c-bf77-faf291e11437",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001",
+    "attack.reconnaissance",
+    "attack.t1596.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1071.001",
+      "T1596.003"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "decepticon",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with Decepticon"
+  ]
+}

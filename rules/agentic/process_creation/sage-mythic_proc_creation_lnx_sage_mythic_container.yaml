@@ -35,4 +35,5 @@ falsepositives:
 - A Mythic server you run with Sage installed
 - The BloodHound MCP server installed under /opt/bloodhound_mcp for another client
 level: medium
+sigma_value_escapes: true
 version: 1

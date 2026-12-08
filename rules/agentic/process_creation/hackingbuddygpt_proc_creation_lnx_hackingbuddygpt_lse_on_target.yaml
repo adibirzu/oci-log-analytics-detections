@@ -38,4 +38,5 @@ detection:
 falsepositives:
 - An administrator or tester who downloads and runs lse.sh with the same flags
 level: medium
+sigma_value_escapes: true
 version: 1

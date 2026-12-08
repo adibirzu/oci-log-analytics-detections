@@ -1,0 +1,38 @@
+{
+  "title": "KaliGPT Installed or Configured",
+  "description": "Detects files written by the KaliGPT installer and agent. install.sh downloads kaligptinstaller.sh into the current\nfolder; the installer (run with sudo) clones KaliGPT into /opt/KaliGPT and SudoHopeX/OpenSearchAPI into\n/opt/KaliGPT/OpenSearchAPI, creates the virtual environment /opt/KaliGPT/its_venv, writes the launchers\n/usr/local/bin/kaligpt and /usr/local/bin/opensearchapi, and makes /opt/KaliGPT/agents/utils/api.config.json\n(provider API keys in clear text) world-writable (chmod 666). On Termux the paths are\n/data/data/com.termux/files/usr/share/KaliGPT and /data/data/com.termux/files/usr/bin/kaligpt.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' like '*/opt/KaliGPT/*' or 'Target Filename' like '*/share/KaliGPT/*')) or (('Target Filename' like '*/bin/kaligpt' or 'Target Filename' like '*/bin/opensearchapi')) or ('Target Filename' like '*/kaligptinstaller.sh') ))",
+  "sigma_id": "51e6f829-09f4-564a-bef0-0f8a3fa8a1b3",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.credential-access",
+    "attack.t1552.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1552.001"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "kaligpt",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with KaliGPT"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "title": "CHYing-agent Python Tool Call in Its Kali Container",
   "description": "Detects how CHYing-agent runs model-written Python in its Kali tools container: a Docker exec of\n/bin/bash -c \"echo <base64> | base64 -d | python3\" whose base64 starts with the work-directory header the agent\nprepends to every script (# === \u81ea\u52a8\u6ce8\u5165\uff1a\u5de5\u4f5c\u76ee\u5f55\u8bbe\u7f6e ===). The header is fixed in the code, so its base64 prefix\nis the same on every call made with a challenge work directory.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*IyA9PT0g6Ieq5Yqo5rOo5YWl77ya*' and 'Command Line' like '*base64 -d*' and 'Command Line' like '*python3*')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and ((('Command Line' like '*IyA9PT0g6Ieq5Yqo5rOo5YWl77ya*' and 'Command Line' like '*base64 -d*' and 'Command Line' like '*python3*')))",
   "sigma_id": "1b361041-5cd3-5bdc-a4cd-ab59e9b23198",
   "level": "high",
   "stig_category": "CAT I",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "chying-agent",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized tests or contest work with CHYing-agent"

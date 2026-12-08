@@ -1,0 +1,38 @@
+{
+  "title": "Deadend CLI Sandbox Image, Release Download or Trace Collector in Proxy Logs",
+  "description": "Detects a host setting up or running Deadend CLI: the Docker Hub pull of its Kali sandbox image\nxoxruns/sandboxed_kali (registry path /v2/xoxruns/sandboxed_kali/), the release archives install.sh downloads\n(deadend-linux-x86_64-unknown-linux-gnu.tar.gz, deadend-macos-aarch64-apple-darwin.tar.gz,\ndeadend-cli-linux-x86_64.tar.gz, deadend-cli-macos-aarch64.tar.gz), and the default Phoenix trace collector\ncrunch.straylabs.ai, used only when DEADEND_PHOENIX_OTEL_ENABLED is set without PHOENIX_COLLECTOR_ENDPOINT.\nThe paths are visible only with TLS inspection; the host name is visible in CONNECT requests.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('Request URL' like '*/xoxruns/sandboxed_kali/*') or ('Request URL' like '*/releases/download/*' and ('Request URL' like '*/deadend-linux-x86_64-unknown-linux-gnu.tar.gz' or 'Request URL' like '*/deadend-macos-aarch64-apple-darwin.tar.gz' or 'Request URL' like '*/deadend-cli-linux-x86_64.tar.gz' or 'Request URL' like '*/deadend-cli-macos-aarch64.tar.gz')) or ('HTTP Request Host' = 'crunch.straylabs.ai') ))",
+  "sigma_id": "f58b3dd0-6f53-5478-8e47-23c1fef1341c",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "deadend-cli",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized penetration testers or researchers installing or running Deadend CLI"
+  ]
+}

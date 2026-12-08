@@ -1,7 +1,7 @@
 {
   "title": "Xalgorix Agent on a Host",
   "description": "Detects Xalgorix running: the binary or its container image, and the shell wrapper it puts in front of every\ncommand the agent runs (export XALGORIX_WORKSPACE=..., the __xalgorix_resolve_path function, and xalgorix-scan-init\nwhen it runs as root). Xalgorix is an autonomous penetration testing agent that needs no approval for tool calls.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Process Name' like '*/xalgorix') or (('Command Line' like '*XALGORIX_WORKSPACE=*' or 'Command Line' like '*__xalgorix_resolve_path*' or 'Command Line' like '*xalgorix-scan-init*' or 'Command Line' like '*xalgord/xalgorix*' or 'Command Line' like '*xalgorix --web*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Process Name' like '*/xalgorix') or (('Command Line' like '*XALGORIX_WORKSPACE=*' or 'Command Line' like '*__xalgorix_resolve_path*' or 'Command Line' like '*xalgorix-scan-init*' or 'Command Line' like '*xalgord/xalgorix*' or 'Command Line' like '*xalgorix --web*')) ))",
   "sigma_id": "20414e72-e491-5594-872d-4b65742ac069",
   "level": "medium",
   "stig_category": "CAT II",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "xalgorix",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Bug bounty hunters and security teams running Xalgorix"

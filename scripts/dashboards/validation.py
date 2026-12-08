@@ -12,7 +12,8 @@ import time
 from contextlib import contextmanager
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from oci_config import COMPARTMENT_ID, LA_NAMESPACE, get_la_client, get_namespace
+import oci_config
+from oci_config import LA_NAMESPACE, get_la_client, get_namespace
 from oci_time import build_time_window
 from redaction import redact_text
 from dashboards.builders import load_query_info, iter_inventory_widgets
@@ -60,7 +61,7 @@ def validate_query_in_oci(la_client, namespace, query_file, query_string, lookba
             response = la_client.query(
                 namespace_name=namespace,
                 query_details=oci.log_analytics.models.QueryDetails(
-                    compartment_id=COMPARTMENT_ID,
+                    compartment_id=oci_config.COMPARTMENT_ID,
                     compartment_id_in_subtree=True,
                     query_string=query_string,
                     sub_system="LOG",

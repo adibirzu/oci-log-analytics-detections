@@ -1,0 +1,35 @@
+{
+  "title": "Pensar Apex CLI or Kali Container Started",
+  "description": "Detects the Pensar Apex command line tool (npm package @pensar/apex, binary pensar) starting a headless pentest, a\ntargeted pentest, a threat model or a detached local run worker, its installation, and the kali-apex container from\nthe repository's compose file. Command names come from src/cli.ts:266-290, src/cli/agent-runs.ts:27-38,\nREADME.md and container/docker-compose.yml:2-5. A bare \"pensar\" (the TUI) is too short to match on its own.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*pensar pentest *' or 'Command Line' like '*pensar targeted-pentest *' or 'Command Line' like '*pensar threat-model*' or 'Command Line' like '*pensar agent-runs worker*' or 'Command Line' like '*pensar.js pentest *' or 'Command Line' like '*pensar.js targeted-pentest *')) or (('Command Line' like '*@pensar/apex*' or 'Command Line' like '*pensarai.com/install.sh*' or 'Command Line' like '*pensarai.com/apex.ps1*' or 'Command Line' like '*brew install apex*')) or (('Command Line' like '*exec kali-apex*' or 'Command Line' like '*kali-apex:latest*')) ))",
+  "sigma_id": "9f74677f-b4b2-5b01-bcac-dcce0e24b46f",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "apex",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Developers and security teams that use Pensar Apex"
+  ]
+}

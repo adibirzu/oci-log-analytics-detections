@@ -1,0 +1,35 @@
+{
+  "title": "0security Verification Container Created",
+  "description": "Detects 0security's verifier creating the container in which it runs a proof-of-concept step for a finding:\ndocker or podman create with the name 0-verify-<12 hex> and the label 0.verify=1, all capabilities dropped\nexcept DAC_OVERRIDE and FOWNER.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*create*' and 'Command Line' like '*--name 0-verify-*' and 'Command Line' like '*--label 0.verify=1*')))",
+  "sigma_id": "88f97405-49c8-548e-b1c4-2f3ef949fdc3",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "zerosecurity",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Developers using 0security's verification on their own code"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "title": "hackingBuddyGPT Local Shell Command Markers Sent Through tmux",
   "description": "Detects the local_shell connector of hackingBuddyGPT driving a shell inside tmux. Each model command is framed by\ntmux send-keys calls that type echo 'CMDSTART<8 hex>' and echo 'CMDEND<8 hex>' into the session, or, in its\nfallback, echo \"__CLEAR_<8 hex>__\" and echo \"__END_<8 hex>__\". The commands then run on the machine that hosts the\ntmux session.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (('Process Name' like '*/tmux' and 'Command Line' like '*send-keys*') and (('Command Line' like '*echo \\'CMDSTART*' or 'Command Line' like '*echo \\'CMDEND*' or 'Command Line' like '*echo \"__CLEAR_*' or 'Command Line' like '*echo \"__END_*')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (('Process Name' like '*/tmux' and 'Command Line' like '*send-keys*') and (('Command Line' like '*echo \\'CMDSTART*' or 'Command Line' like '*echo \\'CMDEND*' or 'Command Line' like '*echo \"__CLEAR_*' or 'Command Line' like '*echo \"__END_*')))",
   "sigma_id": "9acfd2b0-21a2-5d83-958c-7901906c161e",
   "level": "medium",
   "stig_category": "CAT II",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "hackingbuddygpt",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Researchers running hackingBuddyGPT in local shell mode on purpose",

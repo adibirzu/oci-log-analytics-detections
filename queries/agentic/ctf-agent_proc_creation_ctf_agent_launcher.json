@@ -1,0 +1,39 @@
+{
+  "title": "CTF Agent Launcher or Its Model CLIs",
+  "description": "Detects CTF Agent (verialabs/ctf-agent) starting on a host: its console script ctf-solve with one of its own options\n(backend/cli.py:31-43), the codex app-server process it starts for each Codex solver and the Codex coordinator, with\nctf-solve in the parent command line (backend/agents/codex_solver.py:186-191), and the Claude Code CLI started by the\nClaude Agent SDK with the agent's system prompt (backend/agents/claude_solver.py:97-104,\nbackend/agents/claude_coordinator.py:34-35). The prompt selection assumes the SDK passes the system prompt on the\ncommand line of the claude process, which depends on the claude-agent-sdk version.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*ctf-solve*') and (('Command Line' like '*--ctfd-url*' or 'Command Line' like '*--ctfd-token*' or 'Command Line' like '*--challenges-dir*' or 'Command Line' like '*--coordinator*' or 'Command Line' like '*--max-challenges*' or 'Command Line' like '*--msg-port*' or 'Command Line' like '*--no-submit*')) ) or ('Command Line' like '*codex app-server*' and 'Parent Command Line' like '*ctf-solve*') or (('Command Line' like '*IMPORTANT: You are running inside a Docker sandbox. All files are under /challenge/*' or 'Command Line' like '*You are a CTF competition coordinator running for the ENTIRE duration of a live competition*')))",
+  "sigma_id": "cd94c065-3444-5506-b867-660f8c4f47c3",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.resource-development",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "ctf-agent",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized CTF play or research runs of CTF Agent"
+  ]
+}

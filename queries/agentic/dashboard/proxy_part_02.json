@@ -1,0 +1,20 @@
+{
+  "title": "agentic-proxy (part 02 of 02)",
+  "description": "Events matching agentic proxy detections.",
+  "query": "('Log Source' = 'SOC Proxy Logs' and (( ('User Agent' like '*pentesterflow/*') or ('Request URL' like '*/PentesterFlow/agent/*') ))) or ('Log Source' = 'SOC Proxy Logs' and (( ('User Agent' like 'RAPTOR Security Scanner*') or ('User Agent' like '*(+https://github.com/gadievron/raptor)') or (('User Agent' like 'raptor-nvd/*' or 'User Agent' like 'raptor-env-verify/*' or 'User Agent' like 'raptor-container-evidence/*' or 'User Agent' like 'raptor-uv-provenance/*' or 'User Agent' like 'raptor-cvefix-envs/*')) or ('User Agent' = 'raptor-sca') or (('User Agent' = 'cve-env/0.1 (agentic CVE env builder)' or 'User Agent' = 'cve-diff/0.1 (+https://github.com/cve-diff)')) ))) or ('Log Source' = 'SOC Proxy Logs' and (('Request URL' like '*/SpecterOps/SharpHound/releases/download/v2.13.0/SharpHound_v2.13.0_windows_x86.zip*' and 'User Agent' like 'python-requests/*'))) or ('Log Source' = 'SOC Proxy Logs' and (('Request URL' like '*/__sapper_graph__/*'))) or ('Log Source' = 'SOC Proxy Logs' and (( ((('HTTP Request Host' = 'strix.gateway.scarf.sh') or ('HTTP Request Host' like '*.strix.gateway.scarf.sh'))) or ('Request URL' like '*/api/agents/steer*') ))) or ('Log Source' = 'SOC Proxy Logs' and ((('User Agent' like 'Vigilo-Greybox/*' or 'User Agent' like 'Vigilo-Preflight/*')))) or ('Log Source' = 'SOC Proxy Logs' and (( ('HTTP Method' = 'POST' and 'Request URL' like '*/api/updates' and ('User Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.110 Safari/537.36' or 'User Agent' = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36')) or ('Request URL' like '*/api/updates/stage2') ))) or ('Log Source' = 'SOC Proxy Logs' and (( (('User Agent' like '0security/*' or 'User Agent' like '@0/cli/*')) or (('User Agent' = '0security' or 'User Agent' = '0security-audit-sink' or 'User Agent' = '0/1.0')) or ('HTTP Request Host' = 'cloud.0.security') )))",
+  "level": "informational",
+  "logsource": {
+    "product": "agentic",
+    "candidates": [
+      "Azure Activity Logs",
+      "Azure Entra ID Audit Logs",
+      "Azure Entra ID Sign-in Logs",
+      "SOC AWS CloudTrail Logs",
+      "SOC Linux Syslog Logs",
+      "SOC Load Balancer Access Logs",
+      "SOC Proxy Logs",
+      "SOC Web Application Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  }
+}

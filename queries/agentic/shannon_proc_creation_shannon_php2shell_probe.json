@@ -1,0 +1,35 @@
+{
+  "title": "Shannon Experimental php2shell Crash Probe Started",
+  "description": "Detects the Shannon CLI started with --exp-php2shell. The probe sends a control request and up to two multipart\nbodies of about 1 MiB and 7.4 MiB, flooded with MIME headers, to one URL. It is designed to crash a PHP worker on an\nunpatched runtime (CVE-2026-109618 as the Shannon source names it) and runs from the CLI, without Docker.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*--exp-php2shell*') and ('Command Line' like '*shannon*') ))",
+  "sigma_id": "54ad49ab-c349-522e-a532-11e7aee8c79c",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.impact",
+    "attack.t1499.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "impact"
+    ],
+    "techniques": [
+      "T1499.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "shannon",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Administrators checking their own PHP servers after the php2shell fixes"
+  ]
+}

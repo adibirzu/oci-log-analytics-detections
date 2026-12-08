@@ -43,4 +43,5 @@ detection:
 falsepositives:
 - Red teams building payloads with BOAZ for an agreed engagement
 level: high
+sigma_value_escapes: true
 version: 1

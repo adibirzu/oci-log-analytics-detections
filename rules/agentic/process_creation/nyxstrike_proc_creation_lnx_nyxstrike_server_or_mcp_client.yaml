@@ -38,4 +38,5 @@ detection:
 falsepositives:
 - Authorized red team or lab use of NyxStrike
 level: high
+sigma_value_escapes: true
 version: 1

@@ -1,0 +1,40 @@
+{
+  "title": "Guardian AI Pentest CLI Started",
+  "description": "Detects Guardian (zakirkun/guardian-cli), an AI pentest CLI in Python, started with one of its engagement\ncommands. It is run as the console script \"guardian\" (pip install -e .) or as \"python -m cli.main\" (the README,\nguardian.bat and the Docker image's entry point), for example \"guardian workflow run --name web_pentest --target\nhttps://...\" or \"python -m cli.main scan --target <host>\". The model then picks and runs nmap, httpx, subfinder,\nnuclei, ffuf, sqlmap, wpscan and other tools against the target, each started directly by this Python process.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '* -m cli.main *' or 'Command Line' like '*/bin/guardian *' or 'Command Line' like '*\\\\Scripts\\\\guardian.exe *')) and (('Command Line' like '* workflow run *' or 'Command Line' like '* scan --target *' or 'Command Line' like '* scan -t *' or 'Command Line' like '* recon --target *' or 'Command Line' like '* recon -t *' or 'Command Line' like '* analyze *' or 'Command Line' like '* report --session *' or 'Command Line' like '* report -s *' or 'Command Line' like '* --resume *')) ))",
+  "sigma_id": "cfccbdb0-bbdb-52ae-9c12-dc3aefe2866a",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "guardian",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with Guardian",
+    "Another Python project with a cli/main.py module and similar sub-commands"
+  ]
+}

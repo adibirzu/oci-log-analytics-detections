@@ -55,4 +55,5 @@ falsepositives:
 - selection_havoc matches any Havoc teamserver started with that profile path, not
   only Decepticon's
 level: high
+sigma_value_escapes: true
 version: 1

@@ -1,0 +1,40 @@
+{
+  "title": "numasec User Agents or Probe Markers in Proxy Logs",
+  "description": "Detects numasec traffic in proxy logs. Target side: its AppSec probe user agent numasec-appsec-probe/, its page\nfetch fallback user agent numasec, the directory fuzzer's /numasec_404_check_ baseline and the numasec-xss marker.\nOperator side: numasec-knowledge-broker/ to vulnerability databases, and numasec/<version> to model APIs and\nmodels.dev (the second inherited from OpenCode with the name changed). HTTPS needs TLS inspection.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('User Agent' = 'numasec') or (('User Agent' like 'numasec-appsec-probe/*' or 'User Agent' like 'numasec-knowledge-broker/*' or 'User Agent' like 'numasec/*')) or (('Request URL' like '*/numasec_404_check_*' or 'Request URL' like '*numasec-xss*')) ))",
+  "sigma_id": "2b9f8316-81dc-5213-9ce5-a86aad9c1720",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.t1595.003",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1595.003",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "numasec",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Security teams and testers who use numasec"
+  ]
+}

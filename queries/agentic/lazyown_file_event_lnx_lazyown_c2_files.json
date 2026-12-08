@@ -1,0 +1,39 @@
+{
+  "title": "LazyOwn C2 Key, Launcher, Credential or Capture Files Written",
+  "description": "Detects files the LazyOwn framework writes under its sessions/ folder on the host that runs the C2: the beacon AES\nkey sessions/key.aes, the launcher files sessions/c2_launch.env (C2 port, user and password) and c2_launch.sh, the\none-time admin passwords sessions/rbac_initial_admin.txt and users_initial_admin.txt, the shared session state\nsessionLazyOwn.json and LazyOwn_session_report.csv, and camera frames and recordings the decoy page captured\n(sessions/captured_images/capture_<time>.png, audio_<time>.webm).\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( (('Target Filename' like '*/sessions/key.aes' or 'Target Filename' like '*/sessions/c2_launch.env' or 'Target Filename' like '*/sessions/c2_launch.sh' or 'Target Filename' like '*/sessions/rbac_initial_admin.txt' or 'Target Filename' like '*/sessions/users_initial_admin.txt' or 'Target Filename' like '*/sessions/sessionLazyOwn.json' or 'Target Filename' like '*/sessions/LazyOwn_session_report.csv')) or ('Target Filename' like '*/sessions/captured_images/*' and ('Target Filename' like '*.png' or 'Target Filename' like '*.webm')) ))",
+  "sigma_id": "e0aa8b5f-2647-5490-9d6a-f2eed600add1",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1573.001",
+    "attack.collection",
+    "attack.t1125"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "collection"
+    ],
+    "techniques": [
+      "T1573.001",
+      "T1125"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "lazyown",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests with LazyOwn",
+    "Developers working on the LazyOwn code"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "DNS Query for the PentAGI Update Service",
+  "description": "Detects lookups of update.pentagi.com and support.pentagi.com. Every PentAGI installation checks for updates every\nthree hours by default, so a hit shows where PentAGI runs.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and ((('Query Name' = 'update.pentagi.com' or 'Query Name' = 'support.pentagi.com')))",
+  "sigma_id": "54c4cc35-919a-53c8-85b0-0dba9584867c",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "pentagi",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Approved PentAGI deployments"
+  ]
+}

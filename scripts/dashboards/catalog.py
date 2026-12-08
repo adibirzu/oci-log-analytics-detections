@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from oci_config import QUERIES_DIR
 
 
+from dashboards.agentic import load_agentic_dashboard
 from dashboards.definitions import (
     DASHBOARDS, OCTO_APM_WORKSHOP_TIME_SELECTION, octo_apm_workshop_widget,
 )
@@ -155,6 +156,7 @@ def load_sentinel_dashboard_groups(queries_dir=QUERIES_DIR, max_widgets=24):
 
 
 DASHBOARDS.update(load_sentinel_dashboard_groups())
+DASHBOARDS.update(load_agentic_dashboard(QUERIES_DIR))
 
 
 def select_dashboards(dashboard_names=None, dashboards=None):

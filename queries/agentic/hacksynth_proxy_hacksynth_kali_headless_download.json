@@ -1,0 +1,34 @@
+{
+  "title": "Kali Headless Metapackage Download, as in HackSynth Attackbox Setup",
+  "description": "Detects a download of the kali-linux-headless metapackage, which HackSynth installs in every new attackbox\n(docker_setup.py:36). The kalilinux/kali-rolling image fetches packages over plain HTTP from http.kali.org, so the\npackage name is in the proxy log. Anyone installing the same metapackage in a Kali system or container matches too.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (('Request URL' like '*kali-linux-headless*'))",
+  "sigma_id": "4cdca422-1dbf-5385-a8ef-1ad419e23052",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hacksynth",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Kali installs and container builds that use the kali-linux-headless metapackage"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "NyxStrike Data Folder, Log or Browser Screenshot Written",
+  "description": "Detects files NyxStrike writes on the host that runs it: its data folder .nyxstrike_data (SQLite database\nnyxstrike.db, sessions, run history, the credential encryption key config/cred_key and config_local.json), its log\nnyxstrike.log, and the screenshots of its browser agent, /tmp/security_screenshot_<epoch>.png.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( ('Target Filename' like '*/.nyxstrike_data/*') or ('Target Filename' like '*/nyxstrike.log') or ('Target Filename' like '/tmp/security_screenshot_*') ))",
+  "sigma_id": "f8896e92-99ba-53b7-8e09-daa339abd7d0",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "nyxstrike",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized red team or lab use of NyxStrike",
+    "Another tool that writes /tmp/security_screenshot_ files"
+  ]
+}

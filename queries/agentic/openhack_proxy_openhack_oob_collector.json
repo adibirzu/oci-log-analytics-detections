@@ -1,0 +1,38 @@
+{
+  "title": "Request to the OpenHack Out-of-Band Collector",
+  "description": "Detects requests to oob.openhack.com, the out-of-band collector of the OpenHack v0.x pentest agent (PyPI openhack\n0.2.4). A server calling https://oob.openhack.com/<label>-<12 hex>/... ran a blind SSRF, command injection or XXE\npayload the agent sent; the agent's own host calls /_hits?token=...&q=<marker> with the user agent openhack to read\nthe callbacks.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('HTTP Request Host' = 'oob.openhack.com') or ('HTTP Request Host' like '*.oob.openhack.com') ))",
+  "sigma_id": "c0cbd179-e825-5d0a-ba58-a0db518698ec",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1190",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "The workstation or server that runs the OpenHack v0.x agent, when it polls the collector"
+  ]
+}

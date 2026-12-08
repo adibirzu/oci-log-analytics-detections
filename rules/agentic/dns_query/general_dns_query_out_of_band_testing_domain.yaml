@@ -1,0 +1,63 @@
+title: DNS Query for an Out-of-Band Testing Domain
+id: 6990b259-a615-5702-bb24-e8a9867addf1
+status: experimental
+description: 'Detects lookups of out-of-band callback services (interactsh oast.*
+  servers, Burp Collaborator, dnslog.cn and others).
+
+  Agents such as Strix use them to confirm blind injection, SSRF and XXE. From a server,
+  a hit means a payload ran there.
+
+  '
+references:
+- https://github.com/projectdiscovery/interactsh
+- https://github.com/usestrix/strix
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/general/sigma/dns_query/dns_query_out_of_band_testing_domain.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-21
+modified: 2026-11-23
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: dns_query
+detection:
+  selection:
+    QueryName|endswith:
+    - .oast.fun
+    - .oast.pro
+    - .oast.live
+    - .oast.site
+    - .oast.online
+    - .oast.me
+    - .interact.sh
+    - .oastify.com
+    - .burpcollaborator.net
+    - .dnslog.cn
+    - .ceye.io
+    - .requestrepo.com
+    - .oast.fun.
+    - .oast.pro.
+    - .oast.live.
+    - .oast.site.
+    - .oast.online.
+    - .oast.me.
+    - .interact.sh.
+    - .oastify.com.
+    - .burpcollaborator.net.
+    - .dnslog.cn.
+    - .ceye.io.
+    - .requestrepo.com.
+  filter_burp_polling:
+    QueryName:
+    - polling.oastify.com
+    - polling.oastify.com.
+    - polling.burpcollaborator.net
+    - polling.burpcollaborator.net.
+  condition: selection and not filter_burp_polling
+falsepositives:
+- Authorized penetration tests and bug bounty research against your servers
+- Security engineers testing interactsh or Burp from workstations
+level: medium
+sigma_value_escapes: true
+version: 1

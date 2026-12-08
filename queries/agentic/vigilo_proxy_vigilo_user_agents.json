@@ -1,0 +1,34 @@
+{
+  "title": "Vigilo User Agents in Proxy Logs",
+  "description": "Detects the user agents hard-coded in Vigilo (certeu/vigilo at 82c2d353): Vigilo-Greybox/1 (authorised security\ntest) on every grey-box request, which a forward proxy sees for plain-HTTP targets or with TLS inspection (Vigilo\nsends grey-box traffic through an admin-defined egress proxy when one is set), and Vigilo-Preflight/1.0 on the\nreachability check at the start of a white-box run.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and ((('User Agent' like 'Vigilo-Greybox/*' or 'User Agent' like 'Vigilo-Preflight/*')))",
+  "sigma_id": "de5bb28a-8885-5832-9aed-2f1f6d8aa6a5",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "vigilo",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Agreed Vigilo assessments run from your network"
+  ]
+}

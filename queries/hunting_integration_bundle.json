@@ -1,17 +1,17 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T14:46:53.932578+00:00",
+  "generated_at": "2026-12-01T20:49:35.925007+00:00",
   "generator": "scripts/generate_hunting_bundle.py",
   "input_digests": {
     "config/hunting_packs.json": "65a945bf5d145fecd8b457d7b562ac2573f7d79d2965ce4cca0b222bb8faff3a",
     "config/hunting_reference_candidates.json": "c6c66f7629f11b838aa77801e66dbd562827fceea16b5c403792469ec96608fa",
     "config/threat_intel_sources.json": "f8b35717dd4efd0e4c60f0ee0dbd3eec92d2282e856cc32dc9a620c2643a6780",
-    "queries/catalog.json": "5b2d89a7f98a7f1ebdae7ddf713a352b6fb5d9398c075ff36caa9add7ed8c312",
+    "queries/catalog.json": "0e6a65d907724f096c4ff613cf480f258160a01f73beb3a30267c937513183a1",
     "queries/log_source_field_dictionary.json": "a7841432d63927a53b303ca275ab8d3dfa7a625fbedb4a25b498401611494fbb",
-    "queries/dashboard_inventory.json": "a72e86347fd075599276af6f4450831c4a89288d91902a9ca62bb253ea2ff91d",
+    "queries/dashboard_inventory.json": "be40d7af546425134fa6dbf398d030b956bcee4dbe5a8779048d937360caca26",
     "schemas/hunting_integration_bundle.schema.json": "2f5fa25ef92139a49e2e50b62e86f241eea916380442014cd5c7a0e6ec603ad6",
     "scripts/hunting_bundle.py": "c91e6a7cde483e238468c5e71c86e79b2dab9d1ece129dde1e6c36a43824c539",
-    "scripts/field_dictionary.py": "3dbabbe89e140b3a38fddae924ff13e1a595ddf34d742193172ecb7d7430f793",
+    "scripts/field_dictionary.py": "0fc06bb542b58198ddc280ecb54809024fd686c746ea7498533ed8bb32ffe875",
     "scripts/hunting_fields.py": "0ac4e7c44f45895fbe9e33334983d355fdfe1e141070a4e55abf86104003e5c0",
     "scripts/hunting_schema.py": "abce4b48b34538e00d05d391563d7ca67bda43673aab595976994ebb76392b68",
     "queries/hunting/ac_hunter_01_c2_beaconing_rita_score.json": "35459c04603ad5da8c4223c9a2b03c72e6aecb7912e1d9d1b1311779e9f43a9d",
@@ -9642,5 +9642,5 @@
       "guidance": {}
     }
   ],
-  "content_digest": "cda179f4965862e81f0ec7ccee604116930492f3eca9c3d15fa46a27a11e82d8"
+  "content_digest": "c72ee7454368d99f928727651583b1595fb6187c3435abdf9ecd35cb93743936"
 }

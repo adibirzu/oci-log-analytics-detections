@@ -1,0 +1,36 @@
+{
+  "title": "CAI fetch_url User Agent in Web Logs",
+  "description": "Detects the user agent of CAI's fetch_url tool, Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like\nGecko) Chrome/124.0 Safari/537.36. The Chrome version has two parts where real Chrome sends four (124.0.0.0). The\noperator can change it with CAI_FETCH_USER_AGENT; other scrapers may copy the same short form.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('User Agent' = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36' or 'User Agent' = 'Mozilla/5.0+(X11;+Linux+x86_64)+AppleWebKit/537.36+(KHTML,+like+Gecko)+Chrome/124.0+Safari/537.36')))",
+  "sigma_id": "bdfb6624-6b40-502b-a893-8e545a831f47",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cai",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Scrapers that send the same shortened Chrome version",
+    "Authorized tests with CAI"
+  ]
+}

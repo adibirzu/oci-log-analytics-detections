@@ -1,0 +1,36 @@
+{
+  "title": "Claude Code or Codex CLI Started by OpenHack",
+  "description": "Detects the provider CLI processes OpenHack v2 (openhackai/OpenHack) starts when it reuses a Claude Code or Codex\nsubscription login: claude with --safe-mode and the settings {\"disableAllHooks\":true,\"apiKeyHelper\":\"\",\n\"forceLoginMethod\":\"claudeai\"} and a system prompt that says \"You are a source-review worker inside OpenHack\",\nor codex exec whose output schema and instructions file sit in a temporary folder named openhack-subscription-.\nOne process starts per model turn, so a scan produces many.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*--safe-mode*' and 'Command Line' like '*disableAllHooks*' and 'Command Line' like '*forceLoginMethod*')) or ('Command Line' like '*openhack-subscription-*') or ('Command Line' like '*source-review worker inside OpenHack*') ))",
+  "sigma_id": "c04336d7-897c-5138-9198-8280c8a2f615",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Developers scanning their own code with OpenHack v2 in subscription mode",
+    "Another wrapper that starts Claude Code with the same settings"
+  ]
+}

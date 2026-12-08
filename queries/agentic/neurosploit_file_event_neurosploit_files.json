@@ -1,0 +1,35 @@
+{
+  "title": "NeuroSploit Project Store, Vault or C2 Files Written",
+  "description": "Detects the files NeuroSploit writes on the host that runs it: its project store .neurosploit/ (keys.json with model\nAPI keys, vault/ with the credentials of test accounts it created, c2/ with C2 state, audit log and generated\npayloads), its run folders runs/ns-<unix time>-<target>/ and the Playwright script /tmp/ns_browser_prefetch.js.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.neurosploit/c2/*' or 'Target Filename' like '*\\\\.neurosploit\\\\c2\\\\*' or 'Target Filename' like '*/.neurosploit/vault/*' or 'Target Filename' like '*\\\\.neurosploit\\\\vault\\\\*')) or (('Target Filename' like '*/.neurosploit/keys.json' or 'Target Filename' like '*\\\\.neurosploit\\\\keys.json')) or ('Target Filename' = '/tmp/ns_browser_prefetch.js') ))",
+  "sigma_id": "e3bb33ff-a33c-55ff-8592-e7841eac06be",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams running NeuroSploit"
+  ]
+}

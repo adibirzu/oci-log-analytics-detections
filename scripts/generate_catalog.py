@@ -243,7 +243,7 @@ def generate_markdown(queries, app_queries, hunting, inventory=None):
     w("")
 
     # ART Coverage
-    testable = [q for q in base_queries + agentic_queries
+    testable = [q for q in base_queries
                 if q.get("logsource", {}).get("product") in ("windows", "linux")]
     with_art = [q for q in testable if q.get("atomic_red_team", {}).get("has_tests")]
     if testable:
@@ -611,7 +611,7 @@ def generate_json_catalog(queries, app_queries, hunting, inventory=None):
     catalog["inventory"]["combined_mitre_tactics"] = len(combined_tactics)
 
     # ART coverage stats
-    testable = [q for q in base_queries + agentic_queries
+    testable = [q for q in base_queries
                 if q.get("logsource", {}).get("product") in ("windows", "linux")]
     with_art = [q for q in testable if q.get("atomic_red_team", {}).get("has_tests")]
     total_tests = sum(q.get("atomic_red_team", {}).get("test_count", 0) for q in testable)

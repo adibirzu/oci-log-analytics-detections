@@ -1,0 +1,36 @@
+{
+  "title": "Shannon AI Pentest Agent CLI, Worker Container or Report Renderer",
+  "description": "Detects Shannon (KeygraphHQ/shannon, npm @keygraph/shannon) on the host that runs it: the CLI starting a scan, the\ndocker run that starts its worker container (image keygraph/shannon, container shannon-worker-<hex>, labels\nshannon.workspace and shannon.workflow-id), the worker process inside it, the per-agent browser sessions\n(playwright-cli -s=agent1 to agent5) and the Typst command that renders its PDF report.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( ('Command Line' like '*@keygraph/shannon*') or ('Command Line' matches '(?s:.*)(?:(^|[/\\\\\\\\\\\\s])shannon[\"\\']?\\\\s+start\\\\s(.*\\\\s)?(-u|--url)[\\\\s=])(?s:.*)') or (('Command Line' like '*keygraph/shannon:*' or 'Command Line' like '*--name shannon-worker-*' or 'Command Line' like '*shannon.workspace=*' or 'Command Line' like '*shannon.workflow-id=*' or 'Command Line' like '*TEMPORAL_ADDRESS=shannon-temporal:7233*')) or (('Command Line' like '*temporal/worker.js*' and 'Command Line' like '*--task-queue*' and 'Command Line' like '*--workflow-id*')) or ('Command Line' matches '(?s:.*)(?:playwright-cli\\\\s+(.*\\\\s)?-s=agent[1-6](\\\\s|$))(?s:.*)') or ('Command Line' like '*brand=Shannon | AI Pentester by Keygraph*') ))",
+  "sigma_id": "a1390b62-ad0b-5a7a-9ac7-dfef102a8dbf",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "shannon",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with Shannon",
+    "Developers evaluating Shannon"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Network Scanners Started by the OpenHack v0.x Agent",
+  "description": "Detects nmap, sqlmap, nuclei, httpx or subfinder started by the OpenHack v0.x pentest agent (PyPI openhack 0.2.4,\nopenhackai/OpenHack tag v0.2.4) with the fixed arguments its tools use: nmap -sV -Pn -T4, sqlmap -u <url> --batch\n--disable-coloring, nuclei -silent -jsonl -target, httpx -silent -json -status-code -title -tech-detect -web-server\n-no-color, subfinder -silent -d. The parent is the openhack console script.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Parent Command Line' like '*/bin/openhack*' or 'Parent Command Line' like '* -m openhack*' or 'Parent Command Line' like '*openhack/__main__.py*')) and ( ('Command Line' like '*nmap -sV -Pn -T4 *') or (('Command Line' like '*sqlmap -u *' and 'Command Line' like '* --batch --disable-coloring*')) or ('Command Line' like '*nuclei -silent -jsonl -target *') or ('Command Line' like '*httpx -silent -json -status-code -title -tech-detect -web-server -no-color*') or ('Command Line' like '*subfinder -silent -d *') ))",
+  "sigma_id": "1bd4cf6e-00f1-5166-b5cd-01a460d09b6a",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.discovery",
+    "attack.t1046"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "discovery"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1046"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with the OpenHack v0.x agent"
+  ]
+}

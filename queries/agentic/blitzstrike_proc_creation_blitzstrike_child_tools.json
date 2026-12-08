@@ -1,0 +1,39 @@
+{
+  "title": "Tools Started by the Blitz Strike MCP Server",
+  "description": "Detects the processes the Blitz Strike MCP server starts itself: nuclei with its fixed argument run\n(-jsonl -silent -no-color -timeout 10), interactsh-client -json for out-of-band proof, chrome-devtools-mcp with\n--headless --isolated, curl --resolve for its sinkhole check, the sparse git clone of its payload and template data,\nand the shell installs (go install, pip install, apt-get install -y) it runs for any of the 130 tools in its catalog\nthat are missing. The parent command line names blitzstrike.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (('Parent Command Line' like '*blitzstrike*') and (('Command Line' like '*-jsonl -silent -no-color -timeout 10*' or 'Command Line' like '*interactsh-client -json*' or 'Command Line' like '*chrome-devtools-mcp*' or 'Command Line' like '*curl -sk -m 6 --resolve*' or 'Command Line' like '*sparse-checkout set payloads templates*' or 'Command Line' like '*go install*' or 'Command Line' like '*pip install*' or 'Command Line' like '*apt-get install -y*' or 'Command Line' like '*nuclei -update-templates*')))",
+  "sigma_id": "279848ea-5408-5f13-b82d-212174b82e67",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "blitzstrike",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Security teams and bug bounty researchers running Blitz Strike"
+  ]
+}

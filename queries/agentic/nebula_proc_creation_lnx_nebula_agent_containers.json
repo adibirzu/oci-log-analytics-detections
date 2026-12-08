@@ -1,7 +1,7 @@
 {
   "title": "Nebula Agent Command in Its Kali Container",
   "description": "Detects commands Nebula (BerylliumSec/nebula) runs for its agents and operator terminals: the Python wrapper it\npasses to docker or podman exec, which records the process group in /tmp/nebula-process-<id>.pid and execs\n/bin/bash --noprofile --norc -c <command>; its container names nebula-runtime-, nebula-terminal- and nebula-exec-;\nits locally built image localhost/nebula-kali-headless; and the entrypoint and address check inside that image.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*os.execv(\\'/bin/bash\\',[\\'/bin/bash\\',\\'--noprofile\\',\\'--norc\\',\\'-c\\',sys.argv[2]])*') or ('Command Line' like '*/tmp/nebula-process-*') or (('Process Name' like '*/docker' or 'Process Name' like '*/podman') and ('Command Line' like '* nebula-runtime-*' or 'Command Line' like '*--name=nebula-runtime-*' or 'Command Line' like '*--name=nebula-terminal-*' or 'Command Line' like '*--name=nebula-exec-*' or 'Command Line' like '*localhost/nebula-kali-headless*')) or (('Command Line' like '*/usr/local/bin/nebula-terminal-entrypoint*' or 'Command Line' like '*/usr/local/lib/nebula-public-ip-update*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Command Line' like '*os.execv(\\'/bin/bash\\',[\\'/bin/bash\\',\\'--noprofile\\',\\'--norc\\',\\'-c\\',sys.argv[2]])*') or ('Command Line' like '*/tmp/nebula-process-*') or (('Process Name' like '*/docker' or 'Process Name' like '*/podman') and ('Command Line' like '* nebula-runtime-*' or 'Command Line' like '*--name=nebula-runtime-*' or 'Command Line' like '*--name=nebula-terminal-*' or 'Command Line' like '*--name=nebula-exec-*' or 'Command Line' like '*localhost/nebula-kali-headless*')) or (('Command Line' like '*/usr/local/bin/nebula-terminal-entrypoint*' or 'Command Line' like '*/usr/local/lib/nebula-public-ip-update*')) ))",
   "sigma_id": "59cff36b-f9b3-5b08-a685-ca1cd5c2cb84",
   "level": "medium",
   "stig_category": "CAT II",
@@ -23,11 +23,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "nebula",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Penetration testers and security teams running Nebula"

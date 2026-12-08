@@ -1,0 +1,34 @@
+{
+  "title": "Sage (Mythic) State and Trace Databases on a Mythic Server",
+  "description": "Detects the files Sage, the AI operator for the Mythic C2 framework, keeps in its installed service directory: the\nLangGraph checkpoint and operation-memory database sage.db, the Phoenix trace store .phoenix/phoenix.db (full prompts and\ntool results, which can include credentials), and the .sage_engagement folder with decision records and artifact keys.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( ('Target Filename' like '*/InstalledServices/sage/*' and ('Target Filename' like '*/sage.db' or 'Target Filename' like '*/.phoenix/phoenix.db')) or ('Target Filename' like '*/.sage_engagement/*') or ('Target Filename' like '*/opt/sage_data/sage.db') ))",
+  "sigma_id": "1230384f-fc23-5c73-b219-b8ecf62fbdb0",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "sage-mythic",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "A Mythic server you run with Sage installed"
+  ]
+}

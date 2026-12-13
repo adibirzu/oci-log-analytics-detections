@@ -1,0 +1,32 @@
+{
+  "title": "ARTEX Triage | Two Signal Families in 15 Minutes",
+  "description": "Investigate adjacent, independent signal families for the same scoped entity within a rolling 15-minute window. Pivot using both source event IDs.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Correlation ID' != null and 'Event ID' != null and (('Event Type' = 'recon' and 'Event Name' = 'TlsClientMismatch') or ('Event Type' = 'access' and 'Event Name' = 'UnsignedJwt') or ('Event Type' = 'expand' and 'Event Status' = 'success' and 'Event Name' in ('CreateApiKey', 'CreateAuthToken', 'CreateCustomerSecretKey', 'CreateOAuthClientCredential', 'AddUserToGroup', 'CreatePolicy', 'UpdatePolicy')) or ('Event Type' = 'objective' and (('Event Name' = 'FileObserved' and ('Target Filename' like 'artex-exec-*' or 'Target Filename' = '__artex-exec-drop')) or ('Event Name' = 'ProcessStart' and 'Process Name' in ('wisp', 'wisp.exe', 'vshell', 'vshell.exe', 'adaptixc2', 'adaptixc2.exe')))) or ('Event Type' = 'data' and 'Event Name' = 'GetSecretBundle' and 'Event Status' = 'success' and 'Security Result' = 'unexpected')) | link 'Correlation ID', 'Event ID', 'Event Type' | sort 'Correlation ID', 'Start Time', 'Event ID' | eventstats lag('Event Type') as PreviousFamily, lag('Start Time') as PreviousTime, lag('Event ID') as PreviousEvent by 'Correlation ID' | where PreviousTime != null and 'Event ID' != PreviousEvent and 'Event Type' != PreviousFamily and 'Start Time' - PreviousTime <= 15min",
+  "type": "hunting",
+  "level": "high",
+  "tags": [
+    "artex",
+    "correlation"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [],
+    "techniques": []
+  },
+  "dashboard": {
+    "visualizationType": "link",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 12,
+      "height": 4
+    }
+  }
+}

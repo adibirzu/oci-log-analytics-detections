@@ -1,0 +1,32 @@
+{
+  "title": "ARTEX Intel | Active IPv4 Leads",
+  "description": "Enrich inbound client and outbound destination addresses with active low-confidence IOC provenance for analyst triage.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' in ('HttpRequest', 'TlsClientMismatch', 'OutboundConnect') | eval ObservedIp = if('Event Name' = 'OutboundConnect', 'Destination IP', 'Source IP') | lookup table=ARTEX_IOCS select source as IocSource, confidence as IocConfidence, first_seen as IocFirstSeen, expiry as IocExpiry using ObservedIp=indicator | where IocSource != null and toDate(IocFirstSeen) <= Time and Time < toDate(IocExpiry) and now() < toDate(IocExpiry) | fields -*, Time, ObservedIp, IocSource, IocConfidence, IocFirstSeen, IocExpiry, 'Event Name', 'Event ID', 'Correlation ID'",
+  "type": "hunting",
+  "level": "informational",
+  "tags": [
+    "artex",
+    "ioc"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [],
+    "techniques": []
+  },
+  "dashboard": {
+    "visualizationType": "table",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

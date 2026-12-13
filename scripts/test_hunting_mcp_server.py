@@ -12,7 +12,7 @@ def test_dispatch_only_content_tools():
     from hunting_mcp_server import dispatch_tool
     b=build_bundle(ROOT)
     p=dispatch_tool('list_hunts',{'limit':1},b)
-    assert p['total']==171
+    assert p['total']==len(b['queries'])
     row=dispatch_tool('get_hunt',{'hunt_id':p['items'][0]['id']},b)
     assert row['query']
     blocked=next(q for q in b['queries'] if q['field_contract']['status']=='blocked')

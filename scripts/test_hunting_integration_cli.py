@@ -15,7 +15,7 @@ def test_shared_loader_filters_and_limits():
     from hunting_integrations.loader import list_hunts,get_hunt,get_hunt_requirements,load_bundle
     b=bundle()
     page=list_hunts(b,filters={},limit=1)
-    assert len(page['items'])==1 and page['total']==171
+    assert len(page['items'])==1 and page['total']==len(b['queries'])
     row=get_hunt(b,page['items'][0]['id'])
     assert get_hunt_requirements(b,row['id'])['field_contract']==row['field_contract']
     assert list_hunts(b,filters={'pack':'identity_credentials'})['total']==3
@@ -41,7 +41,8 @@ def test_logan_yaml_preserves_queries_and_excludes_blocked():
     assert len(d['queries'])==len(ready)>0
     assert all(q['name'].startswith('oci-hunt:') for q in d['queries'])
     assert all(q['query']==ready[q['entry_id']]['query'] for q in d['queries'])
-    assert len(yaml.safe_load(export_logan_yaml(b,include_blocked=True))['queries'])==171
+    complete=yaml.safe_load(export_logan_yaml(b,include_blocked=True))['queries']
+    assert {q['entry_id']:q['query'] for q in complete}=={q['id']:q['query'] for q in b['queries']}
 
 def test_cli_missing_id_and_no_overwrite(tmp_path):
     cli=[sys.executable,str(ROOT/'scripts/hunting_integration_cli.py')]

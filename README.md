@@ -102,15 +102,15 @@ This repository ships both source authoring content and generated OCI query asse
   - 8 browser/app telemetry detections in `queries/apps/*.json`
   - 53 agentic attack detections in `queries/agentic/*.json`
 - **Microsoft Sentinel converted queries:** 590 live OCI parser-passing queries
-- **Curated analytics:** 225
+- **Curated analytics:** 237
   - 54 app telemetry analytics in `queries/apps/`
-  - 171 hunting analytics in `queries/hunting/`
-- **Total query artifacts/content items:** 1,421
+  - 183 hunting analytics in `queries/hunting/`
+- **Total query artifacts/content items:** 1,433
 - **Source rule breakdown:** Windows (302), Cloud/OCI (102), Linux (80), Web/WAF (38), Agentic (53)
-- **Combined MITRE ATT&CK coverage:** 292 techniques across 14 tactics
+- **Combined MITRE ATT&CK coverage:** 293 techniques across 14 tactics
 - **STIG coverage:** 24 detections spanning 12 controls
 - **Atomic Red Team coverage:** 280 / 450 testable rules have ART mappings (62.2%)
-- **Dashboard inventory:** 35 dashboards with 541 active dashboard saved searches and 161 advanced visualization widgets
+- **Dashboard inventory:** 36 dashboards with 553 active dashboard saved searches and 167 advanced visualization widgets
 - **Generated demo data:** 93,142 events across 25 NDJSON files in the latest local `test_data/manifest.json`
 - **Deployment model:** tenant-neutral artifacts; the operator supplies and approves the exact OCI target
 
@@ -188,7 +188,7 @@ flowchart LR
   CUSTOM["App, browser, syslog, and custom JSON"] -->|"Agent, connector, or approved upload"| LA
   FIXTURES["Tenant-neutral synthetic NDJSON"] -->|"dry-run, then approved upload"| LA
 
-  LA --> SEARCH["Saved searches and 35 dashboards"]
+  LA --> SEARCH["Saved searches and 36 dashboards"]
   LA --> RULE["Ingest-time or scheduled detection"]
   RULE -->|"numeric metric"| MON["OCI Monitoring"]
   MON --> ALARM["Alarm created disabled; enable reviewed canary"]
@@ -223,9 +223,10 @@ Notes:
 
 ## OCI Log Analytics Dashboards
 
-### SOC Detection Dashboards (35)
+### SOC Detection Dashboards (36)
 | Dashboard | Widgets | Purpose |
 | :--- | :--- | :--- |
+| [ARTEX Defense Dashboard](docs/ARTEX_DEFENSE_DASHBOARD.md) | 12 | Five defensive phases, IOC leads, same-entity triage and urgent decoy use |
 | SOC Overview Dashboard | 17 | Cross-domain KPIs, timeline, MITRE, health, and critical drilldowns |
 | SOC: OCI STIG Compliance | 17 | STIG compliance: MFA, key rotation, vault secrets, audit config |
 | SOC: OCI Audit Security | 22 | IAM, network, compute, storage, KMS, DB, bastion, discovery |
@@ -326,7 +327,7 @@ config/
 scripts/
   oci_config.py                 # Centralized config, client factories, validation
   convert_sigma.py              # Sigma -> OCL converter (with STIG metadata)
-  deploy_dashboard.py           # OCI LA dashboard deployment (35 dashboards / 541 saved searches)
+  deploy_dashboard.py           # OCI LA dashboard deployment (36 dashboards / 553 saved searches)
   generate_test_logs.py         # Core security simulation datasets for OCI LA
   windows_eventlog_synthetic.py # Official-shaped Windows Event Log fixtures and upload helper
   generate_geo_health_logs.py   # Multicloud health dataset used by Geographic Health dashboard
@@ -369,7 +370,7 @@ python3 scripts/windows_eventlog_synthetic.py ingest
 python3 scripts/setup_streaming_pipeline.py
 python3 scripts/validate_pipeline.py --e2e
 
-# 4. Deploy 35 dashboards with 541 saved searches
+# 4. Deploy 36 dashboards with 553 saved searches
 #    The default path validates dashboard queries in OCI Log Analytics first.
 #    Failed, slow, or timed-out query validation blocks dashboard import.
 #    The dashboard default time range is l21d to match the generated 3-week demo data.

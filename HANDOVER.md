@@ -122,3 +122,16 @@ python3 scripts/deploy_dashboard.py --dashboard dashboards/ac_hunter_and_multicl
 - **#31** - Agentic detections expansion: fields, sources, proxy, converter, dashboards, <OCI_TENANCY> test
 - **#30** - Existing Windows rules use Sigma double-escaped backslashes (CYB-1018 follow-up)
 - **#29** - Agentic detections: r2 review follow-ups (CYB-1018)
+
+## 2026-12-13 ARTEX Defense Dashboard
+
+FM-ARTEX-LA-DASHBOARD-20261213 and GitHub #34 add 12 curated saved searches across
+Recon, Access, Expand, Objective, Data, same-entity triage, active IPv4 leads and
+urgent decoy use. The [runbook](docs/ARTEX_DEFENSE_DASHBOARD.md) defines the
+normalized telemetry fields and private lookup input. The public playbook copy
+redacts three IPv4 literals.
+
+Local validation covers the dashboard builder, embedded searches, OCL field
+checks and lookup export. Provider parsing, populated tiles and analyst acceptance
+require the normalized source, a reviewed lookup and a separately authorized
+acceptance run.

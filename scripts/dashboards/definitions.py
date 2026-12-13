@@ -630,3 +630,22 @@ DASHBOARDS = {
         ]
     },
 }
+
+
+ARTEX_DASHBOARD = {
+    "description": "ARTEX triage across Recon, Access, Expand, Objective, and Data using normalized defender telemetry. IOC matches are leads.",
+    "widgets": [
+        {"title": "ARTEX Triage | Two Signal Families in 15 Minutes", "query_file": "hunting/artex_correlation.json"},
+        {"title": "ARTEX Urgent | Decoy Secret Use", "query_file": "hunting/artex_decoy_secret_use.json"},
+        {"title": "ARTEX Recon | Path Diversity, Errors, and Sensitive Success", "query_file": "hunting/artex_recon_path_burst.json"},
+        {"title": "ARTEX Recon | Client Signature Leads", "query_file": "hunting/artex_recon_client_signature.json"},
+        {"title": "ARTEX Access | Password Spray Followed by Success", "query_file": "hunting/artex_access_password_spray.json"},
+        {"title": "ARTEX Access | Unsigned JWT", "query_file": "hunting/artex_access_unsigned_jwt.json"},
+        {"title": "ARTEX Expand | New Credential", "query_file": "hunting/artex_expand_new_credential.json"},
+        {"title": "ARTEX Expand | Failed Sign-in Followed by Grant", "query_file": "hunting/artex_expand_grant_after_failure.json"},
+        {"title": "ARTEX Objective | Web Worker Shell and Outbound Connection", "query_file": "hunting/artex_objective_shell_egress.json"},
+        {"title": "ARTEX Objective | Tool and File Markers", "query_file": "hunting/artex_objective_tool_markers.json"},
+        {"title": "ARTEX Data | Unexpected Vault Read and New Principal", "query_file": "hunting/artex_data_vault_and_principal.json"},
+        {"title": "ARTEX Intel | Active IPv4 Leads", "query_file": "hunting/artex_ioc_lookup.json"},
+    ],
+}

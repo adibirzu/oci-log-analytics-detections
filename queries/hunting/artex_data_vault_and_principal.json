@@ -1,0 +1,38 @@
+{
+  "title": "ARTEX Data | Unexpected Vault Read and New Principal",
+  "description": "Find a successful unexpected Vault secret read and a successful principal creation by the same scoped actor within 15 minutes in either order.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Principal ID' != null and 'Event ID' != null and 'Event Status' = 'success' and (('Event Name' = 'GetSecretBundle' and 'Security Result' = 'unexpected') or 'Event Name' in ('CreateUser', 'CreateServicePrincipal')) | eval VaultRead = if('Event Name' = 'GetSecretBundle', 1, 0) | link 'Principal ID', 'Event ID', VaultRead | sort 'Principal ID', 'Start Time', 'Event ID' | eventstats lag(VaultRead) as PreviousKind, lag('Start Time') as PreviousTime by 'Principal ID' | where PreviousTime != null and VaultRead != PreviousKind and 'Start Time' - PreviousTime <= 15min",
+  "type": "hunting",
+  "level": "high",
+  "tags": [
+    "artex",
+    "data"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "credential_access",
+      "persistence"
+    ],
+    "techniques": [
+      "T1555",
+      "T1136"
+    ]
+  },
+  "dashboard": {
+    "visualizationType": "link",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

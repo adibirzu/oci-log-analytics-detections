@@ -1,0 +1,36 @@
+{
+  "title": "ARTEX Expand | Failed Sign-in Followed by Grant",
+  "description": "Find a successful group or policy change within 15 minutes after a failed sign-in for the same scoped actor.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Principal ID' != null and ('Event Name' = 'SignInFailure' or ('Event Name' in ('AddUserToGroup', 'CreatePolicy', 'UpdatePolicy') and 'Event Status' = 'success')) | link 'Principal ID' | sequence name = GrantSequences span = 15min [ 'Event Name' = 'SignInFailure' ]{1,} then [ 'Event Name' in ('AddUserToGroup', 'CreatePolicy', 'UpdatePolicy') ]{1,} select 'Event Name', 'Event ID', 'Resource Name' | where GrantSequences > 0",
+  "type": "hunting",
+  "level": "high",
+  "tags": [
+    "artex",
+    "expand"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "privilege_escalation"
+    ],
+    "techniques": [
+      "T1098.003"
+    ]
+  },
+  "dashboard": {
+    "visualizationType": "link",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-01T14:46:53.932578+00:00",
+  "generated_at": "2026-12-13T18:30:10.051760+00:00",
   "generator": "scripts/generate_hunting_bundle.py",
   "input_digests": {
     "config/hunting_packs.json": "65a945bf5d145fecd8b457d7b562ac2573f7d79d2965ce4cca0b222bb8faff3a",
     "config/hunting_reference_candidates.json": "c6c66f7629f11b838aa77801e66dbd562827fceea16b5c403792469ec96608fa",
     "config/threat_intel_sources.json": "f8b35717dd4efd0e4c60f0ee0dbd3eec92d2282e856cc32dc9a620c2643a6780",
-    "queries/catalog.json": "5b2d89a7f98a7f1ebdae7ddf713a352b6fb5d9398c075ff36caa9add7ed8c312",
+    "queries/catalog.json": "eca67d886fc151b7af8a4d34f838c6ee7d98382e9ad2062b1361174dbcc8e4aa",
     "queries/log_source_field_dictionary.json": "a7841432d63927a53b303ca275ab8d3dfa7a625fbedb4a25b498401611494fbb",
-    "queries/dashboard_inventory.json": "a72e86347fd075599276af6f4450831c4a89288d91902a9ca62bb253ea2ff91d",
+    "queries/dashboard_inventory.json": "a94e8e50a7e1a73bbce10897a40ea585b2669cf8ea235515fa89ed13e543958c",
     "schemas/hunting_integration_bundle.schema.json": "2f5fa25ef92139a49e2e50b62e86f241eea916380442014cd5c7a0e6ec603ad6",
     "scripts/hunting_bundle.py": "c91e6a7cde483e238468c5e71c86e79b2dab9d1ece129dde1e6c36a43824c539",
     "scripts/field_dictionary.py": "3dbabbe89e140b3a38fddae924ff13e1a595ddf34d742193172ecb7d7430f793",
@@ -23,6 +23,18 @@
     "queries/hunting/ac_hunter_07_threat_intel_safelist_correlation.json": "d1d25f52f44d8c97aaa0bc28981341452dec7b26a3ee6d9e47ff4c4efa7c5aff",
     "queries/hunting/ac_hunter_08_multicloud_cross_csp_correlation.json": "db0ae1fcec3a1b7b52f4938941ae7a340fcc8c9fe0d850ee29f5d2d62dc18ff1",
     "queries/hunting/ad_attack_timeline.json": "fc8b6d9a9aefe06b77c1b8179ecfcc330fed11710666475545bd6bea27d57803",
+    "queries/hunting/artex_access_password_spray.json": "dcb21210b23a79a9b2f4aea15feea90613ff7f51d00e96e364f0e781ffbdf52d",
+    "queries/hunting/artex_access_unsigned_jwt.json": "f2bdf6fcf21bdf5469e2edef9f053adb3465d6da3539b0d92195dd5ee6df8c02",
+    "queries/hunting/artex_correlation.json": "9b2eb7591b2ecef49b5457025aa7902696c5d6cde28a8f536a30e49a297bda86",
+    "queries/hunting/artex_data_vault_and_principal.json": "571e314545b673cbce2d46195e0915f7a9063339ab7087eff91d17339064fe2c",
+    "queries/hunting/artex_decoy_secret_use.json": "49afdd8eb21743132fb6a7786c55f6e434c78dd7eac81bded0a1523e6bf90511",
+    "queries/hunting/artex_expand_grant_after_failure.json": "81a091aef2d63d7c3fa51afe6b1ff835ba4ec8fa8790f03f54cf3dd7989feb95",
+    "queries/hunting/artex_expand_new_credential.json": "03a668088cf690d69505973c7b7f8fa6e2e1e7f3bdb36bfb9f28700313d64293",
+    "queries/hunting/artex_ioc_lookup.json": "9bd7a7e76e0358b1c050933c7e04c32116eaa21b4dcda05e10102c10f310bfb9",
+    "queries/hunting/artex_objective_shell_egress.json": "934d96cc8a345d658195fb86e0869b18596a56fb3163a0f14fade8ac8b2275dc",
+    "queries/hunting/artex_objective_tool_markers.json": "b59af6752db18e3fa1778eb6cbcfe72c1823fae44bb753df78cf87de31ea4c17",
+    "queries/hunting/artex_recon_client_signature.json": "7057f57b451307fa362bdb19b58ffa47aaa0367a1cab5f99a038d0164190e020",
+    "queries/hunting/artex_recon_path_burst.json": "073333c2b9dad43de3e7635fad3b126056eb225874e336676fb44151bd0aac6f",
     "queries/hunting/bluelight_apt37_kill_chain.json": "581d0d7bab03ff9a9ccb792d3909e5836e386a3619e5b2b9c839d3ccf483d741",
     "queries/hunting/bluelight_attack_path_link.json": "cfae496c4f1bc8c4d6b155b37cd8df2435a255b75e61952f7ba4e20b33f0aa53",
     "queries/hunting/bluelight_kill_chain_timeline.json": "1825a815f83441a68f31e4742660550f5803685993ec924e509560b7dbe00148",
@@ -823,6 +835,737 @@
       ],
       "provenance": {
         "source_path": "queries/hunting/ad_attack_timeline.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_access_password_spray",
+      "source_path": "hunting/artex_access_password_spray.json",
+      "title": "ARTEX Access | Password Spray Followed by Success",
+      "description": "Find failures across at least five distinct users followed by a successful sign-in on the same origin and authentication realm in one 15-minute bucket.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' in ('SignInFailure', 'SignInSuccess') and 'Source IP' != null and 'Resource Name' != null and 'User Name' != null | link span = 15min Time, 'Resource Name', 'Source IP' | addfields [ 'Event Name' = 'SignInFailure' | stats distinctcount('User Name') as FailedUsers, latest(Time) as LastFailure ], [ 'Event Name' = 'SignInSuccess' | stats latest(Time) as LastSuccess ] | where FailedUsers >= 5 and LastFailure < LastSuccess",
+      "query_sha256": "7a34fed4fd18d1ba654666f94645a1436413aa87ccd5ab44524bb446aa0b0a79",
+      "severity": "high",
+      "mitre_attack": {
+        "tactics": [
+          "credential_access",
+          "initial_access"
+        ],
+        "techniques": [
+          "T1110.003"
+        ]
+      },
+      "tags": [
+        "artex",
+        "access"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Event Name",
+          "Log Source",
+          "Resource Name",
+          "Source IP",
+          "Time",
+          "User Name",
+          "addfields"
+        ],
+        "unmapped_fields": [
+          "Source IP",
+          "addfields"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis command",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Source IP, addfields"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_access_password_spray.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_access_unsigned_jwt",
+      "source_path": "hunting/artex_access_unsigned_jwt.json",
+      "title": "ARTEX Access | Unsigned JWT",
+      "description": "Show unsigned JWT attempts identified by a trusted gateway or verifier. Preserve the request pivot and the verifier outcome.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' = 'UnsignedJwt' | fields -*, Time, 'Resource Name', 'Request ID', 'Request URL', 'Security Result', 'Correlation ID'",
+      "query_sha256": "268fa59ca43b0a68fb5e8498167145af36ae0024832bef5c51420be35bf3c3c0",
+      "severity": "medium",
+      "mitre_attack": {
+        "tactics": [
+          "initial_access"
+        ],
+        "techniques": [
+          "T1190"
+        ]
+      },
+      "tags": [
+        "artex",
+        "access"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Correlation ID",
+          "Event Name",
+          "Log Source",
+          "Request ID",
+          "Request URL",
+          "Resource Name",
+          "Security Result",
+          "Time"
+        ],
+        "unmapped_fields": [
+          "Correlation ID",
+          "Request ID",
+          "Request URL",
+          "Security Result"
+        ],
+        "reasons": [
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Correlation ID, Request ID, Request URL, Security Result"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_access_unsigned_jwt.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_correlation",
+      "source_path": "hunting/artex_correlation.json",
+      "title": "ARTEX Triage | Two Signal Families in 15 Minutes",
+      "description": "Investigate adjacent, independent signal families for the same scoped entity within a rolling 15-minute window. Pivot using both source event IDs.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Correlation ID' != null and 'Event ID' != null and (('Event Type' = 'recon' and 'Event Name' = 'TlsClientMismatch') or ('Event Type' = 'access' and 'Event Name' = 'UnsignedJwt') or ('Event Type' = 'expand' and 'Event Status' = 'success' and 'Event Name' in ('CreateApiKey', 'CreateAuthToken', 'CreateCustomerSecretKey', 'CreateOAuthClientCredential', 'AddUserToGroup', 'CreatePolicy', 'UpdatePolicy')) or ('Event Type' = 'objective' and (('Event Name' = 'FileObserved' and ('Target Filename' like 'artex-exec-*' or 'Target Filename' = '__artex-exec-drop')) or ('Event Name' = 'ProcessStart' and 'Process Name' in ('wisp', 'wisp.exe', 'vshell', 'vshell.exe', 'adaptixc2', 'adaptixc2.exe')))) or ('Event Type' = 'data' and 'Event Name' = 'GetSecretBundle' and 'Event Status' = 'success' and 'Security Result' = 'unexpected')) | link 'Correlation ID', 'Event ID', 'Event Type' | sort 'Correlation ID', 'Start Time', 'Event ID' | eventstats lag('Event Type') as PreviousFamily, lag('Start Time') as PreviousTime, lag('Event ID') as PreviousEvent by 'Correlation ID' | where PreviousTime != null and 'Event ID' != PreviousEvent and 'Event Type' != PreviousFamily and 'Start Time' - PreviousTime <= 15min",
+      "query_sha256": "401eb9d062fae869c09f0c8a1363a1713c22599dd1f39e50024dfa5c1600dbba",
+      "severity": "high",
+      "mitre_attack": {
+        "tactics": [],
+        "techniques": []
+      },
+      "tags": [
+        "artex",
+        "correlation"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Correlation ID",
+          "Event ID",
+          "Event Name",
+          "Event Status",
+          "Event Type",
+          "Log Source",
+          "Process Name",
+          "Security Result",
+          "Target Filename"
+        ],
+        "unmapped_fields": [
+          "Correlation ID",
+          "Event Status",
+          "Process Name",
+          "Security Result",
+          "Target Filename"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis function",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Correlation ID, Event Status, Process Name, Security Result, Target Filename"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_correlation.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_data_vault_and_principal",
+      "source_path": "hunting/artex_data_vault_and_principal.json",
+      "title": "ARTEX Data | Unexpected Vault Read and New Principal",
+      "description": "Find a successful unexpected Vault secret read and a successful principal creation by the same scoped actor within 15 minutes in either order.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Principal ID' != null and 'Event ID' != null and 'Event Status' = 'success' and (('Event Name' = 'GetSecretBundle' and 'Security Result' = 'unexpected') or 'Event Name' in ('CreateUser', 'CreateServicePrincipal')) | eval VaultRead = if('Event Name' = 'GetSecretBundle', 1, 0) | link 'Principal ID', 'Event ID', VaultRead | sort 'Principal ID', 'Start Time', 'Event ID' | eventstats lag(VaultRead) as PreviousKind, lag('Start Time') as PreviousTime by 'Principal ID' | where PreviousTime != null and VaultRead != PreviousKind and 'Start Time' - PreviousTime <= 15min",
+      "query_sha256": "bf9b4f355916a08f2cdcffd22a4bbe0d0544533fc977bba6e445bbf24e2dede2",
+      "severity": "high",
+      "mitre_attack": {
+        "tactics": [
+          "credential_access",
+          "persistence"
+        ],
+        "techniques": [
+          "T1555",
+          "T1136"
+        ]
+      },
+      "tags": [
+        "artex",
+        "data"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Event ID",
+          "Event Name",
+          "Event Status",
+          "Log Source",
+          "Principal ID",
+          "Security Result"
+        ],
+        "unmapped_fields": [
+          "Event Status",
+          "Security Result"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis function",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Event Status, Security Result"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_data_vault_and_principal.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_decoy_secret_use",
+      "source_path": "hunting/artex_decoy_secret_use.json",
+      "title": "ARTEX Urgent | Decoy Secret Use",
+      "description": "Treat any use of a registered decoy secret as urgent, including denied attempts. Pivot by event and decoy resource IDs.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' = 'DecoySecretUsed' | fields -*, Time, 'Event ID', 'Resource Name', 'Principal ID', 'Security Result', 'Correlation ID'",
+      "query_sha256": "1fecf41a3445c03f54fbe99919166dc79295e52f8b77eb2f23963d2864d093e2",
+      "severity": "critical",
+      "mitre_attack": {
+        "tactics": [
+          "credential_access"
+        ],
+        "techniques": []
+      },
+      "tags": [
+        "artex",
+        "decoy"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Correlation ID",
+          "Event ID",
+          "Event Name",
+          "Log Source",
+          "Principal ID",
+          "Resource Name",
+          "Security Result",
+          "Time"
+        ],
+        "unmapped_fields": [
+          "Correlation ID",
+          "Security Result"
+        ],
+        "reasons": [
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Correlation ID, Security Result"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_decoy_secret_use.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_expand_grant_after_failure",
+      "source_path": "hunting/artex_expand_grant_after_failure.json",
+      "title": "ARTEX Expand | Failed Sign-in Followed by Grant",
+      "description": "Find a successful group or policy change within 15 minutes after a failed sign-in for the same scoped actor.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Principal ID' != null and ('Event Name' = 'SignInFailure' or ('Event Name' in ('AddUserToGroup', 'CreatePolicy', 'UpdatePolicy') and 'Event Status' = 'success')) | link 'Principal ID' | sequence name = GrantSequences span = 15min [ 'Event Name' = 'SignInFailure' ]{1,} then [ 'Event Name' in ('AddUserToGroup', 'CreatePolicy', 'UpdatePolicy') ]{1,} select 'Event Name', 'Event ID', 'Resource Name' | where GrantSequences > 0",
+      "query_sha256": "c4386c0af51d1acdc264c2b5924ff8b1276be2d0d2fa853ede655e68cf677004",
+      "severity": "high",
+      "mitre_attack": {
+        "tactics": [
+          "privilege_escalation"
+        ],
+        "techniques": [
+          "T1098.003"
+        ]
+      },
+      "tags": [
+        "artex",
+        "expand"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Event Name",
+          "Event Status",
+          "GrantSequences",
+          "Log Source",
+          "Principal ID",
+          "name",
+          "select",
+          "sequence",
+          "span",
+          "then"
+        ],
+        "unmapped_fields": [
+          "Event Status",
+          "GrantSequences",
+          "name",
+          "select",
+          "sequence",
+          "span",
+          "then"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis command",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Event Status, GrantSequences, name, select, sequence, span, then"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_expand_grant_after_failure.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_expand_new_credential",
+      "source_path": "hunting/artex_expand_new_credential.json",
+      "title": "ARTEX Expand | New Credential",
+      "description": "Review successful API key, auth token, customer secret key and OAuth client credential creation.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' in ('CreateApiKey', 'CreateAuthToken', 'CreateCustomerSecretKey', 'CreateOAuthClientCredential') and 'Event Status' = 'success' | fields -*, Time, 'Event Name', 'Principal ID', 'Resource Name', 'Correlation ID'",
+      "query_sha256": "4f34920b5393ed222afea4aab3e390fa6eac4edfc5c3cdba1d3dd1ba8de259b6",
+      "severity": "medium",
+      "mitre_attack": {
+        "tactics": [
+          "persistence"
+        ],
+        "techniques": [
+          "T1098.001"
+        ]
+      },
+      "tags": [
+        "artex",
+        "expand"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Correlation ID",
+          "Event Name",
+          "Event Status",
+          "Log Source",
+          "Principal ID",
+          "Resource Name",
+          "Time"
+        ],
+        "unmapped_fields": [
+          "Correlation ID",
+          "Event Status"
+        ],
+        "reasons": [
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Correlation ID, Event Status"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_expand_new_credential.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_ioc_lookup",
+      "source_path": "hunting/artex_ioc_lookup.json",
+      "title": "ARTEX Intel | Active IPv4 Leads",
+      "description": "Enrich inbound client and outbound destination addresses with active low-confidence IOC provenance for analyst triage.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' in ('HttpRequest', 'TlsClientMismatch', 'OutboundConnect') | eval ObservedIp = if('Event Name' = 'OutboundConnect', 'Destination IP', 'Source IP') | lookup table=ARTEX_IOCS select source as IocSource, confidence as IocConfidence, first_seen as IocFirstSeen, expiry as IocExpiry using ObservedIp=indicator | where IocSource != null and toDate(IocFirstSeen) <= Time and Time < toDate(IocExpiry) and now() < toDate(IocExpiry) | fields -*, Time, ObservedIp, IocSource, IocConfidence, IocFirstSeen, IocExpiry, 'Event Name', 'Event ID', 'Correlation ID'",
+      "query_sha256": "08e806923b27d47eb2b68139ddfd1f673c6ef5bce11072d60ef0f0a69ecff364",
+      "severity": "informational",
+      "mitre_attack": {
+        "tactics": [],
+        "techniques": []
+      },
+      "tags": [
+        "artex",
+        "ioc"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "ARTEX_IOCS",
+          "Correlation ID",
+          "Event ID",
+          "Event Name",
+          "Log Source",
+          "Time",
+          "confidence",
+          "expiry",
+          "first_seen",
+          "indicator",
+          "lookup",
+          "select",
+          "source",
+          "table",
+          "using"
+        ],
+        "unmapped_fields": [
+          "ARTEX_IOCS",
+          "Correlation ID",
+          "confidence",
+          "expiry",
+          "first_seen",
+          "indicator",
+          "lookup",
+          "select",
+          "source",
+          "table",
+          "using"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis command",
+          "Unsupported dependency-analysis function",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: ARTEX_IOCS, Correlation ID, confidence, expiry, first_seen, indicator, lookup, select, source, table, using"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_ioc_lookup.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_objective_shell_egress",
+      "source_path": "hunting/artex_objective_shell_egress.json",
+      "title": "ARTEX Objective | Web Worker Shell and Outbound Connection",
+      "description": "Find a web worker starting a shell followed by an allowed outbound connection attributed to that same shell process on the same host.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Host Name' != null and 'Process Guid' != null and (('Event Name' = 'ProcessStart' and 'Parent Process Name' in ('nginx', 'httpd', 'apache2', 'w3wp', 'w3wp.exe', 'node', 'node.exe', 'java', 'java.exe', 'python', 'python3', 'python.exe') and 'Process Name' in ('sh', 'bash', 'dash', 'zsh', 'cmd.exe', 'powershell.exe', 'pwsh', 'pwsh.exe')) or ('Event Name' = 'OutboundConnect' and 'Security Result' = 'allow')) | link 'Host Name', 'Process Guid' | sequence name = EgressSequences span = 15min [ 'Event Name' = 'ProcessStart' ]{1,} then [ 'Event Name' = 'OutboundConnect' ]{1,} select 'Event Name', 'Process Name', 'Destination IP', 'Event ID' | where EgressSequences > 0",
+      "query_sha256": "b2d10e96197fdecfa3b97849608978fb22e097c16d0d528188927a11f0167df1",
+      "severity": "high",
+      "mitre_attack": {
+        "tactics": [
+          "execution",
+          "command_and_control"
+        ],
+        "techniques": [
+          "T1059"
+        ]
+      },
+      "tags": [
+        "artex",
+        "objective"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "EgressSequences",
+          "Event Name",
+          "Host Name",
+          "Log Source",
+          "Parent Process Name",
+          "Process Guid",
+          "Process Name",
+          "Security Result",
+          "name",
+          "select",
+          "sequence",
+          "span",
+          "then"
+        ],
+        "unmapped_fields": [
+          "EgressSequences",
+          "Host Name",
+          "Parent Process Name",
+          "Process Guid",
+          "Process Name",
+          "Security Result",
+          "name",
+          "select",
+          "sequence",
+          "span",
+          "then"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis command",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: EgressSequences, Host Name, Parent Process Name, Process Guid, Process Name, Security Result, name, select, sequence, span, then"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_objective_shell_egress.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_objective_tool_markers",
+      "source_path": "hunting/artex_objective_tool_markers.json",
+      "title": "ARTEX Objective | Tool and File Markers",
+      "description": "Review playbook file markers and exact tool basenames on endpoints. Confirm authorization and surrounding process evidence.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and (('Event Name' = 'FileObserved' and ('Target Filename' like 'artex-exec-*' or 'Target Filename' = '__artex-exec-drop')) or ('Event Name' = 'ProcessStart' and 'Process Name' in ('wisp', 'wisp.exe', 'vshell', 'vshell.exe', 'adaptixc2', 'adaptixc2.exe'))) | fields -*, Time, 'Host Name', 'Event ID', 'Process Name', 'Target Filename', 'Correlation ID'",
+      "query_sha256": "1b462abd7bfe2ab6790a179792070c9a309ba915b704c1780ffbe87c7a5142f8",
+      "severity": "medium",
+      "mitre_attack": {
+        "tactics": [
+          "execution"
+        ],
+        "techniques": []
+      },
+      "tags": [
+        "artex",
+        "objective"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Correlation ID",
+          "Event ID",
+          "Event Name",
+          "Host Name",
+          "Log Source",
+          "Process Name",
+          "Target Filename",
+          "Time"
+        ],
+        "unmapped_fields": [
+          "Correlation ID",
+          "Host Name",
+          "Process Name",
+          "Target Filename"
+        ],
+        "reasons": [
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Correlation ID, Host Name, Process Name, Target Filename"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_objective_tool_markers.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_recon_client_signature",
+      "source_path": "hunting/artex_recon_client_signature.json",
+      "title": "ARTEX Recon | Client Signature Leads",
+      "description": "Review the three playbook user agents and explicit JA3 or JA4 mismatches from a trusted edge classifier.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and ('Event Name' = 'TlsClientMismatch' or ('Event Name' = 'HttpRequest' and 'User Agent' in ('norma/0.4', 'artex-pentest/1.0', 'artex-verify/1.0'))) | fields -*, Time, 'Event Name', 'Resource Name', 'Source IP', 'User Agent', 'Fingerprint', 'Request ID'",
+      "query_sha256": "4f904467cd83e651f56aa7dcd12eae05cc2de914c096d4b7cd572a3a5ecc9cc6",
+      "severity": "low",
+      "mitre_attack": {
+        "tactics": [
+          "reconnaissance"
+        ],
+        "techniques": [
+          "T1595.002"
+        ]
+      },
+      "tags": [
+        "artex",
+        "recon"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Event Name",
+          "Fingerprint",
+          "Log Source",
+          "Request ID",
+          "Resource Name",
+          "Source IP",
+          "Time",
+          "User Agent"
+        ],
+        "unmapped_fields": [
+          "Fingerprint",
+          "Request ID",
+          "Source IP",
+          "User Agent"
+        ],
+        "reasons": [
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: Fingerprint, Request ID, Source IP, User Agent"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_recon_client_signature.json",
+        "reference_ids": []
+      },
+      "evidence_class": "code-backed",
+      "guidance": {}
+    },
+    {
+      "id": "hunt:hunting/artex_recon_path_burst",
+      "source_path": "hunting/artex_recon_path_burst.json",
+      "title": "ARTEX Recon | Path Diversity, Errors, and Sensitive Success",
+      "description": "Find clients with at least 20 distinct routes, ten 4xx responses and one sensitive-route 2xx response in the same 15-minute window on one application.",
+      "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' = 'HttpRequest' and 'Source IP' != null and 'Resource Name' != null and 'Request URL' != null | link span = 15min Time, 'Resource Name', 'Source IP' | stats distinctcount('Request URL') as Routes | addfields [ 'HTTP Status Code' >= 400 and 'HTTP Status Code' < 500 | stats count as Errors ], [ 'Request Type' = 'sensitive' and 'HTTP Status Code' >= 200 and 'HTTP Status Code' < 300 | stats count as SensitiveHits ] | where Routes >= 20 and Errors >= 10 and SensitiveHits >= 1",
+      "query_sha256": "ee471a2ea01d8f78cc59a2fda74b202707902c54a43f00ed023599b7e287d48d",
+      "severity": "medium",
+      "mitre_attack": {
+        "tactics": [
+          "reconnaissance"
+        ],
+        "techniques": [
+          "T1595.002"
+        ]
+      },
+      "tags": [
+        "artex",
+        "recon"
+      ],
+      "source_candidates": [
+        "SOC ARTEX Defense Logs"
+      ],
+      "field_contract": {
+        "status": "blocked",
+        "required_fields": [
+          "Event Name",
+          "HTTP Status Code",
+          "Log Source",
+          "Request Type",
+          "Request URL",
+          "Resource Name",
+          "Source IP",
+          "Time",
+          "addfields"
+        ],
+        "unmapped_fields": [
+          "HTTP Status Code",
+          "Request Type",
+          "Request URL",
+          "Source IP",
+          "addfields"
+        ],
+        "reasons": [
+          "Unsupported dependency-analysis command",
+          "Unresolved source associations: SOC ARTEX Defense Logs",
+          "Fields lack source-specific mappings: HTTP Status Code, Request Type, Request URL, Source IP, addfields"
+        ]
+      },
+      "false_positives": [],
+      "investigation_notes": [],
+      "pack_ids": [],
+      "dashboard_references": [
+        "ARTEX Defense Dashboard"
+      ],
+      "provenance": {
+        "source_path": "queries/hunting/artex_recon_path_burst.json",
         "reference_ids": []
       },
       "evidence_class": "code-backed",
@@ -9642,5 +10385,5 @@
       "guidance": {}
     }
   ],
-  "content_digest": "cda179f4965862e81f0ec7ccee604116930492f3eca9c3d15fa46a27a11e82d8"
+  "content_digest": "40982aa3c38c45ab670c65ad2bc0a27933f34f8c85328a4e44f047f19482ce69"
 }

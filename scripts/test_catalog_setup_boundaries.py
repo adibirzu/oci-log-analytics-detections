@@ -17,10 +17,12 @@ def test_catalog_public_facade_reexports_declared_definitions():
 
 
 def test_actual_inventory_output_bytes_match_pre_refactor_contract(tmp_path):
-    from deploy_dashboard import build_dashboard_inventory, write_dashboard_inventory
+    from deploy_dashboard import DASHBOARDS, build_dashboard_inventory, write_dashboard_inventory
 
     path = tmp_path / "inventory.json"
-    inventory = build_dashboard_inventory(generated_at="2026-07-01T00:00:00+00:00")
+    # ARTEX has its own payload contract. Preserve the byte fence for the earlier dashboards.
+    legacy = {name: definition for name, definition in DASHBOARDS.items() if name != "ARTEX Defense Dashboard"}
+    inventory = build_dashboard_inventory(dashboards=legacy, generated_at="2026-07-01T00:00:00+00:00")
     write_dashboard_inventory(path=str(path), inventory=inventory)
     # Golden output from sanitized pre-refactor commit 788e6bc.
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (

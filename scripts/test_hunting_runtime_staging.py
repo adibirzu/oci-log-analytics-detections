@@ -27,7 +27,8 @@ def test_runtime_stage_contains_hunting_freshness_inputs(tmp_path):
         assert (runtime/'config'/name).is_file(),name
     from hunting_integrations.loader import load_bundle
     b=load_bundle(runtime/'queries/hunting_integration_bundle.json',root=runtime)
-    assert len(b['queries'])==171
+    original=load_bundle(ROOT/'queries/hunting_integration_bundle.json',root=ROOT)
+    assert b['content_digest']==original['content_digest']
 
 
 @pytest.mark.parametrize(('name', 'fails', 'signal_move', 'fault_signal'), [

@@ -13,7 +13,7 @@ from oci_config import QUERIES_DIR
 
 
 from dashboards.definitions import (
-    DASHBOARDS, OCTO_APM_WORKSHOP_TIME_SELECTION, octo_apm_workshop_widget,
+    ARTEX_DASHBOARD, DASHBOARDS, OCTO_APM_WORKSHOP_TIME_SELECTION, octo_apm_workshop_widget,
 )
 
 
@@ -155,6 +155,7 @@ def load_sentinel_dashboard_groups(queries_dir=QUERIES_DIR, max_widgets=24):
 
 
 DASHBOARDS.update(load_sentinel_dashboard_groups())
+DASHBOARDS["ARTEX Defense Dashboard"] = ARTEX_DASHBOARD
 
 
 def select_dashboards(dashboard_names=None, dashboards=None):

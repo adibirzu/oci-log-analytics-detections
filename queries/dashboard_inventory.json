@@ -1,27 +1,27 @@
 {
   "version": "1.0",
-  "generated_at": "2026-10-21T05:35:07.433614+00:00",
+  "generated_at": "2026-12-13T18:30:09.135677+00:00",
   "source": "scripts/deploy_dashboard.py:DASHBOARDS",
   "summary": {
-    "total_dashboards": 35,
-    "total_widgets": 541,
-    "advanced_visualization_widgets": 161,
+    "total_dashboards": 36,
+    "total_widgets": 553,
+    "advanced_visualization_widgets": 167,
     "visualization_types": {
       "bar": 7,
       "hbar": 1,
       "line": 10,
-      "link": 11,
+      "link": 17,
       "map": 2,
       "summary_table": 110,
-      "table": 380,
+      "table": 386,
       "tile": 20
     },
     "levels": {
-      "critical": 129,
-      "high": 218,
-      "informational": 21,
-      "low": 17,
-      "medium": 156
+      "critical": 130,
+      "high": 223,
+      "informational": 22,
+      "low": 18,
+      "medium": 160
     }
   },
   "dashboards": [
@@ -40161,6 +40161,975 @@
               "type": "log_explorer_field_pivot",
               "field": "Event Type",
               "label": "Pivot by Event Type"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ARTEX Defense Dashboard",
+      "description": "ARTEX triage across Recon, Access, Expand, Objective, and Data using normalized defender telemetry. IOC matches are leads.",
+      "widget_count": 12,
+      "widgets": [
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 0,
+          "title": "ARTEX Triage | Two Signal Families in 15 Minutes",
+          "query_file": "hunting/artex_correlation.json",
+          "query_title": "ARTEX Triage | Two Signal Families in 15 Minutes",
+          "description": "Investigate adjacent, independent signal families for the same scoped entity within a rolling 15-minute window. Pivot using both source event IDs.",
+          "level": "high",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "correlation"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [],
+            "techniques": []
+          },
+          "visualization_type": "link",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 12,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": true,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Correlation ID",
+              "label": "Pivot by Correlation ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Type",
+              "label": "Pivot by Event Type"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Status",
+              "label": "Pivot by Event Status"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 1,
+          "title": "ARTEX Urgent | Decoy Secret Use",
+          "query_file": "hunting/artex_decoy_secret_use.json",
+          "query_title": "ARTEX Urgent | Decoy Secret Use",
+          "description": "Treat any use of a registered decoy secret as urgent, including denied attempts. Pivot by event and decoy resource IDs.",
+          "level": "critical",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "decoy"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "credential_access"
+            ],
+            "techniques": []
+          },
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 12,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Resource Name",
+              "label": "Pivot by Resource Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Principal ID",
+              "label": "Pivot by Principal ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Security Result",
+              "label": "Pivot by Security Result"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Correlation ID",
+              "label": "Pivot by Correlation ID"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 2,
+          "title": "ARTEX Recon | Path Diversity, Errors, and Sensitive Success",
+          "query_file": "hunting/artex_recon_path_burst.json",
+          "query_title": "ARTEX Recon | Path Diversity, Errors, and Sensitive Success",
+          "description": "Find clients with at least 20 distinct routes, ten 4xx responses and one sensitive-route 2xx response in the same 15-minute window on one application.",
+          "level": "medium",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "recon"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "reconnaissance"
+            ],
+            "techniques": [
+              "T1595.002"
+            ]
+          },
+          "visualization_type": "link",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": true,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Source IP",
+              "label": "Pivot by Source IP"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Resource Name",
+              "label": "Pivot by Resource Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request URL",
+              "label": "Pivot by Request URL"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "HTTP Status Code",
+              "label": "Pivot by HTTP Status Code"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request Type",
+              "label": "Pivot by Request Type"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 3,
+          "title": "ARTEX Recon | Client Signature Leads",
+          "query_file": "hunting/artex_recon_client_signature.json",
+          "query_title": "ARTEX Recon | Client Signature Leads",
+          "description": "Review the three playbook user agents and explicit JA3 or JA4 mismatches from a trusted edge classifier.",
+          "level": "low",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "recon"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "reconnaissance"
+            ],
+            "techniques": [
+              "T1595.002"
+            ]
+          },
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Agent",
+              "label": "Pivot by User Agent"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Resource Name",
+              "label": "Pivot by Resource Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Source IP",
+              "label": "Pivot by Source IP"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Fingerprint",
+              "label": "Pivot by Fingerprint"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request ID",
+              "label": "Pivot by Request ID"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 4,
+          "title": "ARTEX Access | Password Spray Followed by Success",
+          "query_file": "hunting/artex_access_password_spray.json",
+          "query_title": "ARTEX Access | Password Spray Followed by Success",
+          "description": "Find failures across at least five distinct users followed by a successful sign-in on the same origin and authentication realm in one 15-minute bucket.",
+          "level": "high",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "access"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "credential_access",
+              "initial_access"
+            ],
+            "techniques": [
+              "T1110.003"
+            ]
+          },
+          "visualization_type": "link",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": true,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Source IP",
+              "label": "Pivot by Source IP"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Resource Name",
+              "label": "Pivot by Resource Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "User Name",
+              "label": "Pivot by User Name"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 5,
+          "title": "ARTEX Access | Unsigned JWT",
+          "query_file": "hunting/artex_access_unsigned_jwt.json",
+          "query_title": "ARTEX Access | Unsigned JWT",
+          "description": "Show unsigned JWT attempts identified by a trusted gateway or verifier. Preserve the request pivot and the verifier outcome.",
+          "level": "medium",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "access"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "initial_access"
+            ],
+            "techniques": [
+              "T1190"
+            ]
+          },
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Resource Name",
+              "label": "Pivot by Resource Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request ID",
+              "label": "Pivot by Request ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Request URL",
+              "label": "Pivot by Request URL"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Security Result",
+              "label": "Pivot by Security Result"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Correlation ID",
+              "label": "Pivot by Correlation ID"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 6,
+          "title": "ARTEX Expand | New Credential",
+          "query_file": "hunting/artex_expand_new_credential.json",
+          "query_title": "ARTEX Expand | New Credential",
+          "description": "Review successful API key, auth token, customer secret key and OAuth client credential creation.",
+          "level": "medium",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "expand"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "persistence"
+            ],
+            "techniques": [
+              "T1098.001"
+            ]
+          },
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Status",
+              "label": "Pivot by Event Status"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Principal ID",
+              "label": "Pivot by Principal ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Resource Name",
+              "label": "Pivot by Resource Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Correlation ID",
+              "label": "Pivot by Correlation ID"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 7,
+          "title": "ARTEX Expand | Failed Sign-in Followed by Grant",
+          "query_file": "hunting/artex_expand_grant_after_failure.json",
+          "query_title": "ARTEX Expand | Failed Sign-in Followed by Grant",
+          "description": "Find a successful group or policy change within 15 minutes after a failed sign-in for the same scoped actor.",
+          "level": "high",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "expand"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "privilege_escalation"
+            ],
+            "techniques": [
+              "T1098.003"
+            ]
+          },
+          "visualization_type": "link",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": true,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Principal ID",
+              "label": "Pivot by Principal ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Status",
+              "label": "Pivot by Event Status"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 8,
+          "title": "ARTEX Objective | Web Worker Shell and Outbound Connection",
+          "query_file": "hunting/artex_objective_shell_egress.json",
+          "query_title": "ARTEX Objective | Web Worker Shell and Outbound Connection",
+          "description": "Find a web worker starting a shell followed by an allowed outbound connection attributed to that same shell process on the same host.",
+          "level": "high",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "objective"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "execution",
+              "command_and_control"
+            ],
+            "techniques": [
+              "T1059"
+            ]
+          },
+          "visualization_type": "link",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": true,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Host Name",
+              "label": "Pivot by Host Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Process Guid",
+              "label": "Pivot by Process Guid"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Parent Process Name",
+              "label": "Pivot by Parent Process Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Process Name",
+              "label": "Pivot by Process Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Security Result",
+              "label": "Pivot by Security Result"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 9,
+          "title": "ARTEX Objective | Tool and File Markers",
+          "query_file": "hunting/artex_objective_tool_markers.json",
+          "query_title": "ARTEX Objective | Tool and File Markers",
+          "description": "Review playbook file markers and exact tool basenames on endpoints. Confirm authorization and surrounding process evidence.",
+          "level": "medium",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "objective"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "execution"
+            ],
+            "techniques": []
+          },
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Target Filename",
+              "label": "Pivot by Target Filename"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Process Name",
+              "label": "Pivot by Process Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Host Name",
+              "label": "Pivot by Host Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Correlation ID",
+              "label": "Pivot by Correlation ID"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 10,
+          "title": "ARTEX Data | Unexpected Vault Read and New Principal",
+          "query_file": "hunting/artex_data_vault_and_principal.json",
+          "query_title": "ARTEX Data | Unexpected Vault Read and New Principal",
+          "description": "Find a successful unexpected Vault secret read and a successful principal creation by the same scoped actor within 15 minutes in either order.",
+          "level": "high",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "data"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [
+              "credential_access",
+              "persistence"
+            ],
+            "techniques": [
+              "T1555",
+              "T1136"
+            ]
+          },
+          "visualization_type": "link",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": true,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Principal ID",
+              "label": "Pivot by Principal ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Status",
+              "label": "Pivot by Event Status"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Security Result",
+              "label": "Pivot by Security Result"
+            }
+          ],
+          "dashboard_quality": {
+            "score": 100,
+            "checks": {
+              "no_overlap": true,
+              "supported_visualization": true,
+              "widget_returns_rows_in_cap": "not_run",
+              "field_contract_coverage": "not_evaluated",
+              "visualization_task_fit": "not_scored"
+            }
+          }
+        },
+        {
+          "dashboard_name": "ARTEX Defense Dashboard",
+          "dashboard_index": 35,
+          "widget_index": 11,
+          "title": "ARTEX Intel | Active IPv4 Leads",
+          "query_file": "hunting/artex_ioc_lookup.json",
+          "query_title": "ARTEX Intel | Active IPv4 Leads",
+          "description": "Enrich inbound client and outbound destination addresses with active low-confidence IOC provenance for analyst triage.",
+          "level": "informational",
+          "type": "hunting",
+          "sigma_id": "",
+          "tags": [
+            "artex",
+            "ioc"
+          ],
+          "references": [],
+          "logsource": {
+            "product": "oci",
+            "service": "artex_defense",
+            "candidates": [
+              "SOC ARTEX Defense Logs"
+            ]
+          },
+          "mitre_attack": {
+            "tactics": [],
+            "techniques": []
+          },
+          "visualization_type": "table",
+          "visualization_options": {},
+          "time_selection": {
+            "timePeriod": "l24h"
+          },
+          "layout": {
+            "width": 6,
+            "height": 4
+          },
+          "ask_ai_prompts": [],
+          "advanced_visualization": false,
+          "drilldowns": [
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event Name",
+              "label": "Pivot by Event Name"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Event ID",
+              "label": "Pivot by Event ID"
+            },
+            {
+              "type": "log_explorer_field_pivot",
+              "field": "Correlation ID",
+              "label": "Pivot by Correlation ID"
             }
           ],
           "dashboard_quality": {

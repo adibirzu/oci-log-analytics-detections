@@ -1,5 +1,5 @@
 {
-  "content_digest": "0c12368c711d4836ad7e7bfff597556788470f19ae24b63918a9ecc778053efc",
+  "content_digest": "acc74f72cfdd142c7ee6f9f01520557bc5724e3005b5dbea225156342e879c06",
   "dashboards": [
     {
       "name": "SOC: AC-Hunter Network Hunting & Multi-Cloud Log Analytics Dashboard",
@@ -16,6 +16,26 @@
       ],
       "sha256": "5509656bf31aca7eaa1c28a2701e7c8598b0533e6ac2e0816aafbe05f72c863f",
       "source": "dashboards/ac_hunter_and_multicloud_logan_dashboard.json",
+      "widget_count": 12
+    },
+    {
+      "name": "ARTEX Defense Dashboard",
+      "query_files": [
+        "hunting/artex_access_password_spray.json",
+        "hunting/artex_access_unsigned_jwt.json",
+        "hunting/artex_correlation.json",
+        "hunting/artex_data_vault_and_principal.json",
+        "hunting/artex_decoy_secret_use.json",
+        "hunting/artex_expand_grant_after_failure.json",
+        "hunting/artex_expand_new_credential.json",
+        "hunting/artex_ioc_lookup.json",
+        "hunting/artex_objective_shell_egress.json",
+        "hunting/artex_objective_tool_markers.json",
+        "hunting/artex_recon_client_signature.json",
+        "hunting/artex_recon_path_burst.json"
+      ],
+      "sha256": "30605ce79c91fb3d169b1aef547b79b3e1d7bdf2ae1117906d2f18b51273c0af",
+      "source": "queries/dashboard_inventory.json",
       "widget_count": 12
     },
     {
@@ -3118,6 +3138,102 @@
       "sha256": "a0590fca0ebb9b2fcd9f8530381ec202ff5af758b6f80ca63a992775f59528ed",
       "surface": "hunting",
       "title": "Hunting: AD Attack Timeline - Multi-Stage Credential Attack Chain"
+    },
+    {
+      "level": "high",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_access_password_spray.json",
+      "sha256": "3c30aaded9932bf22b2e652aca79eba81b2fbb2ba12d5e1234659f260916a6b5",
+      "surface": "hunting",
+      "title": "ARTEX Access | Password Spray Followed by Success"
+    },
+    {
+      "level": "medium",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_access_unsigned_jwt.json",
+      "sha256": "5a14cc48ae7ab08d7e7eb0608993edbbc7648382de73a4034824ffca9c075bb3",
+      "surface": "hunting",
+      "title": "ARTEX Access | Unsigned JWT"
+    },
+    {
+      "level": "high",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_correlation.json",
+      "sha256": "c81402b63c1aff29d63ef04db525fd2ad8b0eee26333eeaecb154cb4a538c621",
+      "surface": "hunting",
+      "title": "ARTEX Triage | Two Signal Families in 15 Minutes"
+    },
+    {
+      "level": "high",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_data_vault_and_principal.json",
+      "sha256": "115bdae5c228d82807ae11493554c43a079387f39951d23d92b7893af64e95e3",
+      "surface": "hunting",
+      "title": "ARTEX Data | Unexpected Vault Read and New Principal"
+    },
+    {
+      "level": "critical",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_decoy_secret_use.json",
+      "sha256": "b157f4d7936340abddcaeee85a07a3963a863d5ed24d52ea02808cdfaac8fe42",
+      "surface": "hunting",
+      "title": "ARTEX Urgent | Decoy Secret Use"
+    },
+    {
+      "level": "high",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_expand_grant_after_failure.json",
+      "sha256": "bac40584588a371c6292ed38714850908b40486bf83d4d3d1d3d48e3523c7a94",
+      "surface": "hunting",
+      "title": "ARTEX Expand | Failed Sign-in Followed by Grant"
+    },
+    {
+      "level": "medium",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_expand_new_credential.json",
+      "sha256": "a17117302ffb64b9ef03a583c8c7d0fdf7822844e33a3f7d1acc96306263cbfc",
+      "surface": "hunting",
+      "title": "ARTEX Expand | New Credential"
+    },
+    {
+      "level": "informational",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_ioc_lookup.json",
+      "sha256": "f89de60d9d33a09413ef10b7547a69289ea74bf83090d3901e0f6a9b5a87cf3f",
+      "surface": "hunting",
+      "title": "ARTEX Intel | Active IPv4 Leads"
+    },
+    {
+      "level": "high",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_objective_shell_egress.json",
+      "sha256": "ba004e5d214c8c9bebc007f6ad577caef6377fb557d32dc044d602b15b412d95",
+      "surface": "hunting",
+      "title": "ARTEX Objective | Web Worker Shell and Outbound Connection"
+    },
+    {
+      "level": "medium",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_objective_tool_markers.json",
+      "sha256": "17876b42f7e0d0ce6881a48e742fba41d3ffd47fd1fcc628732061a17eca81d0",
+      "surface": "hunting",
+      "title": "ARTEX Objective | Tool and File Markers"
+    },
+    {
+      "level": "low",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_recon_client_signature.json",
+      "sha256": "6e524d1d106ec936cdf6e1379beb30166c827707cb17286b9bafa7ccd1d231f7",
+      "surface": "hunting",
+      "title": "ARTEX Recon | Client Signature Leads"
+    },
+    {
+      "level": "medium",
+      "logsource_product": "oci",
+      "path": "queries/hunting/artex_recon_path_burst.json",
+      "sha256": "ef2a828cd847dffd71336ed4d63cde1837a6e19af40c32e81425f1ed434ca58b",
+      "surface": "hunting",
+      "title": "ARTEX Recon | Path Diversity, Errors, and Sensitive Success"
     },
     {
       "level": "critical",
@@ -16959,7 +17075,7 @@
     "queries_by_surface": {
       "apps": 62,
       "base": 598,
-      "hunting": 171,
+      "hunting": 183,
       "sentinel": 590
     },
     "rules_by_domain": {
@@ -16969,16 +17085,16 @@
       "web": 38,
       "windows": 302
     },
-    "total_dashboard_widgets": 553,
-    "total_dashboards": 36,
+    "total_dashboard_widgets": 565,
+    "total_dashboards": 37,
     "total_packs": 11,
-    "total_queries": 1421,
+    "total_queries": 1433,
     "total_rules": 575
   },
   "surface_digests": {
-    "dashboards": "2c5f7595f1992075a1674d859d4495dc34c89abe180a29f6086bff5667798428",
+    "dashboards": "18493c1096f527a4176ddc4af0c68b2e1818d60d0da0e9bca2d816c5d40774c7",
     "packs": "67ad0effc098ba033670b36d808229c4ee857bde92b6887d14649e11e3e7f5d1",
-    "queries": "eafb4caf03bd5f9db8e919319c2a923bd1e2eb5c299808d17506fc8940595a4b",
+    "queries": "d225e81265c53a87a829e15fdf5dcc17b00bc3d82b7cbb09b8e560ec9a862808",
     "rules": "3603b04da7c7a3a6704aed51f22b8a35907439af7b6e681fd075b8d8d6878f04"
   }
 }

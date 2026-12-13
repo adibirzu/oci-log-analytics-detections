@@ -1,0 +1,36 @@
+{
+  "title": "ARTEX Recon | Path Diversity, Errors, and Sensitive Success",
+  "description": "Find clients with at least 20 distinct routes, ten 4xx responses and one sensitive-route 2xx response in the same 15-minute window on one application.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' = 'HttpRequest' and 'Source IP' != null and 'Resource Name' != null and 'Request URL' != null | link span = 15min Time, 'Resource Name', 'Source IP' | stats distinctcount('Request URL') as Routes | addfields [ 'HTTP Status Code' >= 400 and 'HTTP Status Code' < 500 | stats count as Errors ], [ 'Request Type' = 'sensitive' and 'HTTP Status Code' >= 200 and 'HTTP Status Code' < 300 | stats count as SensitiveHits ] | where Routes >= 20 and Errors >= 10 and SensitiveHits >= 1",
+  "type": "hunting",
+  "level": "medium",
+  "tags": [
+    "artex",
+    "recon"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "dashboard": {
+    "visualizationType": "link",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

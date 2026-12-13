@@ -1,0 +1,34 @@
+{
+  "title": "ARTEX Objective | Tool and File Markers",
+  "description": "Review playbook file markers and exact tool basenames on endpoints. Confirm authorization and surrounding process evidence.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and (('Event Name' = 'FileObserved' and ('Target Filename' like 'artex-exec-*' or 'Target Filename' = '__artex-exec-drop')) or ('Event Name' = 'ProcessStart' and 'Process Name' in ('wisp', 'wisp.exe', 'vshell', 'vshell.exe', 'adaptixc2', 'adaptixc2.exe'))) | fields -*, Time, 'Host Name', 'Event ID', 'Process Name', 'Target Filename', 'Correlation ID'",
+  "type": "hunting",
+  "level": "medium",
+  "tags": [
+    "artex",
+    "objective"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": []
+  },
+  "dashboard": {
+    "visualizationType": "table",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

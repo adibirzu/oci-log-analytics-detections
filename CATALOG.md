@@ -1,6 +1,6 @@
 # Detection Rule Catalog
 
-> **545 base detection queries** + **53 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
+> **545 base detection queries** + **53 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **183 hunting queries**
 
 ## Summary
 
@@ -10,7 +10,7 @@
 | Agentic attack detections | 53 | Sigma-derived detections in `queries/agentic/` |
 | Microsoft Sentinel conversions | 590 | Source-derived converted detections in `queries/sentinel/` |
 | App/APM queries | 62 | 8 Sigma-derived browser detections + 54 curated analytics in `queries/apps/` |
-| Hunting queries | 171 | Curated analytics and correlation content in `queries/hunting/` |
+| Hunting queries | 183 | Curated analytics and correlation content in `queries/hunting/` |
 
 **Source YAML rules:** 575 total (agentic: 53, cloud: 102, linux: 80, web: 38, windows: 302)
 
@@ -34,7 +34,7 @@
 
 ## MITRE ATT&CK Coverage
 
-**288 techniques** across **14 tactics**
+**289 techniques** across **14 tactics**
 
 ### Reconnaissance (43 techniques)
 
@@ -74,7 +74,7 @@
 | T1592.004 | APM: Browser Fingerprinting via Canvas/WebGL/AudioContext |
 | T1595 | Suspicious or Empty User Agent Detected, Cyble Advisory Alerts Advisory, +11 more |
 | T1595.001 | AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps, Storyline Day 1: External Port Scan, WAF/API Gateway 401/403 Bursts & VCN Flow Sweeps |
-| T1595.002 | Web Directory Enumeration Detected, Web Vulnerability Scanner Detected, +8 more |
+| T1595.002 | Web Directory Enumeration Detected, Web Vulnerability Scanner Detected, +10 more |
 | T1595.003 | H-Pentest Scanner Command Line or Sandbox Script |
 | T1596 | Cyble Advisory Alerts Advisory |
 | T1598 | Cyble Vision Alerts Discord Keyword, Cyble Vision Alerts Flash Report, +4 more |
@@ -143,7 +143,7 @@
 | T1105 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1110 | OWASP Attack Detection (CRM + Drone Shop), Security Attack Source IP Analysis, +5 more |
 | T1110.001 | Linux SSH Failed Login, SSH Brute Force Detection (Frequency Analysis) |
-| T1110.003 | OCI Password Spraying Attack |
+| T1110.003 | OCI Password Spraying Attack, ARTEX Access | Password Spray Followed by Success |
 | T1110.004 | FLF: Credential Stuffing Pattern, OCI Multiple Users from Same IP (Grouping) |
 | T1112 | ApexOne - Top sources with alerts |
 | T1113 | BLUELIGHT APT37 Kill Chain Correlation |
@@ -152,7 +152,7 @@
 | T1185 | APM: Clickjacking - Missing Frame Protection Headers, APM: CSRF Token Missing or Invalid on State-Changing Request |
 | T1187 | Google DNS - Exchange online autodiscover abuse |
 | T1189 | BLUELIGHT RAT: Internet Explorer Drive-by Compromise, WAF CORS Bypass Attempt Blocked, +27 more |
-| T1190 | API Endpoint Unauthorized Access Attempts, APM: SQL Injection Attack in Request, +91 more |
+| T1190 | API Endpoint Unauthorized Access Attempts, APM: SQL Injection Attack in Request, +92 more |
 | T1195 | CybleVision Alerts Mobile Apps, Google DNS - Malicous Python packages, +6 more |
 | T1202 | ApexOne - Top sources with alerts |
 | T1203 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), +2 more |
@@ -219,7 +219,7 @@
 | T1053.005 | Impacket atexec Remote Scheduled Task Execution, Suspicious Scheduled Task Creation, +3 more |
 | T1055 | ApexOne - Top sources with alerts, Windows Rare Parent-Child Process Relationships |
 | T1056.001 | APM: Suspicious JavaScript Execution Patterns, BLUELIGHT: Attack Path (per Host) |
-| T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +39 more |
+| T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +40 more |
 | T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +15 more |
 | T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events), SQL Server Spawns a Shell Through xp_cmdshell, Sage (Mythic) Proof Marker or Proof File in a Command Line |
 | T1059.004 | Linux Bind Shell Listener, Linux Boopkit eBPF Rootkit Activity, +22 more |
@@ -289,7 +289,7 @@
 | T1649 | Sage (Mythic) Proof Marker or Proof File in a Command Line |
 | T1685 | Sage (Mythic) Encoded Marker Script Such as Its Defender Change |
 
-### Persistence (75 techniques)
+### Persistence (76 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -312,13 +312,13 @@
 | T1078 | Cisco Duo - Admin password reset, Cisco Duo - Admin user created, +13 more |
 | T1078.004 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
 | T1098 | AdminSDHolder ACL Modification for Persistence, Computer Account Creation for Delegation Abuse (MachineAccountQuota), +21 more |
-| T1098.001 | OCI Action: AddUserToGroup, OCI API Key Uploaded, +3 more |
+| T1098.001 | OCI Action: AddUserToGroup, OCI API Key Uploaded, +4 more |
 | T1098.004 | Linux SSH Authorized Keys Modified, Linux Persistence Indicator Score (Combined Methods) |
 | T1100 | Apache - Unexpected Post Requests |
 | T1105 | Sysmon Executable File Created or Detected |
 | T1110 | Linux Multi-Stage Attack Indicators (Combined Methods) |
 | T1134 | Ping Federate - Abnormal password resets for user |
-| T1136 | SlackAudit - New User created, Unusual identity creation using exchange powershell |
+| T1136 | SlackAudit - New User created, Unusual identity creation using exchange powershell, ARTEX Data | Unexpected Vault Read and New Principal |
 | T1136.001 | Linux Password File Direct Modification, New Local Account Created via Net.exe, +2 more |
 | T1136.002 | Computer Account Creation for Delegation Abuse (MachineAccountQuota), Ares Minted Machine Account Created With impacket-addcomputer, FLF: New User Persistence |
 | T1136.003 | OCI Action: CreateGroup, OCI Action: CreateUser |
@@ -360,6 +360,7 @@
 | T1547.012 | Print Processor Persistence |
 | T1547.014 | Active Setup Persistence |
 | T1548.001 | Linux Setuid Binary Creation |
+| T1555 | ARTEX Data | Unexpected Vault Read and New Principal |
 | T1556 | DSRM Admin Logon Behavior Enabled for Persistence, Shadow Credentials: msDS-KeyCredentialLink Modified (Event 5136) |
 | T1556.007 | OCI Identity Provider Created |
 | T1558.001 | Golden Ticket: RC4 Encrypted TGT Request |
@@ -369,7 +370,7 @@
 | T1583 | OCI Action: AttachInternetGateway, OCI Action: CreateInternetGateway, OCI Action: CreateRouteTable |
 | T1611 | Carbonato Docker Worm Host Escape or Persistence |
 
-### Privilege Escalation (51 techniques)
+### Privilege Escalation (52 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -388,6 +389,7 @@
 | T1095 | ApexOne - Top sources with alerts |
 | T1098 | Certifried (CVE-2022-26923): Machine Account dNSHostName Abuse, Cloud Guard Problem: Group Has Too Many Admins, +20 more |
 | T1098.001 | Cloud Guard Problem: Instance Principals Enabled, AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
+| T1098.003 | ARTEX Expand | Failed Sign-in Followed by Grant |
 | T1110.001 | Hunting: AD Attack Timeline - Multi-Stage Credential Attack Chain, Hunting: GOAD/Apex Caldera Attack Chain (Multi-Stage) |
 | T1112 | ApexOne - Top sources with alerts |
 | T1134 | Privilege Escalation: Sensitive Privileges Assigned to Non-Admin, SeDebugPrivilege Abuse, +5 more |
@@ -525,7 +527,7 @@
 | T1620 | Reflective DLL Loading Indicators |
 | T1649 | ADCS ESC6: EDITF_ATTRIBUTESUBJECTALTNAME2 Flag Enabled via Certutil |
 
-### Credential Access (75 techniques)
+### Credential Access (76 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -554,12 +556,13 @@
 | T1105 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1110 | Cloud Guard Problem: IAM User Console Password Old, WAF Rate Limiting Triggered, +12 more |
 | T1110.001 | Brute Force: Failed Logon Spike per Account, Linux SSH Failed Login, +5 more |
-| T1110.003 | Brute Force: Failed Logon Spike per Account, OCI Password Spraying Attack, +3 more |
+| T1110.003 | Brute Force: Failed Logon Spike per Account, OCI Password Spraying Attack, +4 more |
 | T1110.004 | FLF: Credential Stuffing Pattern |
 | T1111 | GWorkspace - Two-step authentification disabled for a user |
 | T1113 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1114 | BLUELIGHT RAT: YARA Chrome/Edge Cookie Theft (APT_MAL_Win_BlueLight_B) |
 | T1134 | Sysmon Mimikatz Named Pipe, Token Impersonation via Incognito, +3 more |
+| T1136 | ARTEX Data | Unexpected Vault Read and New Principal |
 | T1187 | Coercer Multi-Protocol Authentication Coercion, DFSCoerce MS-DFSNM Authentication Coercion, +3 more |
 | T1189 | CybleVision Alerts Stealer Logs, BLUELIGHT APT37 Kill Chain Correlation, +5 more |
 | T1190 | SSRF to Cloud Instance Metadata Service (Linux), SSRF to Cloud Metadata Endpoint (192.0.2.40), +6 more |
@@ -584,7 +587,7 @@
 | T1552.005 | OCI Instance Metadata Service Accessed, SSRF to Cloud Instance Metadata Service (Linux), +6 more |
 | T1552.006 | Group Policy Preferences Password Extraction |
 | T1552.007 | Storyline Day 2: OKE Pod Breakout & IMDSv2 Credential Harvesting |
-| T1555 | DPAPI Master Key Extraction, gMSA Managed Password Read Attempt, +8 more |
+| T1555 | DPAPI Master Key Extraction, gMSA Managed Password Read Attempt, +9 more |
 | T1555.003 | BLUELIGHT RAT: Browser Credential Memory Access, BLUELIGHT RAT: YARA Chrome/Edge Cookie Theft (APT_MAL_Win_BlueLight_B), +7 more |
 | T1555.004 | Credential Manager: High-Frequency Credential Read |
 | T1556 | NPPSpy Credential Interception, OCI User MFA Not Enabled, +2 more |
@@ -790,7 +793,7 @@
 | T1053.005 | Hunting: GOAD/Apex Caldera Sandcat Agent Activity, Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery |
 | T1055 | Sysmon Cobalt Strike Named Pipe, ApexOne - Top sources with alerts, Contrast ADR - Security Incident Alert |
 | T1056.001 | BLUELIGHT: Attack Path (per Host) |
-| T1059 | Sysmon Suspicious Named Pipe Pattern, Office Apps Launching Wscipt, +4 more |
+| T1059 | Sysmon Suspicious Named Pipe Pattern, Office Apps Launching Wscipt, +5 more |
 | T1059.001 | Windows PowerShell Download Cradle, Cisco Cloud Security - Windows PowerShell User-Agent Detected, +2 more |
 | T1059.004 | Linux Boopkit eBPF Rootkit Activity |
 | T1059.006 | CrashFix: Python RAT Activity |
@@ -2262,168 +2265,180 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | 7 | AC-Hunter 07: Threat Intelligence IOC Hit & Safelist Filtering | threat_intel_correlation | 🔴 critical | T1071, T1041, T1583.001 |
 | 8 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation | grouping_correlation | 🔴 critical | T1078.004, T1098.001, T1562.007, T1530 |
 | 9 | Hunting: AD Attack Timeline - Multi-Stage Credential Attack Chain | - | 🔴 critical | T1003.006, T1558.003, T1110.001, T1134, T1550.003 |
-| 10 | BLUELIGHT APT37 Kill Chain Correlation | - | 🔴 critical | T1189, T1203, T1027, T1071.001, T1082, T1012, T1083, T1113, T1555.003, T1105, T1567.002 |
-| 11 | BLUELIGHT: Attack Path (per Host) | - | 🔴 critical | T1189, T1203, T1027, T1083, T1082, T1555.003, T1056.001, T1071.001, T1567.002 |
-| 12 | BLUELIGHT: Kill Chain Timeline | - | ⚪ informational | T1189, T1203, T1071.001, T1555.003 |
-| 13 | BLUELIGHT: Source x Process Breakdown | - | ⚪ informational | T1189, T1071.001, T1555.003 |
-| 14 | BLUELIGHT: Top Affected Hosts | - | 🟠 high | T1189, T1203, T1555.003, T1071.001 |
-| 15 | BLUELIGHT: Total Detections (24h) | - | ⚪ informational | T1189, T1071.001, T1555.003, T1567.002 |
-| 16 | Browser Attack Frequency Analysis (SOC Application Logs) | - | 🔴 critical | T1190, T1189, T1059.007, T1496 |
-| 17 | C2: Affected Hosts KPI | - | 🔴 critical | T1071, T1095 |
-| 18 | C2: Beacon Activity Timeline | - | 🟠 high | T1071, T1071.001, T1071.004 |
-| 19 | C2: Communication Topology | - | 🔴 critical | T1071, T1095 |
-| 20 | C2: Destination IP Drilldown | - | 🔴 critical | T1071.001, T1041 |
-| 21 | C2: DNS Beacon Queries KPI | - | 🟠 high | T1071.004 |
-| 22 | C2: DNS Beacon Sources | - | 🟠 high | T1071.004 |
-| 23 | C2: Flow Connections KPI | - | 🔴 critical | T1071.001, T1041 |
-| 24 | C2: HTTPS Beaconing Drilldown | - | 🔴 critical | T1071.001 |
-| 25 | C2: Top DNS Beacon Domains | - | 🟠 high | T1071.004, T1048.003 |
-| 26 | C2: Unique DNS Domains KPI | - | 🟡 medium | T1071.004, T1568.002 |
-| 27 | ClickFix: Clipboard PowerShell Execution | - | 🔴 critical | T1566, T1204, T1059.001, T1027 |
-| 28 | ClickFix: LOLBin Payload Execution | - | 🟠 high | T1218, T1218.005, T1218.011, T1059.007 |
-| 29 | Cloud Control-Plane Discovery Burst | - | 🟠 high | T1526 |
-| 30 | Cloud Identity: AiTM Token Abuse | - | 🔴 critical | T1528, T1538, T1530 |
-| 31 | Cloud Identity to Control-Plane Takeover | - | 🔴 critical | T1078, T1098, T1526, T1530 |
-| 32 | Cloud Secret and Object Collection | - | 🔴 critical | T1555, T1530 |
-| 33 | 2025-2026: Compromised Machines and Data | - | 🟠 high | T1566, T1059, T1528, T1041 |
-| 34 | Coordinator Scenarios: Affected Hosts (l7d) | - | 🟠 high | - |
-| 35 | Coordinator Scenarios: Attack Timeline (l7d) | - | 🟠 high | - |
-| 36 | Coordinator Scenarios: Critical Alerts (l7d) | - | 🔴 critical | - |
-| 37 | Coordinator Scenarios: Log Source → Process (l7d) | - | 🟠 high | - |
-| 38 | Coordinator Scenarios: Distinct Processes Observed (l7d) | - | 🟠 high | - |
-| 39 | Coordinator Scenarios: Log Source Breakdown (l7d) | - | 🟠 high | - |
-| 40 | Coordinator Scenarios: Top Affected Hosts (l7d) | - | 🟠 high | - |
-| 41 | Coordinator Scenarios: Total Hits (l7d) | - | 🔴 critical | - |
-| 42 | CrashFix: Python RAT Activity | - | 🔴 critical | T1059.006, T1105, T1071.001 |
-| 43 | Hunting: Credential Attack Correlation (PowerShell + Mimikatz + Kerberoast) | - | 🔴 critical | T1003.001, T1558.003, T1059.001 |
-| 44 | Attack Activity Timeline by Log Source (l21d) | - | ⚪ informational | - |
-| 45 | Cloud: Critical OCI Audit Events (l21d) | - | 🔴 critical | - |
-| 46 | Top Attacker Source IPs - OCI Audit (l21d) | - | 🟠 high | - |
-| 47 | DNS Exfiltration Detection (Entropy Analysis) | field_analysis | 🟠 high | T1048, T1071.004 |
-| 48 | 2025-2026: Exfiltration After Initial Access | - | 🔴 critical | T1530, T1041, T1567 |
-| 49 | FLF: BITS Exfiltration Hunt | free_lab_friday_source_hunt | 🟠 high | T1197, T1048.003 |
-| 50 | FLF: Cloud Service Exfiltration Hunt | free_lab_friday_source_hunt | 🔴 critical | T1071.001, T1567, T1567.002 |
-| 51 | FLF: Credential Stuffing Pattern | free_lab_friday_source_hunt | 🟠 high | T1110.004, T1078 |
-| 52 | FLF: DNS C2 Pattern Analysis | free_lab_friday_source_hunt | 🟠 high | T1071.004, T1048.003 |
-| 53 | FLF: Domain Fronting CDN C2 Hunt | free_lab_friday_source_hunt | 🟠 high | T1090.004, T1071.001 |
-| 54 | FLF: New User Persistence | free_lab_friday_source_hunt | 🔴 critical | T1136.001, T1136.002 |
-| 55 | FLF: Port Knocking Sequence Drilldown | free_lab_friday_source_hunt | 🟡 medium | T1021.004, T1095 |
-| 56 | FLF: vsagent HTTP Beaconing | free_lab_friday_source_hunt | 🔴 critical | T1071.001, T1041 |
-| 57 | Hunting: GOAD/Apex Caldera Attack Chain (Multi-Stage) | - | 🔴 critical | T1003.006, T1558.003, T1110.001, T1134, T1550.003 |
-| 58 | Hunting: GOAD/Apex Caldera Sandcat Agent Activity | - | 🔴 critical | T1053.005, T1036, T1071.001, T1562.001 |
-| 59 | Hunting: Kerberoasting Anomaly - RC4 vs AES Encryption Ratio | - | 🔴 critical | T1558.003 |
-| 60 | Linux Data Staging and Exfiltration Indicators | combined_scoring | 🟠 high | T1560.001, T1074.001 |
-| 61 | Linux Multi-Stage Attack Indicators (Combined Methods) | multi_stage | 🔴 critical | T1110, T1059.004 |
-| 62 | Linux Unusual Outbound Connection Frequency | - | 🟡 medium | T1071, T1041 |
-| 63 | Linux Persistence Indicator Score (Combined Methods) | scoring | 🟠 high | T1053, T1543.002, T1098.004 |
-| 64 | Linux Process Execution from Unusual Paths | - | 🟡 medium | T1059, T1036.005 |
-| 65 | Linux Rare Process Detection (Stacking) | rare_value | 🟡 medium | T1059.004 |
-| 66 | Linux Rare Process Execution by Host | - | 🟡 medium | T1059, T1036 |
-| 67 | Linux User Privilege Change Correlation | - | 🟡 medium | T1548.003, T1003 |
-| 68 | Hunting: Logon Anomaly - Account Activity Profiling | - | 🟠 high | T1078, T1021, T1134 |
-| 69 | MELTS: APM Log Trace Correlation | - | 🟠 high | T1190, T1059, T1499 |
-| 70 | MELTS: Attack Path Link Drilldown | - | 🔴 critical | T1566, T1059, T1218, T1071.001, T1041 |
-| 71 | MELTS: 2025-2026 Attack Signal Overview | - | 🔴 critical | T1566, T1059.001, T1218, T1219, T1071.001, T1530, T1041 |
-| 72 | MELTS: 2025-2026 Attack Timeline | - | 🟠 high | T1566, T1059, T1071, T1041 |
-| 73 | MELTS: Datasource Coverage KPI | - | ⚪ informational | - |
-| 74 | MELTS: Last-Week Risk Exposure | - | 🔴 critical | T1566, T1059, T1218, T1219, T1528, T1530, T1071.001, T1041 |
-| 75 | Geographic Health: Cloud Provider Summary | aggregation | ⚪ informational | - |
-| 76 | Geographic Health: Instance Detail with Coordinates | detail_view | ⚪ informational | - |
-| 77 | Geographic Health: Regional Status on Global Map | geographic_analysis | ⚪ informational | - |
-| 78 | Geographic Health: Service Tier Status | aggregation | ⚪ informational | - |
-| 79 | Geographic Health: Unhealthy Regions Alert | alerting | 🟠 high | - |
-| 80 | C2 Beaconing Detection (Periodic Connection Analysis) | frequency_analysis | 🟠 high | T1071, T1573 |
-| 81 | OCI After-Hours IAM Activity (Time-Based Anomaly) | time_anomaly | 🟡 medium | T1098 |
-| 82 | OCI API Call Burst by User | - | 🟡 medium | T1119, T1530 |
-| 83 | OCI Audit Failures | frequency | 🟡 medium | T1078 |
-| 84 | OCI Console Login Brute Force (Frequency Analysis) | frequency_analysis | 🟠 high | T1078, T1110 |
-| 85 | OCI Cross-Compartment Activity Anomaly | - | 🟡 medium | T1087.004, T1580 |
-| 86 | OCI Failed Action Spike by Source IP | - | 🟡 medium | T1110, T1078 |
-| 87 | OCI IAM and Fusion Activity Correlation | grouping_correlation | 🟠 high | T1078, T1098 |
-| 88 | OCI IAM Policy Changes | frequency | 🟠 high | T1098 |
-| 89 | OCI IAM Rapid Configuration Changes (Anomaly Detection) | anomaly_detection | 🟠 high | T1098, T1078 |
-| 90 | OCI Multiple Users from Same IP (Grouping) | grouping | 🟠 high | T1078, T1110.004 |
-| 91 | OCI Object Storage Access from External Source | frequency | 🟡 medium | T1530 |
-| 92 | OCI Off-Hours Administrative Activity | - | 🟡 medium | T1078, T1098 |
-| 93 | OCI Privilege Escalation Chain Detection | combined_scoring | 🔴 critical | T1098, T1078 |
-| 94 | OCI Programmatic Credential Creation Burst | grouping_correlation | 🟠 high | T1098.001 |
-| 95 | OCI Resource Deletion Wave | - | 🟡 medium | T1485, T1489 |
-| 96 | OCI Resource Destruction Spike (Anomaly Detection) | anomaly_detection | 🔴 critical | T1485, T1489 |
-| 97 | OCI Unusual API Caller - First Seen User-Agent | - | 🟡 medium | T1087, T1078 |
-| 98 | OCI VCN: External Egress Traffic | - | ⚪ informational | T1071, T1041 |
-| 99 | OCI VCN Rejected Traffic Spike | frequency | 🟠 high | T1046 |
-| 100 | Octo Chaos — Stale Scenario State | - | 🟡 medium | - |
-| 101 | Octo Checkout — DB Slowness Correlated With Chaos | - | 🟡 medium | T1499 |
-| 102 | Octo WAF Detections vs App 5xx | - | 🟡 medium | T1190 |
-| 103 | RMM: Post-Compromise Remote Access Activity | - | 🟠 high | T1219, T1071.001 |
-| 104 | SharePoint ToolShell: Exploitation Attempts | - | 🔴 critical | T1190, T1505.003 |
-| 105 | SharePoint ToolShell: Webshell Post-Exploit | - | 🔴 critical | T1505.003, T1059 |
-| 106 | SSH Brute Force Detection (Frequency Analysis) | frequency_analysis | 🟠 high | T1110.001 |
-| 107 | Storyline Day 1: External Port Scan, WAF/API Gateway 401/403 Bursts & VCN Flow Sweeps | grouping_correlation | 🟠 high | T1595.001, T1595.002, T1190 |
-| 108 | Storyline Day 2: OKE Pod Breakout & IMDSv2 Credential Harvesting | grouping_correlation | 🔴 critical | T1552.005, T1552.007, T1611 |
-| 109 | Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery | grouping_correlation | 🔴 critical | T1053.005, T1087.002, T1482, T1071.001 |
-| 110 | Storyline Day 4: Living-off-the-Land RMM Tunnel, AMSI Bypass & Kerberoasting | grouping_correlation | 🔴 critical | T1059.001, T1562.001, T1219, T1558.003 |
-| 111 | Storyline Day 5: DCSync Replication & Service Persistence on GOAD KingsLanding | grouping_correlation | 🔴 critical | T1003.006, T1543.003, T1053.005 |
-| 112 | Storyline Day 6: Oracle Data Safe & Autonomous Database Sensitive SQL Extraction | grouping_correlation | 🔴 critical | T1213, T1005, T1530 |
-| 113 | Storyline Day 7: DNS Tunneling, C2 Egress & ObserveAI MELTS Automated Containment | grouping_correlation | 🔴 critical | T1048.003, T1071.004, T1041 |
-| 114 | Login Activity Time-Series Anomaly | time_series_anomaly | 🟠 high | T1078, T1110 |
-| 115 | WAF Attack Frequency by Source IP (Frequency Analysis) | frequency_analysis | 🟠 high | T1190 |
-| 116 | WAF Multi-Attack Vector Scoring (Combined Methods) | scoring | 🔴 critical | T1190, T1059 |
-| 117 | SQL Injection Pattern Stacking (Rare Value Detection) | rare_value | 🟠 high | T1190 |
-| 118 | Wazuh: File Integrity Monitoring Events | - | 🟠 high | - |
-| 119 | Wazuh: Alert Level Distribution | - | 🟠 high | - |
-| 120 | Wazuh: Recent Alerts (All) | - | 🟠 high | - |
-| 121 | Wazuh: Top Firing Rules | - | 🟠 high | - |
-| 122 | Wazuh: System Inventory | - | 🟠 high | - |
-| 123 | Wazuh: Installed Packages | - | 🟠 high | - |
-| 124 | Wazuh: Alerts Evolution Over Time | - | 🟠 high | - |
-| 125 | Wazuh: MITRE Attacks by Technique | - | 🟠 high | - |
-| 126 | Wazuh: Recent MITRE Events | - | 🟠 high | - |
-| 127 | Wazuh: Rule Level by Tactic | - | 🟠 high | - |
-| 128 | Wazuh: Top Agents by MITRE Alerts | - | 🟠 high | - |
-| 129 | Wazuh: Top MITRE Tactics | - | 🟠 high | - |
-| 130 | Wazuh: MITRE Detections (KPI) | - | 🟠 high | - |
-| 131 | Wazuh: Compliance Mapping | - | 🟠 high | - |
-| 132 | Wazuh: Failed SCA Checks | - | 🟠 high | - |
-| 133 | Wazuh: SCA Policy Score | - | 🟠 high | - |
-| 134 | Wazuh: Vulnerabilities by Agent | - | 🟠 high | - |
-| 135 | Wazuh: Critical Vulnerabilities (KPI) | - | 🟠 high | - |
-| 136 | Wazuh: CVSS Score Distribution | - | 🟠 high | - |
-| 137 | Wazuh: High Vulnerabilities (KPI) | - | 🟠 high | - |
-| 138 | Wazuh: Low Vulnerabilities (KPI) | - | 🟠 high | - |
-| 139 | Wazuh: Medium Vulnerabilities (KPI) | - | 🟠 high | - |
-| 140 | Wazuh: Top CVEs | - | 🟠 high | - |
-| 141 | Wazuh: Top Vulnerable Packages | - | 🟠 high | - |
-| 142 | Web Attack Geographic Anomaly (Rare Country Detection) | rare_value | 🟡 medium | T1190 |
-| 143 | Web Application Brute Force Detection (Frequency Analysis) | frequency_analysis | 🟠 high | T1110.001, T1110.003 |
-| 144 | Web Directory Scanning IP Clustering (Anomaly Detection) | anomaly_detection | 🟡 medium | T1595.002 |
-| 145 | OWASP Multi-Stage Web Attack Chain (Combined Methods) | multi_stage | 🔴 critical | T1190, T1110, T1059 |
-| 146 | Web Scanner Tool Identification (User Agent Stacking) | rare_value | 🟡 medium | T1595.002 |
-| 147 | Web-to-Cloud: Attack Path Link Analysis | - | 🔴 critical | T1190, T1552.005, T1071.001, T1041 |
-| 148 | Web-to-Cloud: Correlated Attack Timeline | - | 🔴 critical | T1190, T1552.005, T1071.001, T1041 |
-| 149 | Web-to-Cloud: OCI Audit Cloud Abuse | - | 🔴 critical | T1580, T1530, T1567 |
-| 150 | Web-to-Cloud: Compromised Cloud Identity | - | 🔴 critical | T1552.005, T1580, T1530 |
-| 151 | Web-to-Cloud: Compromised Machines | - | 🟠 high | T1059, T1071.001 |
-| 152 | Web-to-Cloud: Entry Point and SSRF Evidence | - | 🔴 critical | T1190 |
-| 153 | Web-to-Cloud: Exfiltrated Data Evidence | - | 🔴 critical | T1530, T1041, T1567 |
-| 154 | Web-to-Cloud: Network Firewall C2 and Threat Alerts | - | 🔴 critical | T1071.001, T1041 |
-| 155 | Web-to-Cloud: MITRE Stage Breakdown | - | 🟠 high | T1190, T1552.005, T1071.001, T1041 |
-| 156 | Web-to-Cloud: VCN Egress and Exfil Flows | - | 🔴 critical | T1071.001, T1041 |
-| 157 | Windows High-Entropy DNS Queries | - | 🟡 medium | T1071.004, T1048.003 |
-| 158 | Windows Lateral Movement Timeline | - | 🟡 medium | T1021.002, T1021.006, T1021.001 |
-| 159 | Windows LOLBin Usage Frequency Anomaly | - | 🟡 medium | T1218, T1059 |
-| 160 | Windows Rare Parent-Child Process Relationships | - | 🟡 medium | T1055, T1218 |
-| 161 | Windows Administrator Logon | privileged_access | 🟠 high | T1078 |
-| 162 | Windows Failed Logon Burst by Source | frequency | 🟠 high | T1110 |
-| 163 | Windows New Local User Created | persistence | 🟠 high | T1136.001 |
-| 164 | Windows User Added to Administrators or Remote Desktop Users | privileged_access | 🔴 critical | T1098 |
-| 165 | Windows Successful RDP Logon Outside Business Hours | time_anomaly | 🟠 high | T1021.001 |
-| 166 | Windows Credential Access Tool Cluster (Grouping) | grouping | 🔴 critical | T1003, T1558.003 |
-| 167 | Windows Defense Evasion Score (Combined Methods) | scoring | 🔴 critical | T1562, T1548.002, T1070 |
-| 168 | Windows Lateral Movement Tool Cluster (Grouping) | grouping | 🔴 critical | T1021, T1570 |
-| 169 | Windows Suspiciously Long Command Line (Field Analysis) | field_analysis | 🟠 high | T1059.001, T1027 |
-| 170 | Windows Process from Unusual Path (Rare Value Analysis) | rare_value | 🟠 high | T1204, T1036 |
-| 171 | Windows Rare Process Detection (Stacking) | rare_value | 🟡 medium | T1059 |
+| 10 | ARTEX Access | Password Spray Followed by Success | - | 🟠 high | T1110.003 |
+| 11 | ARTEX Access | Unsigned JWT | - | 🟡 medium | T1190 |
+| 12 | ARTEX Triage | Two Signal Families in 15 Minutes | - | 🟠 high | - |
+| 13 | ARTEX Data | Unexpected Vault Read and New Principal | - | 🟠 high | T1555, T1136 |
+| 14 | ARTEX Urgent | Decoy Secret Use | - | 🔴 critical | - |
+| 15 | ARTEX Expand | Failed Sign-in Followed by Grant | - | 🟠 high | T1098.003 |
+| 16 | ARTEX Expand | New Credential | - | 🟡 medium | T1098.001 |
+| 17 | ARTEX Intel | Active IPv4 Leads | - | ⚪ informational | - |
+| 18 | ARTEX Objective | Web Worker Shell and Outbound Connection | - | 🟠 high | T1059 |
+| 19 | ARTEX Objective | Tool and File Markers | - | 🟡 medium | - |
+| 20 | ARTEX Recon | Client Signature Leads | - | 🔵 low | T1595.002 |
+| 21 | ARTEX Recon | Path Diversity, Errors, and Sensitive Success | - | 🟡 medium | T1595.002 |
+| 22 | BLUELIGHT APT37 Kill Chain Correlation | - | 🔴 critical | T1189, T1203, T1027, T1071.001, T1082, T1012, T1083, T1113, T1555.003, T1105, T1567.002 |
+| 23 | BLUELIGHT: Attack Path (per Host) | - | 🔴 critical | T1189, T1203, T1027, T1083, T1082, T1555.003, T1056.001, T1071.001, T1567.002 |
+| 24 | BLUELIGHT: Kill Chain Timeline | - | ⚪ informational | T1189, T1203, T1071.001, T1555.003 |
+| 25 | BLUELIGHT: Source x Process Breakdown | - | ⚪ informational | T1189, T1071.001, T1555.003 |
+| 26 | BLUELIGHT: Top Affected Hosts | - | 🟠 high | T1189, T1203, T1555.003, T1071.001 |
+| 27 | BLUELIGHT: Total Detections (24h) | - | ⚪ informational | T1189, T1071.001, T1555.003, T1567.002 |
+| 28 | Browser Attack Frequency Analysis (SOC Application Logs) | - | 🔴 critical | T1190, T1189, T1059.007, T1496 |
+| 29 | C2: Affected Hosts KPI | - | 🔴 critical | T1071, T1095 |
+| 30 | C2: Beacon Activity Timeline | - | 🟠 high | T1071, T1071.001, T1071.004 |
+| 31 | C2: Communication Topology | - | 🔴 critical | T1071, T1095 |
+| 32 | C2: Destination IP Drilldown | - | 🔴 critical | T1071.001, T1041 |
+| 33 | C2: DNS Beacon Queries KPI | - | 🟠 high | T1071.004 |
+| 34 | C2: DNS Beacon Sources | - | 🟠 high | T1071.004 |
+| 35 | C2: Flow Connections KPI | - | 🔴 critical | T1071.001, T1041 |
+| 36 | C2: HTTPS Beaconing Drilldown | - | 🔴 critical | T1071.001 |
+| 37 | C2: Top DNS Beacon Domains | - | 🟠 high | T1071.004, T1048.003 |
+| 38 | C2: Unique DNS Domains KPI | - | 🟡 medium | T1071.004, T1568.002 |
+| 39 | ClickFix: Clipboard PowerShell Execution | - | 🔴 critical | T1566, T1204, T1059.001, T1027 |
+| 40 | ClickFix: LOLBin Payload Execution | - | 🟠 high | T1218, T1218.005, T1218.011, T1059.007 |
+| 41 | Cloud Control-Plane Discovery Burst | - | 🟠 high | T1526 |
+| 42 | Cloud Identity: AiTM Token Abuse | - | 🔴 critical | T1528, T1538, T1530 |
+| 43 | Cloud Identity to Control-Plane Takeover | - | 🔴 critical | T1078, T1098, T1526, T1530 |
+| 44 | Cloud Secret and Object Collection | - | 🔴 critical | T1555, T1530 |
+| 45 | 2025-2026: Compromised Machines and Data | - | 🟠 high | T1566, T1059, T1528, T1041 |
+| 46 | Coordinator Scenarios: Affected Hosts (l7d) | - | 🟠 high | - |
+| 47 | Coordinator Scenarios: Attack Timeline (l7d) | - | 🟠 high | - |
+| 48 | Coordinator Scenarios: Critical Alerts (l7d) | - | 🔴 critical | - |
+| 49 | Coordinator Scenarios: Log Source → Process (l7d) | - | 🟠 high | - |
+| 50 | Coordinator Scenarios: Distinct Processes Observed (l7d) | - | 🟠 high | - |
+| 51 | Coordinator Scenarios: Log Source Breakdown (l7d) | - | 🟠 high | - |
+| 52 | Coordinator Scenarios: Top Affected Hosts (l7d) | - | 🟠 high | - |
+| 53 | Coordinator Scenarios: Total Hits (l7d) | - | 🔴 critical | - |
+| 54 | CrashFix: Python RAT Activity | - | 🔴 critical | T1059.006, T1105, T1071.001 |
+| 55 | Hunting: Credential Attack Correlation (PowerShell + Mimikatz + Kerberoast) | - | 🔴 critical | T1003.001, T1558.003, T1059.001 |
+| 56 | Attack Activity Timeline by Log Source (l21d) | - | ⚪ informational | - |
+| 57 | Cloud: Critical OCI Audit Events (l21d) | - | 🔴 critical | - |
+| 58 | Top Attacker Source IPs - OCI Audit (l21d) | - | 🟠 high | - |
+| 59 | DNS Exfiltration Detection (Entropy Analysis) | field_analysis | 🟠 high | T1048, T1071.004 |
+| 60 | 2025-2026: Exfiltration After Initial Access | - | 🔴 critical | T1530, T1041, T1567 |
+| 61 | FLF: BITS Exfiltration Hunt | free_lab_friday_source_hunt | 🟠 high | T1197, T1048.003 |
+| 62 | FLF: Cloud Service Exfiltration Hunt | free_lab_friday_source_hunt | 🔴 critical | T1071.001, T1567, T1567.002 |
+| 63 | FLF: Credential Stuffing Pattern | free_lab_friday_source_hunt | 🟠 high | T1110.004, T1078 |
+| 64 | FLF: DNS C2 Pattern Analysis | free_lab_friday_source_hunt | 🟠 high | T1071.004, T1048.003 |
+| 65 | FLF: Domain Fronting CDN C2 Hunt | free_lab_friday_source_hunt | 🟠 high | T1090.004, T1071.001 |
+| 66 | FLF: New User Persistence | free_lab_friday_source_hunt | 🔴 critical | T1136.001, T1136.002 |
+| 67 | FLF: Port Knocking Sequence Drilldown | free_lab_friday_source_hunt | 🟡 medium | T1021.004, T1095 |
+| 68 | FLF: vsagent HTTP Beaconing | free_lab_friday_source_hunt | 🔴 critical | T1071.001, T1041 |
+| 69 | Hunting: GOAD/Apex Caldera Attack Chain (Multi-Stage) | - | 🔴 critical | T1003.006, T1558.003, T1110.001, T1134, T1550.003 |
+| 70 | Hunting: GOAD/Apex Caldera Sandcat Agent Activity | - | 🔴 critical | T1053.005, T1036, T1071.001, T1562.001 |
+| 71 | Hunting: Kerberoasting Anomaly - RC4 vs AES Encryption Ratio | - | 🔴 critical | T1558.003 |
+| 72 | Linux Data Staging and Exfiltration Indicators | combined_scoring | 🟠 high | T1560.001, T1074.001 |
+| 73 | Linux Multi-Stage Attack Indicators (Combined Methods) | multi_stage | 🔴 critical | T1110, T1059.004 |
+| 74 | Linux Unusual Outbound Connection Frequency | - | 🟡 medium | T1071, T1041 |
+| 75 | Linux Persistence Indicator Score (Combined Methods) | scoring | 🟠 high | T1053, T1543.002, T1098.004 |
+| 76 | Linux Process Execution from Unusual Paths | - | 🟡 medium | T1059, T1036.005 |
+| 77 | Linux Rare Process Detection (Stacking) | rare_value | 🟡 medium | T1059.004 |
+| 78 | Linux Rare Process Execution by Host | - | 🟡 medium | T1059, T1036 |
+| 79 | Linux User Privilege Change Correlation | - | 🟡 medium | T1548.003, T1003 |
+| 80 | Hunting: Logon Anomaly - Account Activity Profiling | - | 🟠 high | T1078, T1021, T1134 |
+| 81 | MELTS: APM Log Trace Correlation | - | 🟠 high | T1190, T1059, T1499 |
+| 82 | MELTS: Attack Path Link Drilldown | - | 🔴 critical | T1566, T1059, T1218, T1071.001, T1041 |
+| 83 | MELTS: 2025-2026 Attack Signal Overview | - | 🔴 critical | T1566, T1059.001, T1218, T1219, T1071.001, T1530, T1041 |
+| 84 | MELTS: 2025-2026 Attack Timeline | - | 🟠 high | T1566, T1059, T1071, T1041 |
+| 85 | MELTS: Datasource Coverage KPI | - | ⚪ informational | - |
+| 86 | MELTS: Last-Week Risk Exposure | - | 🔴 critical | T1566, T1059, T1218, T1219, T1528, T1530, T1071.001, T1041 |
+| 87 | Geographic Health: Cloud Provider Summary | aggregation | ⚪ informational | - |
+| 88 | Geographic Health: Instance Detail with Coordinates | detail_view | ⚪ informational | - |
+| 89 | Geographic Health: Regional Status on Global Map | geographic_analysis | ⚪ informational | - |
+| 90 | Geographic Health: Service Tier Status | aggregation | ⚪ informational | - |
+| 91 | Geographic Health: Unhealthy Regions Alert | alerting | 🟠 high | - |
+| 92 | C2 Beaconing Detection (Periodic Connection Analysis) | frequency_analysis | 🟠 high | T1071, T1573 |
+| 93 | OCI After-Hours IAM Activity (Time-Based Anomaly) | time_anomaly | 🟡 medium | T1098 |
+| 94 | OCI API Call Burst by User | - | 🟡 medium | T1119, T1530 |
+| 95 | OCI Audit Failures | frequency | 🟡 medium | T1078 |
+| 96 | OCI Console Login Brute Force (Frequency Analysis) | frequency_analysis | 🟠 high | T1078, T1110 |
+| 97 | OCI Cross-Compartment Activity Anomaly | - | 🟡 medium | T1087.004, T1580 |
+| 98 | OCI Failed Action Spike by Source IP | - | 🟡 medium | T1110, T1078 |
+| 99 | OCI IAM and Fusion Activity Correlation | grouping_correlation | 🟠 high | T1078, T1098 |
+| 100 | OCI IAM Policy Changes | frequency | 🟠 high | T1098 |
+| 101 | OCI IAM Rapid Configuration Changes (Anomaly Detection) | anomaly_detection | 🟠 high | T1098, T1078 |
+| 102 | OCI Multiple Users from Same IP (Grouping) | grouping | 🟠 high | T1078, T1110.004 |
+| 103 | OCI Object Storage Access from External Source | frequency | 🟡 medium | T1530 |
+| 104 | OCI Off-Hours Administrative Activity | - | 🟡 medium | T1078, T1098 |
+| 105 | OCI Privilege Escalation Chain Detection | combined_scoring | 🔴 critical | T1098, T1078 |
+| 106 | OCI Programmatic Credential Creation Burst | grouping_correlation | 🟠 high | T1098.001 |
+| 107 | OCI Resource Deletion Wave | - | 🟡 medium | T1485, T1489 |
+| 108 | OCI Resource Destruction Spike (Anomaly Detection) | anomaly_detection | 🔴 critical | T1485, T1489 |
+| 109 | OCI Unusual API Caller - First Seen User-Agent | - | 🟡 medium | T1087, T1078 |
+| 110 | OCI VCN: External Egress Traffic | - | ⚪ informational | T1071, T1041 |
+| 111 | OCI VCN Rejected Traffic Spike | frequency | 🟠 high | T1046 |
+| 112 | Octo Chaos — Stale Scenario State | - | 🟡 medium | - |
+| 113 | Octo Checkout — DB Slowness Correlated With Chaos | - | 🟡 medium | T1499 |
+| 114 | Octo WAF Detections vs App 5xx | - | 🟡 medium | T1190 |
+| 115 | RMM: Post-Compromise Remote Access Activity | - | 🟠 high | T1219, T1071.001 |
+| 116 | SharePoint ToolShell: Exploitation Attempts | - | 🔴 critical | T1190, T1505.003 |
+| 117 | SharePoint ToolShell: Webshell Post-Exploit | - | 🔴 critical | T1505.003, T1059 |
+| 118 | SSH Brute Force Detection (Frequency Analysis) | frequency_analysis | 🟠 high | T1110.001 |
+| 119 | Storyline Day 1: External Port Scan, WAF/API Gateway 401/403 Bursts & VCN Flow Sweeps | grouping_correlation | 🟠 high | T1595.001, T1595.002, T1190 |
+| 120 | Storyline Day 2: OKE Pod Breakout & IMDSv2 Credential Harvesting | grouping_correlation | 🔴 critical | T1552.005, T1552.007, T1611 |
+| 121 | Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery | grouping_correlation | 🔴 critical | T1053.005, T1087.002, T1482, T1071.001 |
+| 122 | Storyline Day 4: Living-off-the-Land RMM Tunnel, AMSI Bypass & Kerberoasting | grouping_correlation | 🔴 critical | T1059.001, T1562.001, T1219, T1558.003 |
+| 123 | Storyline Day 5: DCSync Replication & Service Persistence on GOAD KingsLanding | grouping_correlation | 🔴 critical | T1003.006, T1543.003, T1053.005 |
+| 124 | Storyline Day 6: Oracle Data Safe & Autonomous Database Sensitive SQL Extraction | grouping_correlation | 🔴 critical | T1213, T1005, T1530 |
+| 125 | Storyline Day 7: DNS Tunneling, C2 Egress & ObserveAI MELTS Automated Containment | grouping_correlation | 🔴 critical | T1048.003, T1071.004, T1041 |
+| 126 | Login Activity Time-Series Anomaly | time_series_anomaly | 🟠 high | T1078, T1110 |
+| 127 | WAF Attack Frequency by Source IP (Frequency Analysis) | frequency_analysis | 🟠 high | T1190 |
+| 128 | WAF Multi-Attack Vector Scoring (Combined Methods) | scoring | 🔴 critical | T1190, T1059 |
+| 129 | SQL Injection Pattern Stacking (Rare Value Detection) | rare_value | 🟠 high | T1190 |
+| 130 | Wazuh: File Integrity Monitoring Events | - | 🟠 high | - |
+| 131 | Wazuh: Alert Level Distribution | - | 🟠 high | - |
+| 132 | Wazuh: Recent Alerts (All) | - | 🟠 high | - |
+| 133 | Wazuh: Top Firing Rules | - | 🟠 high | - |
+| 134 | Wazuh: System Inventory | - | 🟠 high | - |
+| 135 | Wazuh: Installed Packages | - | 🟠 high | - |
+| 136 | Wazuh: Alerts Evolution Over Time | - | 🟠 high | - |
+| 137 | Wazuh: MITRE Attacks by Technique | - | 🟠 high | - |
+| 138 | Wazuh: Recent MITRE Events | - | 🟠 high | - |
+| 139 | Wazuh: Rule Level by Tactic | - | 🟠 high | - |
+| 140 | Wazuh: Top Agents by MITRE Alerts | - | 🟠 high | - |
+| 141 | Wazuh: Top MITRE Tactics | - | 🟠 high | - |
+| 142 | Wazuh: MITRE Detections (KPI) | - | 🟠 high | - |
+| 143 | Wazuh: Compliance Mapping | - | 🟠 high | - |
+| 144 | Wazuh: Failed SCA Checks | - | 🟠 high | - |
+| 145 | Wazuh: SCA Policy Score | - | 🟠 high | - |
+| 146 | Wazuh: Vulnerabilities by Agent | - | 🟠 high | - |
+| 147 | Wazuh: Critical Vulnerabilities (KPI) | - | 🟠 high | - |
+| 148 | Wazuh: CVSS Score Distribution | - | 🟠 high | - |
+| 149 | Wazuh: High Vulnerabilities (KPI) | - | 🟠 high | - |
+| 150 | Wazuh: Low Vulnerabilities (KPI) | - | 🟠 high | - |
+| 151 | Wazuh: Medium Vulnerabilities (KPI) | - | 🟠 high | - |
+| 152 | Wazuh: Top CVEs | - | 🟠 high | - |
+| 153 | Wazuh: Top Vulnerable Packages | - | 🟠 high | - |
+| 154 | Web Attack Geographic Anomaly (Rare Country Detection) | rare_value | 🟡 medium | T1190 |
+| 155 | Web Application Brute Force Detection (Frequency Analysis) | frequency_analysis | 🟠 high | T1110.001, T1110.003 |
+| 156 | Web Directory Scanning IP Clustering (Anomaly Detection) | anomaly_detection | 🟡 medium | T1595.002 |
+| 157 | OWASP Multi-Stage Web Attack Chain (Combined Methods) | multi_stage | 🔴 critical | T1190, T1110, T1059 |
+| 158 | Web Scanner Tool Identification (User Agent Stacking) | rare_value | 🟡 medium | T1595.002 |
+| 159 | Web-to-Cloud: Attack Path Link Analysis | - | 🔴 critical | T1190, T1552.005, T1071.001, T1041 |
+| 160 | Web-to-Cloud: Correlated Attack Timeline | - | 🔴 critical | T1190, T1552.005, T1071.001, T1041 |
+| 161 | Web-to-Cloud: OCI Audit Cloud Abuse | - | 🔴 critical | T1580, T1530, T1567 |
+| 162 | Web-to-Cloud: Compromised Cloud Identity | - | 🔴 critical | T1552.005, T1580, T1530 |
+| 163 | Web-to-Cloud: Compromised Machines | - | 🟠 high | T1059, T1071.001 |
+| 164 | Web-to-Cloud: Entry Point and SSRF Evidence | - | 🔴 critical | T1190 |
+| 165 | Web-to-Cloud: Exfiltrated Data Evidence | - | 🔴 critical | T1530, T1041, T1567 |
+| 166 | Web-to-Cloud: Network Firewall C2 and Threat Alerts | - | 🔴 critical | T1071.001, T1041 |
+| 167 | Web-to-Cloud: MITRE Stage Breakdown | - | 🟠 high | T1190, T1552.005, T1071.001, T1041 |
+| 168 | Web-to-Cloud: VCN Egress and Exfil Flows | - | 🔴 critical | T1071.001, T1041 |
+| 169 | Windows High-Entropy DNS Queries | - | 🟡 medium | T1071.004, T1048.003 |
+| 170 | Windows Lateral Movement Timeline | - | 🟡 medium | T1021.002, T1021.006, T1021.001 |
+| 171 | Windows LOLBin Usage Frequency Anomaly | - | 🟡 medium | T1218, T1059 |
+| 172 | Windows Rare Parent-Child Process Relationships | - | 🟡 medium | T1055, T1218 |
+| 173 | Windows Administrator Logon | privileged_access | 🟠 high | T1078 |
+| 174 | Windows Failed Logon Burst by Source | frequency | 🟠 high | T1110 |
+| 175 | Windows New Local User Created | persistence | 🟠 high | T1136.001 |
+| 176 | Windows User Added to Administrators or Remote Desktop Users | privileged_access | 🔴 critical | T1098 |
+| 177 | Windows Successful RDP Logon Outside Business Hours | time_anomaly | 🟠 high | T1021.001 |
+| 178 | Windows Credential Access Tool Cluster (Grouping) | grouping | 🔴 critical | T1003, T1558.003 |
+| 179 | Windows Defense Evasion Score (Combined Methods) | scoring | 🔴 critical | T1562, T1548.002, T1070 |
+| 180 | Windows Lateral Movement Tool Cluster (Grouping) | grouping | 🔴 critical | T1021, T1570 |
+| 181 | Windows Suspiciously Long Command Line (Field Analysis) | field_analysis | 🟠 high | T1059.001, T1027 |
+| 182 | Windows Process from Unusual Path (Rare Value Analysis) | rare_value | 🟠 high | T1204, T1036 |
+| 183 | Windows Rare Process Detection (Stacking) | rare_value | 🟡 medium | T1059 |
 
 ## STIG Compliance Rules
 
@@ -2455,4 +2470,4 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | OCI VCN Peering Connection Created | SC-7 | CAT II | medium |
 
 ---
-*Generated from 575 Sigma source rules routed to 545 top-level detection queries, 53 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*
+*Generated from 575 Sigma source rules routed to 545 top-level detection queries, 53 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 183 hunting queries*

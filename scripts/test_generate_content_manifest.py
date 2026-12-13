@@ -302,7 +302,10 @@ def test_checked_in_manifest_captures_tracked_threat_reports_and_dashboard_tiles
     ac_hunter = dashboards["dashboards/ac_hunter_and_multicloud_logan_dashboard.json"]
     assert ac_hunter["widget_count"] == 12
     assert len(ac_hunter["query_files"]) == 9
-    assert manifest["summary"]["total_dashboard_widgets"] == 553
+    inventory = json.loads((ROOT / "queries/dashboard_inventory.json").read_text(encoding="utf-8"))
+    assert manifest["summary"]["total_dashboard_widgets"] == (
+        inventory["summary"]["total_widgets"] + ac_hunter["widget_count"]
+    )
 
 
 def test_non_mapping_pack_yaml_fails_cleanly(tmp_path):

@@ -1,0 +1,36 @@
+{
+  "title": "ARTEX Recon | Client Signature Leads",
+  "description": "Review the three playbook user agents and explicit JA3 or JA4 mismatches from a trusted edge classifier.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and ('Event Name' = 'TlsClientMismatch' or ('Event Name' = 'HttpRequest' and 'User Agent' in ('norma/0.4', 'artex-pentest/1.0', 'artex-verify/1.0'))) | fields -*, Time, 'Event Name', 'Resource Name', 'Source IP', 'User Agent', 'Fingerprint', 'Request ID'",
+  "type": "hunting",
+  "level": "low",
+  "tags": [
+    "artex",
+    "recon"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "dashboard": {
+    "visualizationType": "table",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

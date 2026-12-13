@@ -72,11 +72,19 @@ def _extract_query_field_references(query: str) -> set[str]:
 def _extract_query_aliases(query: str) -> set[str]:
     aliases = set(re.findall(r"\bas\s+([A-Za-z_][A-Za-z0-9_]*)\b", query, flags=re.IGNORECASE))
     aliases.update(re.findall(r"\|\s*eval\s+([A-Za-z_][A-Za-z0-9_]*)\s*=", query, flags=re.IGNORECASE))
+    aliases.update(re.findall(
+        r"\|\s*sequence\s+name\s*=\s*([A-Za-z_][A-Za-z0-9_]*)\b",
+        _strip_string_literals(query),
+        flags=re.IGNORECASE,
+    ))
     return aliases
 
 
 def _extract_unquoted_operator_fields(query: str) -> set[str]:
     stripped = _strip_string_literals(query)
+    # These are command options, while the same names in a predicate are fields.
+    stripped = re.sub(r"(\|\s*sequence\s+)name\s*=", r"\1", stripped, flags=re.IGNORECASE)
+    stripped = re.sub(r"(\|\s*lookup\s+)table\s*=", r"\1", stripped, flags=re.IGNORECASE)
     fields: set[str] = set()
     pattern = re.compile(
         r"(?<!['\"])\b(?P<field>[A-Za-z_][A-Za-z0-9_]*)\s*(?:=|!=|>=|<=|>|<|\blike\b|\bnot\s+like\b|\bin\b|\bnot\s+in\b|\bis\b)",

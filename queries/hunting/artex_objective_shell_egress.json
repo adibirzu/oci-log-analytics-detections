@@ -1,0 +1,37 @@
+{
+  "title": "ARTEX Objective | Web Worker Shell and Outbound Connection",
+  "description": "Find a web worker starting a shell followed by an allowed outbound connection attributed to that same shell process on the same host.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Host Name' != null and 'Process Guid' != null and (('Event Name' = 'ProcessStart' and 'Parent Process Name' in ('nginx', 'httpd', 'apache2', 'w3wp', 'w3wp.exe', 'node', 'node.exe', 'java', 'java.exe', 'python', 'python3', 'python.exe') and 'Process Name' in ('sh', 'bash', 'dash', 'zsh', 'cmd.exe', 'powershell.exe', 'pwsh', 'pwsh.exe')) or ('Event Name' = 'OutboundConnect' and 'Security Result' = 'allow')) | link 'Host Name', 'Process Guid' | sequence name = EgressSequences span = 15min [ 'Event Name' = 'ProcessStart' ]{1,} then [ 'Event Name' = 'OutboundConnect' ]{1,} select 'Event Name', 'Process Name', 'Destination IP', 'Event ID' | where EgressSequences > 0",
+  "type": "hunting",
+  "level": "high",
+  "tags": [
+    "artex",
+    "objective"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "command_and_control"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "dashboard": {
+    "visualizationType": "link",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

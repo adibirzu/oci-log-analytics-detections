@@ -1,0 +1,36 @@
+{
+  "title": "ARTEX Access | Unsigned JWT",
+  "description": "Show unsigned JWT attempts identified by a trusted gateway or verifier. Preserve the request pivot and the verifier outcome.",
+  "query": "'Log Source' = 'SOC ARTEX Defense Logs' and 'Event Name' = 'UnsignedJwt' | fields -*, Time, 'Resource Name', 'Request ID', 'Request URL', 'Security Result', 'Correlation ID'",
+  "type": "hunting",
+  "level": "medium",
+  "tags": [
+    "artex",
+    "access"
+  ],
+  "logsource": {
+    "product": "oci",
+    "service": "artex_defense",
+    "candidates": [
+      "SOC ARTEX Defense Logs"
+    ]
+  },
+  "mitre_attack": {
+    "tactics": [
+      "initial_access"
+    ],
+    "techniques": [
+      "T1190"
+    ]
+  },
+  "dashboard": {
+    "visualizationType": "table",
+    "timeSelection": {
+      "timePeriod": "l24h"
+    },
+    "layout": {
+      "width": 6,
+      "height": 4
+    }
+  }
+}

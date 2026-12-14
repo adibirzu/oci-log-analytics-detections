@@ -366,10 +366,14 @@ def build_synthetic_event(
     required_fields: set[str],
     predicate_values: dict[str, Any],
     candidate: dict[str, Any],
+    *,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
     """Build one parser-shaped NDJSON event for a converted Sentinel query."""
     event = deepcopy(contract.example)
-    timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    clock = now if now is not None else datetime.now(timezone.utc)
+    clock = clock.replace(tzinfo=timezone.utc) if clock.utcoffset() is None else clock.astimezone(timezone.utc)
+    timestamp = clock.isoformat().replace("+00:00", "Z")
     event.setdefault("sentinelSynthetic", True)
     event.setdefault("sentinelId", candidate.get("sentinel_id", ""))
     event.setdefault("sourcePath", candidate.get("source_path", ""))
@@ -423,6 +427,7 @@ def build_synthetic_plan(
     progress_interval: float = 30.0,
     progress_every: int = 100,
     progress_stream=None,
+    now: datetime | None = None,
 ) -> dict[str, Any]:
     """Convert a batch and write synthetic NDJSON rows for parser-ready candidates."""
     candidates, source = load_candidates(candidates_file)
@@ -508,7 +513,7 @@ def build_synthetic_plan(
             maybe_progress(f"field-gap {context} source=\"{contract.source_display}\" missing={len(missing_fields)}")
             continue
 
-        event = build_synthetic_event(contract, required_fields, predicate_values, candidate)
+        event = build_synthetic_event(contract, required_fields, predicate_values, candidate, now=now)
         source_slug = slugify_title(contract.source_display)
         synthetic_file = f"{source_slug}.jsonl"
         rows_by_source_file[synthetic_file].append(event)

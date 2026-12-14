@@ -161,6 +161,41 @@ class TestSentinelSyntheticLogs(unittest.TestCase):
         self.assertTrue(event["sentinelSynthetic"])
         self.assertEqual(event["sourcePath"], "")
 
+    def test_synthetic_event_accepts_clock_for_reproducible_fresh_timestamp(self):
+        from datetime import datetime, timezone
+
+        contract = SourceContract(
+            source_display="SOC Test Logs", parser_name="test", parser_display="test",
+            field_paths={"time": ["$.metadata.time"], "Command Line": ["$.CommandLine"]},
+            example={"timestamp": "2000-01-01T00:00:00Z", "metadata": {"time": "old"}},
+        )
+        now = datetime(2026, 12, 13, 12, 0, tzinfo=timezone.utc)
+        args = (contract, {"Command Line"}, {"Command Line": "whoami"}, {"sentinel_id": "synthetic-test"})
+        first = build_synthetic_event(*args, now=now)
+        second = build_synthetic_event(*args, now=now)
+        self.assertEqual(first, second)
+        self.assertEqual(first["timestamp"], "2026-12-13T12:00:00Z")
+        self.assertEqual(first["metadata"]["time"], first["timestamp"])
+        self.assertEqual(first["CommandLine"], "whoami")
+        self.assertTrue(first["sentinelSynthetic"])
+        self.assertEqual(first["sourcePath"], "")
+
+    def test_naive_event_clock_is_utc_on_non_utc_host(self):
+        import os
+        import time
+        from datetime import datetime
+        from unittest.mock import patch
+
+        contract = SourceContract(source_display="test", parser_name="test", parser_display="test",
+                                  field_paths={}, example={"timestamp": "old"})
+        try:
+            with patch.dict(os.environ, {"TZ": "EST5EDT"}):
+                time.tzset()
+                event = build_synthetic_event(contract, set(), {}, {}, now=datetime(2026, 12, 13, 12))
+                self.assertEqual(event["timestamp"], "2026-12-13T12:00:00Z")
+        finally:
+            time.tzset()
+
     def test_safe_live_error_redacts_oci_identifiers(self):
         text = (
             "GET https://loganalytics.example-1.oci.oraclecloud.com/20200601/"
@@ -194,7 +229,10 @@ class TestSentinelSyntheticLogs(unittest.TestCase):
                 ],
             }), encoding="utf-8")
 
+            from datetime import datetime, timezone
+
             report = build_synthetic_plan(
+                now=datetime(2026, 12, 13, 12, tzinfo=timezone.utc),
                 top=2,
                 candidates_file=candidates_file,
                 data_dir=data_dir,
@@ -209,6 +247,8 @@ class TestSentinelSyntheticLogs(unittest.TestCase):
             ready = [candidate for candidate in report["candidates"] if candidate["status"] == "synthetic_ready"][0]
             self.assertEqual(ready["selected_source"], "SOC Windows Sysmon Logs")
             self.assertTrue((data_dir / ready["synthetic_file"]).exists())
+            event = json.loads((data_dir / ready["synthetic_file"]).read_text().splitlines()[0])
+            self.assertEqual(event["timestamp"], "2026-12-13T12:00:00Z")
             self.assertTrue((data_dir / "manifest.json").exists())
             gap = [candidate for candidate in report["candidates"] if candidate["status"] == "source_gap"][0]
             self.assertIn("no existing parser/source contract", gap["gap"]["reason"])

@@ -1,0 +1,39 @@
+{
+  "title": "Unsigned JWT With alg none Sent to a Web Application",
+  "description": "Detects a JSON Web Token whose header decodes to alg none, sent in a query string. ARTEX sprays the\nsame unsigned token across dozens of SSO paths to test for signature bypass. An alg none token has\nno legitimate use against a production SSO route.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('Query String' like '*eyJhbGciOiJub25lI*' or 'Query String' like '*eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lI*' or 'Query String' like '*eyJhbGciOiJOb25lI*' or 'Query String' like '*eyJhbGciOiJOT05FI*' or 'Query String' like '*eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.*' or 'Query String' like '*eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0.*')))",
+  "sigma_id": "78ba682f-dd9b-592c-a387-3bd2c619e06b",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.credential-access",
+    "attack.t1606.001",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "credential-access",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1606.001",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Security scanners testing for JWT signature bypass"
+  ]
+}

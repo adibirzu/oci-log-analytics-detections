@@ -1,0 +1,43 @@
+title: DNS Query to Request Collection or DNS Callback Services
+id: 68a5326b-3c56-5371-bfd7-2cd1bda49314
+status: experimental
+description: 'Detects lookups for request-collection and DNS callback services. ARTEX
+  agents posted command output
+
+  to webhook.site across hundreds of rotating URLs. These services are legitimate,
+  so scope the rule
+
+  to servers, where they have no business purpose.
+
+  '
+references:
+- https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+- https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/general/sigma/dns_query/dns_query_callback_services_from_servers.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-20
+modified: 2026-11-23
+tags:
+- attack.exfiltration
+- attack.t1567
+- attack.command-and-control
+- attack.t1102
+logsource:
+  category: dns_query
+detection:
+  selection:
+  - QueryName:
+    - webhook.site
+  - QueryName|endswith:
+    - .webhook.site
+    - .dnslog.cn
+    - .interact.sh
+    - .oast.fun
+    - .requestcatcher.com
+    - .pipedream.net
+  condition: selection
+falsepositives:
+- Developers testing webhooks from workstations. Scope to servers
+level: medium
+sigma_value_escapes: true
+version: 1

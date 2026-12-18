@@ -1,0 +1,35 @@
+{
+  "title": "CTF Agent CTFd Client User Agent in Web Server Logs",
+  "description": "Detects CTF Agent playing against a CTFd platform you run: its CTFd client sends exactly\nMozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 on every request (backend/ctfd.py:14,40-46), polls\n/api/v1/challenges?per_page=500 and the solves endpoint every 5 seconds (backend/poller.py:24,122-125,\nbackend/ctfd.py:127,173-189) and submits flags to /api/v1/challenges/attempt (backend/ctfd.py:142-149). With no\ntoken configured it logs in as admin with the password admin (backend/config.py:10-12, backend/ctfd.py:49-76).\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (('User Agent' = 'Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36'))",
+  "sigma_id": "aac966b2-6a0c-50cf-9aec-06d25d80eb99",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.collection",
+    "attack.t1119"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "collection"
+    ],
+    "techniques": [
+      "T1119"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "ctf-agent",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized CTF play with CTF Agent; whether automated solvers are allowed is the event's rule"
+  ]
+}

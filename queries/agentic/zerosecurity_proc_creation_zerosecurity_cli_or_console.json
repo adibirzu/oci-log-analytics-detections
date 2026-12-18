@@ -1,0 +1,39 @@
+{
+  "title": "0security CLI, Web Console or Remote Engine Started",
+  "description": "Detects the 0security agent harness (0sec-labs/0security) running on a host: its release binary (0security,\n0security-<platform>, the older 0-<platform> name, or ~/.0/bin/0security from the installer), the Docker image's\nentry point (node /app/dist/0.js, by default with --host 0.0.0.0 --server-mode), the headless console a scan\nstarts (--headless --port 0), and the engine it deploys to a remote computer over SSH (/tmp/zero-engine,\n--engine-token-env ZERO_WORKER_TOKEN). Its agents run shell commands, edit code and can send requests to live\ntargets; the Docker image ships sqlmap, nmap, hydra, Impacket, Certipy, BloodHound CE and AzureHound.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/.0/bin/0security' or 'Process Name' like '*/0security-linux-x64' or 'Process Name' like '*/0security-linux-arm64' or 'Process Name' like '*/0security-darwin-arm64' or 'Process Name' like '*\\\\0security-windows-x64.exe' or 'Process Name' like '*\\\\0-windows-x64.exe' or 'Process Name' like '*/0-linux-x64' or 'Process Name' like '*/0-linux-arm64' or 'Process Name' like '*/0-darwin-arm64')) or (('Command Line' like '*/app/dist/0.js --host 0.0.0.0 --server-mode*' or 'Command Line' like '*tini -- node /app/dist/0.js*')) or (('Command Line' like '*--engine-token-env ZERO_WORKER_TOKEN*' or 'Command Line' like '*--engine-workspace /tmp/zero-engine/*' or 'Command Line' like '*cd /tmp/zero-engine*')) or (('Command Line' like '*dist/0.js --headless --port 0*' or 'Command Line' like '*0security --headless --port 0*')) ))",
+  "sigma_id": "e025c582-5094-58ff-9f05-49b7bc40b457",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "zerosecurity",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Developers and security teams who use 0security on their own repositories"
+  ]
+}

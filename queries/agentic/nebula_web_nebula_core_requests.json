@@ -1,0 +1,35 @@
+{
+  "title": "Nebula Core Pairing, Tool Results or Terminal Client in Web Logs",
+  "description": "Detects requests a Nebula (BerylliumSec/nebula) core receives: device pairing redemption at\n/api/v1/auth/pairings/redeem, background tool results posted to /api/v1/automation-processes/<id>/results, and\nits terminal client's user agent nebula-chat. In the logs of a web server or reverse proxy you run, these mean a\nNebula core is served from it.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('URI Path' = '/api/v1/auth/pairings/redeem') or ('URI Path' like '/api/v1/automation-processes/*' and 'URI Path' like '*/results') or ('User Agent' = 'nebula-chat') ))",
+  "sigma_id": "9f7c116c-47dd-5a62-a547-b311f187c249",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1133"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access"
+    ],
+    "techniques": [
+      "T1133"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "nebula",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "A Nebula core you run on purpose behind your own reverse proxy"
+  ]
+}

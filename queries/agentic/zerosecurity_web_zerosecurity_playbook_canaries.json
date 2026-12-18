@@ -1,0 +1,39 @@
+{
+  "title": "0security Playbook Canary or Bogus Method in Web Logs",
+  "description": "Detects canaries that 0security's built-in playbooks and skills give its agent as examples: osec123xss as an\nXSS reflection marker and ZERO-INJ-OK as a prompt-injection marker in a query string, and the HTTP method ZERO,\none of the non-standard verbs its auth-bypass playbook suggests. They are examples in the prompt, so the model\nmay use other strings. The `0 probe` prompts go in POST bodies, which web logs do not record; see the Suricata\nrules for those.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('Query String' like '*osec123xss*' or 'Query String' like '*ZERO-INJ-OK*')) or ('HTTP Method' = 'ZERO') ))",
+  "sigma_id": "51599b19-cba6-5663-94bb-e1dd5d0bb695",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "zerosecurity",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with 0security"
+  ]
+}

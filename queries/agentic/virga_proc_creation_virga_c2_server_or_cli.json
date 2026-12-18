@@ -1,0 +1,39 @@
+{
+  "title": "Virga C2 Server, Operator CLI or MCP Server Started",
+  "description": "Detects the Virga command and control framework running on a host: its server (virga-server, which opens an\nunauthenticated admin API and MCP servers on 8443, 8444 and 50012), its operator CLI (virga-cli), its MCP stdio\nserver (virga-mcp-stdio), the make targets that start them, and the MCP Inspector scripts that point at them.\nVirga's beacon can carry a local language model that runs commands on the compromised host by itself.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/virga-server' or 'Process Name' like '*/virga-cli' or 'Process Name' like '*/virga-mcp-stdio' or 'Process Name' like '*\\\\virga-server.exe' or 'Process Name' like '*\\\\virga-cli.exe' or 'Process Name' like '*\\\\virga-server-windows-amd64.exe' or 'Process Name' like '*\\\\virga-cli-windows-amd64.exe' or 'Process Name' like '*/virga-server-linux-amd64' or 'Process Name' like '*/virga-cli-linux-amd64' or 'Process Name' like '*/virga-server-darwin-amd64' or 'Process Name' like '*/virga-server-darwin-arm64' or 'Process Name' like '*/virga-cli-darwin-amd64' or 'Process Name' like '*/virga-cli-darwin-arm64')) or (('Command Line' like '*bin/virga-server --config*' or 'Command Line' like '*bin/virga-cli --host*' or 'Command Line' like '*bin/virga-mcp-stdio*' or 'Command Line' like '*--server virga-stdio*' or 'Command Line' like '*--server virga-sse*' or 'Command Line' like '*--server virga-streamable*')) ))",
+  "sigma_id": "6459511c-803c-5dc8-94ca-08e1ee7dae81",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001",
+    "attack.resource-development",
+    "attack.t1587.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1071.001",
+      "T1587.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "virga",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Red teams and researchers running Virga"
+  ]
+}

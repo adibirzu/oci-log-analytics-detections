@@ -1,0 +1,36 @@
+{
+  "title": "Mitsu User Agent in Proxy Logs",
+  "description": "Detects the fixed user agents of Mitsu, an AI pentest agent. \"Mitsu/0.1 (terminal assistant; public search)\" is\nsent by its web_search tool when the model opens a URL (the system prompt tells the model to open any URL the\noperator gives this way, so target web pages get it), by its search-engine scraping (DuckDuckGo, Google, Bing,\nBrave, Mojeek, Ecosia, Yahoo, Startpage) and by its search API calls. \"Mitsu updater\" is sent to pypi.org when the\noperator opens the update panel of a PyPI install. Most of this traffic is HTTPS, so a proxy sees the user agent\nonly with TLS inspection.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and ((('User Agent' = 'Mitsu/0.1 (terminal assistant; public search)' or 'User Agent' = 'Mitsu updater')))",
+  "sigma_id": "404c6310-7afa-5e1a-8304-068ed48aab1f",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594",
+    "attack.t1593.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594",
+      "T1593.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mitsu",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with Mitsu"
+  ]
+}

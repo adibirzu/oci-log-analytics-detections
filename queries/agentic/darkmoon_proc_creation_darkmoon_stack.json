@@ -1,0 +1,39 @@
+{
+  "title": "DarkMoon AI Pentest Agent Launcher, Containers or MCP Server",
+  "description": "Detects the DarkMoon autonomous penetration testing stack on a host: its launcher starting a campaign\n(opencode run --agent pentest with a TARGET line, through docker compose exec), its Docker Hub images\nascit/darkmoon and ascit/opencode-darkmoon, and the wrappers that start its MCP server and live log console\n(darkmoon-mcp, darkmoon-cli, and docker exec -i darkmoon darkmoon-mcp for the stdio transport).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*opencode*' and 'Command Line' like '*--agent pentest*' and 'Command Line' like '*TARGET:*')) or ('Command Line' matches '(?s:.*)(?:(^|[/\\\\s])darkmoon\\\\.sh(\\\\s|$))(?s:.*)') or (('Command Line' like '*ascit/darkmoon*' or 'Command Line' like '*ascit/opencode-darkmoon*')) or (('Command Line' like '*darkmoon-mcp*' or 'Command Line' like '*darkmoon-cli*')) ))",
+  "sigma_id": "1900dd4a-afed-5b22-bcbb-9affa37ca0ab",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "execution"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "darkmoon",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with DarkMoon"
+  ]
+}

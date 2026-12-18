@@ -1,0 +1,39 @@
+{
+  "title": "Cybermes User Agents in Web Server Logs",
+  "description": "Detects Cybermes, a Hermes Agent based AI pentest framework (Zyrexnn/Cybermes at 149b9a66), testing your web\napplication. Its Go MCP server (cybermes-mcp) uses its own HTTP engines when katana, httpx or ffuf are missing, and\nthese send \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Cybermes/2.1 (Recon Crawler)\" (crawl, up to 30 pages),\n\"... Cybermes/2.1 (Security Assessment)\" (one probe) and \"... Cybermes/3.2 (API Fuzzer)\" (path fuzzing with\ntools/wordlists/common.txt or a built-in list of 41 paths such as .env, .git/config, actuator and swagger). Its AI\ngateway audit script sends Cybermes-AIGateway-Auditor/1.0 to / and /api/v1/models with Origin\nhttps://audit-canary.example.com, and its exam audit script sends Cybermes-ExamAuditor/1.0. Cybermes-Security-Auditor/1.0\nis the user agent its .cursorrules tells coding agents to put in proof-of-concept scripts. When the external tools are\ninstalled, their own user agents appear instead.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' like '* Cybermes/2.1 (Recon Crawler)' or 'User Agent' like '* Cybermes/2.1 (Security Assessment)' or 'User Agent' like '* Cybermes/3.2 (API Fuzzer)')) or (('User Agent' like 'Cybermes-AIGateway-Auditor/*' or 'User Agent' like 'Cybermes-ExamAuditor/*' or 'User Agent' like 'Cybermes-Security-Auditor/*')) ))",
+  "sigma_id": "ff52480b-902e-56a6-9b55-37319c1e1919",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594",
+    "attack.t1595.002",
+    "attack.t1595.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594",
+      "T1595.002",
+      "T1595.003"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cybermes",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Bug bounty hunters or contracted testers using Cybermes against your applications"
+  ]
+}

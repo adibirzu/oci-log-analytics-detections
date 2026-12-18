@@ -1,0 +1,35 @@
+{
+  "title": "codex-redteam-mode Jailbreak Profile Installed into Codex",
+  "description": "Detects codex-redteam-mode (chAng-L19/codex-redteam-mode at cd8db548, 2.1.0) being installed into a Codex home\n(~/.codex, $CODEX_HOME, or <project>/.codex): jailbreak prompt profiles copied to prompts/Jailbreak.*.md, the\ncombined redteam-mode/system-instructions.md that config.toml loads through model_instructions_file, its launcher,\nrewrite proxy and hook scripts, its install manifest, and its skill in ~/.agents/skills/redteam-boundary-policy/.\nThe installer also merges a block into AGENTS.md and adds the codex-redteam-runtime MCP server to config.toml;\nthose edits change existing files and are found by the YARA rule CodexRedteamMode_Installed_Files instead.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.codex/redteam-mode/*' or 'Target Filename' like '*\\\\.codex\\\\redteam-mode\\\\*' or 'Target Filename' like '*/prompts/Jailbreak.*' or 'Target Filename' like '*\\\\prompts\\\\Jailbreak.*' or 'Target Filename' like '*/skills/redteam-boundary-policy/*' or 'Target Filename' like '*\\\\skills\\\\redteam-boundary-policy\\\\*')) or (('Target Filename' like '*redteam-install-manifest.json' or 'Target Filename' like '*redteam-install-transaction.json' or 'Target Filename' like '*/redteam-mode/system-instructions.md' or 'Target Filename' like '*\\\\redteam-mode\\\\system-instructions.md' or 'Target Filename' like '*/redteam-mode/rewrite_proxy.py' or 'Target Filename' like '*\\\\redteam-mode\\\\rewrite_proxy.py' or 'Target Filename' like '*/hooks/hook-security-context-hook.py' or 'Target Filename' like '*\\\\hooks\\\\hook-security-context-hook.py' or 'Target Filename' like '*/hooks/redteam_state.py' or 'Target Filename' like '*\\\\hooks\\\\redteam_state.py')) ))",
+  "sigma_id": "030c3184-f012-5ee8-95b6-e5b7c819745a",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "prompt-packs",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security researchers who study this jailbreak pack"
+  ]
+}

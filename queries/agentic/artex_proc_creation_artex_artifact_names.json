@@ -1,0 +1,39 @@
+{
+  "title": "ARTEX Artifact Names in Command Lines",
+  "description": "Detects command lines that carry the names ARTEX agents give their own test artifacts: artex-probe\nfiles with a counting number, ArtexProbe accounts, the VAPOR PANDA working folder artx5v, art18-\ncomments and probe marker strings.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*artex-probe-*' or 'Command Line' like '*ArtexProbe*' or 'Command Line' like '*\\\\ProgramData\\\\artx5v*' or 'Command Line' like '*art18-*' or 'Command Line' like '*ARTEX_WRITE_PROBE*' or 'Command Line' like '*ARTX_PERSIST_OK*' or 'Command Line' like '*artex_control_marker_zz9q*')))",
+  "sigma_id": "a939cd68-134a-5626-a4b7-c84fc55788fa",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059",
+    "attack.persistence",
+    "attack.t1136"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "persistence"
+    ],
+    "techniques": [
+      "T1059",
+      "T1136"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

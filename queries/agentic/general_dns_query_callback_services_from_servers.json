@@ -1,0 +1,39 @@
+{
+  "title": "DNS Query to Request Collection or DNS Callback Services",
+  "description": "Detects lookups for request-collection and DNS callback services. ARTEX agents posted command output\nto webhook.site across hundreds of rotating URLs. These services are legitimate, so scope the rule\nto servers, where they have no business purpose.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (((('Query Name' = 'webhook.site') or (('Query Name' like '*.webhook.site' or 'Query Name' like '*.dnslog.cn' or 'Query Name' like '*.interact.sh' or 'Query Name' like '*.oast.fun' or 'Query Name' like '*.requestcatcher.com' or 'Query Name' like '*.pipedream.net')))))",
+  "sigma_id": "68a5326b-3c56-5371-bfd7-2cd1bda49314",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.exfiltration",
+    "attack.t1567",
+    "attack.command-and-control",
+    "attack.t1102"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "exfiltration",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1567",
+      "T1102"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Developers testing webhooks from workstations. Scope to servers"
+  ]
+}

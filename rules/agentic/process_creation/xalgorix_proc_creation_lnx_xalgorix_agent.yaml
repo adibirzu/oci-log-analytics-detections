@@ -37,4 +37,5 @@ detection:
 falsepositives:
 - Bug bounty hunters and security teams running Xalgorix
 level: medium
+sigma_value_escapes: true
 version: 1

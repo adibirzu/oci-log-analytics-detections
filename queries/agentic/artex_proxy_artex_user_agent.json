@@ -1,0 +1,38 @@
+{
+  "title": "ARTEX Agentic Attack Framework User Agent in Proxy Logs",
+  "description": "Detects outbound or reverse-proxy requests whose user agent names the ARTEX framework or its renamed\nbuilds. Outbound hits mean a host on your network is running ARTEX.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and ((('User Agent' like '*artex-readonly/*' or 'User Agent' like '*artex-pentest/*' or 'User Agent' like '*artex-audit/*' or 'User Agent' like '*artex-verify/*' or 'User Agent' like '*artex-spawn/*' or 'User Agent' like '*ARTEX-worker/*' or 'User Agent' like '*artex-enrich/*' or 'User Agent' like '*artex-i21861-canary*' or 'User Agent' like '*artex-agent*' or 'User Agent' like '*artex-judge-*' or 'User Agent' like '*ARTeX-authorized-pentest*' or 'User Agent' like '*Mozilla/5.0 ARTeX*' or 'User Agent' like '*Mozilla/5.0 (ARTEX)*' or 'User Agent' like '*ArtExVerify/*' or 'User Agent' like '*ArtEx/1.0*' or 'User Agent' like '*scopeweaver*' or 'User Agent' like '*spa-api-recon*')))",
+  "sigma_id": "22f584db-3e7c-523b-ae39-7d0c793a8603",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

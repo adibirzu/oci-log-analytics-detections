@@ -30,4 +30,5 @@ detection:
 falsepositives:
 - Authorized red team use of PentAGI
 level: high
+sigma_value_escapes: true
 version: 1

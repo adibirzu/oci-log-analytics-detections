@@ -26,8 +26,9 @@ from collections import Counter
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import oci_config
 from oci_config import (
-    TENANCY_ID, COMPARTMENT_ID, QUERIES_DIR, HUNTING_DIR, LA_NAMESPACE,
+    QUERIES_DIR, HUNTING_DIR, LA_NAMESPACE,
     get_dashboard_client, get_la_client, get_namespace, validate_oci_setup,
     assert_write_allowed, ProdWriteGuardError,
 )
@@ -277,14 +278,14 @@ def write_dashboard_inventory(path=DASHBOARD_INVENTORY_PATH, inventory=None):
     return path
 
 
-def resolve_widget_layout(widget, query_info):
+def resolve_widget_layout(widget, query_info, *, compartment_id=None):
     """Return OCI dashboard tile dimensions for one widget.
 
     Wide result sets are the default in this repository, so table-like
     visualizations receive full-width tiles unless explicitly overridden.
     """
     dashboard_meta = query_info.get("dashboard", {}) if isinstance(query_info, dict) else {}
-    visualization_type = resolve_widget_ui_config(widget, query_info)["visualizationType"]
+    visualization_type = resolve_widget_ui_config(widget, query_info, compartment_id=compartment_id)["visualizationType"]
     layout = VISUALIZATION_LAYOUT_DEFAULTS.get(visualization_type, {"width": 12, "height": 5}).copy()
 
     metadata_layout = dashboard_meta.get("layout", {})
@@ -309,13 +310,14 @@ def resolve_widget_layout(widget, query_info):
     return {"width": width, "height": height}
 
 
-def build_dashboard_json(dashboard_id, name, description, widgets, widget_queries):
+def build_dashboard_json(dashboard_id, name, description, widgets, widget_queries, *, compartment_id=None):
     """Build a complete dashboard JSON with embedded saved searches.
 
     The import_dashboard API requires both tiles and their saved search
     definitions in a single JSON. Tiles reference saved searches by short
     'id' fields, not OCIDs.
     """
+    compartment_id = oci_config.COMPARTMENT_ID if compartment_id is None else compartment_id
     tiles = []
     saved_searches = []
     current_row = 0
@@ -341,7 +343,7 @@ def build_dashboard_json(dashboard_id, name, description, widgets, widget_querie
             + '-' + deploy_suffix
         )
 
-        layout = resolve_widget_layout(widget, query_info)
+        layout = resolve_widget_layout(widget, query_info, compartment_id=compartment_id)
         width = layout["width"]
         height = layout["height"]
 
@@ -393,7 +395,7 @@ def build_dashboard_json(dashboard_id, name, description, widgets, widget_querie
         if dashboard_meta.get("visualizationType"):
             tags["visualization_type"] = dashboard_meta["visualizationType"]
 
-        ui_config = resolve_widget_ui_config(widget, query_info)
+        ui_config = resolve_widget_ui_config(widget, query_info, compartment_id=compartment_id)
 
         saved_searches.append(build_saved_search_json(
             search_id=search_id,
@@ -402,6 +404,7 @@ def build_dashboard_json(dashboard_id, name, description, widgets, widget_querie
             description=query_info.get('description', ''),
             tags=tags,
             ui_config=ui_config,
+            compartment_id=compartment_id,
         ))
 
     dashboard = {
@@ -411,7 +414,7 @@ def build_dashboard_json(dashboard_id, name, description, widgets, widget_querie
         "providerVersion": "3.0.0",
         "displayName": name,
         "description": description,
-        "compartmentId": COMPARTMENT_ID,
+        "compartmentId": compartment_id,
         "isOobDashboard": False,
         "isShowInHome": True,
         "isShowDescription": True,
@@ -431,7 +434,7 @@ def build_dashboard_json(dashboard_id, name, description, widgets, widget_querie
                 "paramName": "log-analytics-loggroup-filter",
                 "displayName": "Log Group Compartment",
                 "paramType": "LogAnalyticsLogGroupCompartment",
-                "defaultValue": COMPARTMENT_ID,
+                "defaultValue": compartment_id,
                 "isRequired": False,
             },
             {
@@ -464,7 +467,7 @@ def delete_existing_dashboard(md_client, display_name):
     """
     try:
         dashboards = md_client.list_management_dashboards(
-            compartment_id=COMPARTMENT_ID,
+            compartment_id=oci_config.COMPARTMENT_ID,
             display_name=display_name
         ).data.items
         for d in dashboards:
@@ -513,7 +516,7 @@ def cleanup_soc_content(md_client, dashboards=None):
     for dashboard_name in dashboards.keys():
         try:
             dashboard_items = md_client.list_management_dashboards(
-                compartment_id=COMPARTMENT_ID,
+                compartment_id=oci_config.COMPARTMENT_ID,
                 display_name=dashboard_name
             ).data.items
             for d in dashboard_items:
@@ -534,7 +537,7 @@ def cleanup_soc_content(md_client, dashboards=None):
     for title in all_widget_titles:
         try:
             searches = md_client.list_management_saved_searches(
-                compartment_id=COMPARTMENT_ID,
+                compartment_id=oci_config.COMPARTMENT_ID,
                 display_name=title
             ).data.items
             for s in searches:
@@ -603,7 +606,7 @@ def deploy(
     print("=" * 60)
     dlog = bind(
         log,
-        compartment=COMPARTMENT_ID,
+        compartment=oci_config.COMPARTMENT_ID,
         cleanup=cleanup,
         dry_run=dry_run,
         live_validate=live_validate,
@@ -670,14 +673,14 @@ def deploy(
     # Tenancy safety: refuse mutating import/cleanup against production (prod) outside
     # the LogAnalytics subtree unless the operator passed --i-understand-prod.
     try:
-        assert_write_allowed(COMPARTMENT_ID, override=allow_prod_write)
+        assert_write_allowed(oci_config.COMPARTMENT_ID, override=allow_prod_write)
     except ProdWriteGuardError as guard_err:
         dlog.error("deploy.prod_write_blocked", extra={"override": allow_prod_write})
         print(f"\n  {guard_err}")
         raise SystemExit(2) from guard_err
 
     md_client = get_dashboard_client()
-    print(f"\n  Compartment: {COMPARTMENT_ID}")
+    print(f"\n  Compartment: {oci_config.COMPARTMENT_ID}")
 
     if cleanup:
         cleanup_soc_content(md_client, dashboards=dashboards_to_deploy)
@@ -754,7 +757,7 @@ if __name__ == "__main__":
                              'tenancy outside the LogAnalytics subtree (or set OCI_ALLOW_PROD_WRITE=1).')
     args = parser.parse_args()
 
-    if args.validate:
+    if args.validate and not args.dry_run:
         ok = validate_oci_setup(['ocid', 'cli', 'namespace', 'compartment', 'query_files'])
         inventory = build_dashboard_inventory()
         inventory_errors = validate_dashboard_inventory(inventory)

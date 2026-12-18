@@ -17,10 +17,12 @@ def test_catalog_public_facade_reexports_declared_definitions():
 
 
 def test_actual_inventory_output_bytes_match_pre_refactor_contract(tmp_path):
-    from deploy_dashboard import build_dashboard_inventory, write_dashboard_inventory
+    from deploy_dashboard import DASHBOARDS, build_dashboard_inventory, write_dashboard_inventory
 
     path = tmp_path / "inventory.json"
-    inventory = build_dashboard_inventory(generated_at="2026-07-01T00:00:00+00:00")
+    legacy_dashboards = {name: dashboard for name, dashboard in DASHBOARDS.items()
+                         if not name.startswith("agentic-")}
+    inventory = build_dashboard_inventory(dashboards=legacy_dashboards, generated_at="2026-07-01T00:00:00+00:00")
     write_dashboard_inventory(path=str(path), inventory=inventory)
     # Golden output from sanitized pre-refactor commit 788e6bc.
     assert hashlib.sha256(path.read_bytes()).hexdigest() == (
@@ -29,7 +31,7 @@ def test_actual_inventory_output_bytes_match_pre_refactor_contract(tmp_path):
 
 
 @pytest.mark.parametrize("flag,digest", [
-    (None, "a639a50db54a95dd70974f0cc6d4f4bf937c86f10e5f7d493324c08ff9a5fa8b"),
+    (None, "f0fdf192e9a334fed930a7b3ec31a8e46e260cb0b0c15a2e0d43ba991863950d"),
     ("--application-only", "62a80f0f7ae2a4511155fa426e81efe1c5f0fc81802539e04f9b5d8be4fb405a"),
     ("--octo-apm-only", "8754998cae84ca61ead2ea56e7ea63efe8a0d3cf3aaba0160fe0e6d13ad0248d"),
     ("--windows-access-only", "d83caac739e3b2164cd849825e7ca1a3aa48712f494461da7c1648010b1b3201"),

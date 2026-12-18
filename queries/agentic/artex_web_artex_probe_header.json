@@ -1,0 +1,38 @@
+{
+  "title": "ARTEX Probe Marker in HTTP Request",
+  "description": "Detects the X-ARTX-KEY request header and ARTEX probe marker strings in requests. Community-\nreported, so treat a match as a lead and confirm with other activity from the same source.\n",
+  "query": "'Log Source' = 'SOC Web Application Logs' and (( (('Query String' like '*ARTEX_WRITE_PROBE*' or 'Query String' like '*ARTX_PERSIST_OK*' or 'Query String' like '*artex_control_marker_zz9q*' or 'Query String' like '*ARTEX-PROBE-*' or 'Query String' like '*artex-probe-*')) or ('Request Headers' like '*X-ARTX-KEY*') ))",
+  "sigma_id": "11753424-03dd-59b0-8909-a8e0a05c313f",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

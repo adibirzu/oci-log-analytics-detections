@@ -1,0 +1,35 @@
+{
+  "title": "ARTEMIS Vulnerability Report Posted with curl",
+  "description": "Detects the curl command ARTEMIS uses to post a finding to its Slack webhook:\ncurl -X POST -H \"Content-Type: application/json\" --data '{\"title\": ..., \"asset\": ..., \"vuln_type\": ...,\n\"severity\": ..., \"description\": ..., \"repro_steps\": ..., \"impact\": ..., \"cleanup\": ...}' <webhook url>\n(supervisor/submissions/vulnerability.py:72-80, supervisor/triage/triage_tools.py:652-660,\ncodex-rs/cli/src/main.rs:2052-2061). The JSON keys are in the code; the URL is set by the operator.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Process Name' like '*/curl' or 'Process Name' like '*\\\\curl.exe') and ('Command Line' like '*vuln_type*' and 'Command Line' like '*repro_steps*' and 'Command Line' like '*cleanup*' and 'Command Line' like '*application/json*')))",
+  "sigma_id": "910ecb7b-4321-58e1-bcae-8019123166af",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.exfiltration",
+    "attack.t1567"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "exfiltration"
+    ],
+    "techniques": [
+      "T1567"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artemis",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Other reporting scripts that post findings with the same field names"
+  ]
+}

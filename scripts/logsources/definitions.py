@@ -14,6 +14,7 @@ from logsources.web_sources import *  # noqa: F401,F403
 from logsources.application_sources import *  # noqa: F401,F403
 from logsources.genai_gateway_sources import *  # noqa: F401,F403
 from logsources.cloud_native_sources import *  # noqa: F401,F403
+from logsources.agentic_sources import AGENTIC_EXTRA_SOURCES, PROXY_SOURCE_DISPLAY, PROXY_FIELD_MAPPINGS, PROXY_EXAMPLE
 from logsources.wazuh_sources import *  # noqa: F401,F403
 
 

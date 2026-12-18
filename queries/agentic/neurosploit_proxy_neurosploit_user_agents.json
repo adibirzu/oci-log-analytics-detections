@@ -1,0 +1,38 @@
+{
+  "title": "NeuroSploit User Agents in Proxy Logs",
+  "description": "Detects the user agents hard-coded in NeuroSploit: NeuroSploit/<version> on the harness's own requests (also sent to\ncrt.sh for subdomain lists), NeuroSploit-WebShell/1.0 from its web shell manager, the bare NeuroSploit from its\nGitHub, GitLab, Jira, Slack and Graph integrations, and neurosploit-logship/<version> from its log shipping.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('User Agent' like 'NeuroSploit/*' or 'User Agent' like 'neurosploit-logship/*')) or ('User Agent' like '*NeuroSploit-WebShell/*') or ('User Agent' = 'NeuroSploit') ))",
+  "sigma_id": "cbd0a114-3ee0-5143-9749-0e260001c4e2",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with NeuroSploit"
+  ]
+}

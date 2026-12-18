@@ -1,0 +1,39 @@
+{
+  "title": "RedAmon User Agent or Canary in Web Logs",
+  "description": "Detects RedAmon's self-naming user agents (RedAmon-AISurfaceRecon/1.0, RedAmon-CachePoison/1.0 and the\n\"compatible; RedAmon\" strings), the XSS canary rEdAm0n1337XsS its agent is told to use in every parameter, and the\nrdmncb cache buster of its cache poisoning tests. All are defaults of the published code.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like '*RedAmon*') or (('Query String' like '*rEdAm0n1337XsS*' or 'Query String' like '*rdmncb=cb*')) or ('Referrer' like '*rEdAm0n1337XsS*') ))",
+  "sigma_id": "0e549584-b7f1-5c5a-8172-c9f4f328c970",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "redamon",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with RedAmon"
+  ]
+}

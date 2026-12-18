@@ -36,4 +36,5 @@ detection:
 falsepositives:
 - Database jobs that use xp_cmdshell by design. Baseline per server
 level: high
+sigma_value_escapes: true
 version: 1

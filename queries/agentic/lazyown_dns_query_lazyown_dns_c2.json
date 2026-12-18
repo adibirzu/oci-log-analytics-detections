@@ -1,0 +1,35 @@
+{
+  "title": "LazyOwn DNS C2 Zone Lookup",
+  "description": "Detects lookups under c2.lazyown.org, the zone the LazyOwn C2's built-in DNS server (dnslib, UDP 53 on the\noperator's lhost, on unless enable_c2_dns is false) answers. A client sends base64url-encoded commands as the\nlabel in front of c2.lazyown.org and gets TXT answers such as \"Servidor C2 activo\" or \"Ejecutado: <command>\".\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (((('Query Name' = 'c2.lazyown.org') or ('Query Name' like '*.c2.lazyown.org'))))",
+  "sigma_id": "ef65dc47-e81c-5f67-b893-63517d44f1af",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "lazyown",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with LazyOwn"
+  ]
+}

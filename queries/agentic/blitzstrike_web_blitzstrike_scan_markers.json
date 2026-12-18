@@ -1,0 +1,38 @@
+{
+  "title": "Blitz Strike Scan Markers in Web Logs",
+  "description": "Detects Blitz Strike testing a web server: the user agents its own HTTP code sets (blitzstrike/1.0, blitzstrike/2,\nMozilla/5.0 (compatible; BlitzStrike/2.4), Mozilla/5.0 (blitzstrike oracle probe) and the other \"blitzstrike ...\"\nprobes, and Mozilla/5.0 (recon-agent) from its leaked key check), and the markers its live checks put in the query\nstring: the open redirect host evil-blitz.example.com, the SSRF canary URL http://httpbin.org/anything/blitzstrike-ssrf-canary,\nthe CRLF probe %0d%0aX-BlitzStrike%3A%20injected, the file read control path /bs-nonexistent-<id>, the browser XSS flag\nwindow.__blitz_xss__ and the proof of concept marker zzblitz. The run_engagement call sends the user agent, the open\nredirect, SSRF and CRLF markers by default. All strings are in the Blitz Strike code at 9d7a6ecb.\n",
+  "query": "'Log Source' = 'SOC Web Application Logs' and (( (('User Agent' like '*blitzstrike*' or 'User Agent' like '*BlitzStrike*')) or ('User Agent' = 'Mozilla/5.0 (recon-agent)') or (('Query String' like '*evil-blitz.example.com*' or 'Query String' like '*blitzstrike-ssrf-canary*' or 'Query String' like '*X-BlitzStrike*' or 'Query String' like '*bs-nonexistent-*' or 'Query String' like '*__blitz_xss__*' or 'Query String' like '*zzblitz*')) or ('HTTP Request Host' = 'bs-marker.example.com') ))",
+  "sigma_id": "83ba063b-98da-53ee-9f54-9c7e42f01b9d",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "blitzstrike",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Blitz Strike"
+  ]
+}

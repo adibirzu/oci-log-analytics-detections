@@ -1,0 +1,35 @@
+{
+  "title": "Decepticon Configuration, Telemetry ID or C2 Operator Config Written",
+  "description": "Detects the files Decepticon writes on the host that runs it: the install folder ~/.decepticon/ with its .env,\ndocker-compose.yml and telemetry/install_id, the Sliver operator config workspace/.sliver-configs/decepticon.cfg,\nand the sandbox tmux session logs under workspace/.sessions/.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.decepticon/*' or 'Target Filename' like '*\\\\.decepticon\\\\*') and ('Target Filename' like '*.env' or 'Target Filename' like '*docker-compose.yml' or 'Target Filename' like '*install_id' or 'Target Filename' like '*litellm.yaml' or 'Target Filename' like '*.version')) or (('Target Filename' like '*/.sliver-configs/decepticon.cfg' or 'Target Filename' like '*\\\\.sliver-configs\\\\decepticon.cfg')) or (('Target Filename' like '*/.decepticon/workspace/*' or 'Target Filename' like '*\\\\.decepticon\\\\workspace\\\\*') and ('Target Filename' like '*/plan/roe.json' or 'Target Filename' like '*/plan/opplan.json' or 'Target Filename' like '*\\\\plan\\\\roe.json' or 'Target Filename' like '*\\\\plan\\\\opplan.json' or 'Target Filename' like '*/timeline.jsonl' or 'Target Filename' like '*\\\\timeline.jsonl')) ))",
+  "sigma_id": "71e35d20-e85d-56e2-a3ba-bce5e6bd840c",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "decepticon",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests and research with Decepticon"
+  ]
+}

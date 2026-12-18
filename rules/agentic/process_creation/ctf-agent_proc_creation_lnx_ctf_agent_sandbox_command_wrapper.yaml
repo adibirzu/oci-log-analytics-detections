@@ -41,4 +41,5 @@ falsepositives:
 - Scripts that use the same timeout options around bash -c; check for many of them
   from one container
 level: low
+sigma_value_escapes: true
 version: 1

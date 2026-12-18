@@ -40,16 +40,20 @@ store only capability summaries and self-authored examples.
 
 ## ThreatDefence agentic-attack-detections (MIT)
 
-This MIT-licensed import is pending maintainer approval in PR review. It contains
-53 Sigma process-creation detections for Linux and Windows and their compiled OCI
-Log Analytics queries. The source revision is `4fe185e671b52d94acdb1007372f72862d1df5c3`.
+The expansion continues the approved MIT import from merged PR #28. It includes
+335 of 344 upstream Sigma rules and their compiled OCI Log Analytics queries.
+The eligibility report lists the nine exclusions. The source revision is
+`4fe185e671b52d94acdb1007372f72862d1df5c3`.
 [ThreatDefence upstream](https://github.com/ThreatDefence/agentic-attack-detections/tree/4fe185e671b52d94acdb1007372f72862d1df5c3) ·
 [Eligibility report](AGENTIC_ATTACK_DETECTIONS.md)
 
-1. **Generated JSON.** This item applies and is unmet. The compiled JSON
-   contains derived third-party detections. The importer persists the licensed
-   source YAML and generated queries as repository content, so their retention
-   under this policy also requires maintainer approval.
+Adi signed off on the MIT import on 2026-12-01 at 19:03 EET (Europe/Bucharest)
+in a GitHub review comment. [PR #28](https://github.com/adibirzu/oci-log-analytics-detections/pull/28)
+
+> Da, aprob PR #28 în review-ul GitHub (sign-off maintainer pe importul MIT).
+
+1. **Generated JSON.** The maintainer sign-off covers retention of the licensed
+   source YAML and its derived OCI queries under this policy.
 2. **Synthetic examples.** This item does not apply because the import adds
    detections and no examples.
 3. **License and source.** This item is met. Each YAML rule has an `author`

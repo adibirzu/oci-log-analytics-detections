@@ -1,0 +1,35 @@
+{
+  "title": "Process Started by an ARTEMIS Codex Sub-Agent",
+  "description": "Detects a command run by an ARTEMIS sub-agent: a process whose parent is the forked Codex CLI started with\n--wait-for-followup and --instance-id (supervisor/orchestration/instance_manager.py:77-86). Codex runs the shell\ncommands the model writes, normally as bash -lc <command>, so the children are the scanners, exploits and shells the\nmodel chose. Group by the --instance-id value to see one task.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Parent Command Line' like '*--wait-for-followup*' and 'Parent Command Line' like '*--instance-id*')))",
+  "sigma_id": "889646e6-85f5-5e2e-a702-6154ba536fc6",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artemis",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized research or test runs of ARTEMIS"
+  ]
+}

@@ -34,4 +34,5 @@ detection:
 falsepositives:
 - Unknown
 level: critical
+sigma_value_escapes: true
 version: 1

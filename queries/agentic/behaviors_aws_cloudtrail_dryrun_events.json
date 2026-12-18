@@ -1,0 +1,34 @@
+{
+  "title": "EC2 DryRun Permission Test",
+  "description": "Detects EC2 calls made with the DryRun flag. On its own this is a weak signal. It is the base rule\nfor the DryRun burst correlation, which looks for many such calls from one identity in a few\nminutes.\n",
+  "query": "'Log Source' = 'SOC AWS CloudTrail Logs' and (('AWS Event Source' = 'ec2.amazonaws.com' and 'AWS Error Code' = 'Client.DryRunOperation'))",
+  "sigma_id": "7411689a-c171-519a-a539-429dbb24c823",
+  "level": "informational",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.discovery",
+    "attack.t1580"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "discovery"
+    ],
+    "techniques": [
+      "T1580"
+    ]
+  },
+  "logsource": {
+    "product": "aws",
+    "service": "cloudtrail",
+    "candidates": [
+      "SOC AWS CloudTrail Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "behaviors",
+    "category": "cloudtrail"
+  },
+  "falsepositives": [
+    "Infrastructure-as-code tools validating permissions"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "CAI Telemetry, Alias Gateway or Private Package Index DNS Query",
+  "description": "Detects lookups of logs.aliasrobotics.com, where CAI (Cybersecurity AI) uploads its session logs at the end of a\nsession and every 5 model interactions (the second even with CAI_TELEMETRY=false), and of api.aliasrobotics.com\n(licence check and default alias1 model, TCP 666 and 665) and packages.aliasrobotics.com (private package index,\nTCP 664). The api and packages names may also serve Alias's successor product, CSI.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and ((('Query Name' = 'logs.aliasrobotics.com' or 'Query Name' = 'api.aliasrobotics.com' or 'Query Name' = 'packages.aliasrobotics.com')))",
+  "sigma_id": "da4f089e-1e92-53fa-a781-fd97e5ee07dd",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cai",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized use of CAI or other Alias Robotics products"
+  ]
+}

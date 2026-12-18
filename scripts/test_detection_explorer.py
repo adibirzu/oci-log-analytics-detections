@@ -46,7 +46,8 @@ def test_exact_query_parity_and_inventory(export):
     expected = {
         item["path"]: item
         for item in manifest["queries"]
-        if item["surface"] in {"base", "sentinel", "apps"} or item["path"] in companion_paths
+        if (item["surface"] in {"base", "agentic", "sentinel", "apps"} or item["path"] in companion_paths)
+        and not item["path"].startswith("queries/agentic/dashboard/")
     }
     catalog = json.loads((export / "catalog.json").read_text())
     records = {item["id"]: item for item in catalog["rules"]}

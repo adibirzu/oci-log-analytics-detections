@@ -1,0 +1,42 @@
+{
+  "title": "Scanners Started With Cybermes MCP Argument Order",
+  "description": "Detects nmap, nuclei, httpx, katana and ffuf started with the exact argument lists that the Cybermes Go MCP server\n(cybermes-mcp, Zyrexnn/Cybermes at 149b9a66) builds for its cybermes_nmap_scan, cybermes_nuclei_scan,\ncybermes_http_probe, cybermes_recon_crawl and cybermes_fuzz_endpoints tools. The parent is cybermes-mcp. An operator\ntyping the same tools by hand rarely uses the same flags in the same order.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Parent Process Name' like '*/cybermes-mcp' or 'Parent Process Name' like '*\\\\cybermes-mcp.exe')) or ('Parent Process Name' like '*cybermes-mcp-v*') ) or (('Command Line' like '*-sT --open -T3 --max-rate *' and 'Command Line' like '* -oN - *')) or ('Command Line' like '* -silent -jsonl -timeout 10 -duc*') or ('Command Line' like '* -silent -status-code -title -tech-detect -json -timeout *') or ('Command Line' like '* -jc -silent -ct *') or (('Command Line' like '*/FUZZ -w *' and 'Command Line' like '* -timeout 5 -s -json*')))",
+  "sigma_id": "9cc640fd-512b-506a-ae60-87d3ff395ce4",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.t1595.003",
+    "attack.discovery",
+    "attack.t1046"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "discovery"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1595.003",
+      "T1046"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cybermes",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized security testers who run Cybermes",
+    "Scripts that happen to call these scanners with the same flags in the same order"
+  ]
+}

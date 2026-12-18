@@ -1,0 +1,39 @@
+{
+  "title": "Custom AI Agent (burp-ai-agent) Active Scanner Payload Markers in Web Logs",
+  "description": "Detects the fixed markers in the payload table of the Custom AI Agent Burp extension (six2dez/burp-ai-agent,\nformerly Burp AI Agent): XSS-BURP-AI-1337 and DOM-XSS-BURP-AI in its XSS payloads, burp-ai-test in its header and\nCRLF injection payloads, and the domains evil-burp-ai.com, evil-burp-ai-test.com and evil-burp-ai-cache.com in its\nOAuth redirect, host header and cache poisoning payloads (scanner/PayloadGenerator.kt at b1738c0e). Its requests\nleave through Burp, so they carry no user agent of their own.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('Query String' like '*XSS-BURP-AI*' or 'Query String' like '*burp-ai-test*' or 'Query String' like '*evil-burp-ai*')) or (('URI Path' like '*XSS-BURP-AI*' or 'URI Path' like '*evil-burp-ai*')) or (('Referrer' like '*XSS-BURP-AI*' or 'Referrer' like '*evil-burp-ai*')) ))",
+  "sigma_id": "09ef5599-3eed-5e0a-aaf8-2820d637992f",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "burp-ai-agent",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with the Custom AI Agent extension's active scanner"
+  ]
+}

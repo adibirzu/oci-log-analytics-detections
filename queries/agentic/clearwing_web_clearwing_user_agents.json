@@ -1,0 +1,35 @@
+{
+  "title": "Clearwing Probe User Agents in Web Server Logs",
+  "description": "Detects requests from Clearwing (Lazarus-AI-OSS/clearwing) reaching a web server: its Playwright browser\n(\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Clearwing/1.0\"), its JavaScript bundle analyzer\n(\"Mozilla/5.0 Clearwing/1.0\") and its attack-surface liveness probe (\"clearwing-asm/0.5\n(+https://github.com/Lazarus-AI/clearwing)\"). All three are hard-coded.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like '*Clearwing/1.0*') or ('User Agent' like 'clearwing-asm/*') ))",
+  "sigma_id": "8a3cdc8d-b2f4-5906-a2e7-c72f2295ffd6",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "clearwing",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Clearwing"
+  ]
+}

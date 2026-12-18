@@ -1,0 +1,41 @@
+{
+  "title": "OpenHack Scanner or Pentest Agent Command Line",
+  "description": "Detects the OpenHack command line (openhackai/OpenHack). v2 is a source-code scanner shipped as one executable,\nusually ~/.local/bin/openhack, that starts its dashboard as a detached copy of itself with\n\"dashboard --port <port> --home <folder> --no-open\". v0.x (the PyPI package openhack, 0.2.4) is a terminal pentest\nagent with the subcommands hack, plan, agent and scan that runs nmap, sqlmap, nuclei and shell commands and makes\ntargets call back to oob.openhack.com.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '* dashboard --port *' and 'Command Line' like '* --home *' and 'Command Line' like '* --no-open*')) or ( ( (('Process Name' like '*/openhack' or 'Process Name' like '*\\\\openhack.exe')) or (('Command Line' like '*/bin/openhack *' or 'Command Line' like '*\\\\Scripts\\\\openhack.exe *' or 'Command Line' like '* -m openhack *' or 'Command Line' like '*src/cli/index.ts *')) ) and (('Command Line' like '* scan*' or 'Command Line' like '* hack *' or 'Command Line' like '* plan *' or 'Command Line' like '* resume *' or 'Command Line' like '* dashboard*' or 'Command Line' like '*--claude-code*' or 'Command Line' like '*--codex*' or 'Command Line' like '*--anthropic*' or 'Command Line' like '*--openai*')) ))",
+  "sigma_id": "391fd2eb-7a02-5ea7-8763-abe0399722aa",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "openhack",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Developers and security teams scanning their own code with OpenHack v2",
+    "Authorized tests with the OpenHack v0.x agent",
+    "Another program named openhack"
+  ]
+}

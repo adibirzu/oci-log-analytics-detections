@@ -1,0 +1,39 @@
+{
+  "title": "RAPTOR Launcher, Pipelines or Helper Scripts",
+  "description": "Detects RAPTOR (gadievron/raptor) running on a host: the Claude Code session its launcher bin/raptor starts\n(claude --plugin-dir <raptor>/plugins/coverage -n RAPTOR /raptor), the Python supervisors the launcher runs first,\nthe libexec/raptor-* helper scripts its Claude Code hooks and slash commands call, and its pipelines\n(raptor.py agentic, raptor.py web --url, raptor_agentic.py, packages/web/scanner.py and the rest).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*plugins/coverage*' and 'Command Line' like '*-n RAPTOR*')) or (('Command Line' like '*/core/security/scratch_supervisor.py*' or 'Command Line' like '*/core/startup/install_guard.py*' or 'Command Line' like '*/core/security/launch_scratch.py*' or 'Command Line' like '*--_scratch-session-stage*')) or ('Command Line' like '*libexec/raptor-*') or (('Command Line' like '*raptor.py agentic*' or 'Command Line' like '*raptor.py web --url*' or 'Command Line' like '*raptor.py scan --repo*' or 'Command Line' like '*raptor.py codeql --repo*' or 'Command Line' like '*raptor.py fuzz --binary*' or 'Command Line' like '*raptor_agentic.py*' or 'Command Line' like '*raptor_fuzzing.py*' or 'Command Line' like '*raptor_codeql.py*' or 'Command Line' like '*packages/web/scanner.py*' or 'Command Line' like '*packages/llm_analysis/agent.py*')) ))",
+  "sigma_id": "8535eed2-ab36-53b4-81f4-e9ce41a586c4",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "raptor",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized security research and code review with RAPTOR"
+  ]
+}

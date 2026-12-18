@@ -1,0 +1,40 @@
+{
+  "title": "Cybermes Files Written",
+  "description": "Detects files that Cybermes, a Hermes Agent based AI pentest framework (Zyrexnn/Cybermes at 149b9a66), writes: the\nnpm launcher's cache of the cybermes-mcp binary and its settings in ~/.cybermes/, Cybermes' auto-loaded skill\nautonomous-godmode-hunter copied into the Hermes home (.hermes/skills/), the raw tool output the MCP server keeps\nunder recon/<target_slug>/ (katana.txt, nuclei_output.txt), and the per-target report folder layout\nreports/<target_slug>/evidence/recon_notes.md and REPORT_<target_slug>.pdf.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and ((('Target Filename' like '*/.cybermes/bin/cybermes-mcp-v*' or 'Target Filename' like '*\\\\.cybermes\\\\bin\\\\cybermes-mcp-v*' or 'Target Filename' like '*/.cybermes/update_check.json*' or 'Target Filename' like '*\\\\.cybermes\\\\update_check.json*')) or (('Target Filename' like '*/.hermes/skills/autonomous-godmode-hunter/*' or 'Target Filename' like '*\\\\.hermes\\\\skills\\\\autonomous-godmode-hunter\\\\*')) or ( ('Target Filename' like '*/recon/*') and (('Target Filename' like '*/katana.txt' or 'Target Filename' like '*/nuclei_output.txt')) ) or ( ('Target Filename' like '*/reports/*') and ((('Target Filename' like '*/evidence/recon_notes.md') or ('Target Filename' like '*/REPORT_*' and 'Target Filename' like '*.pdf'))) ))",
+  "sigma_id": "54fb9bfe-a516-576d-9c82-2eb555f46f42",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.collection",
+    "attack.t1005"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "collection"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1005"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cybermes",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized security testers who run Cybermes",
+    "Other tools that keep katana or nuclei output in a recon/ folder"
+  ]
+}

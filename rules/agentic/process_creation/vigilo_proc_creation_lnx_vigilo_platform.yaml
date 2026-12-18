@@ -47,4 +47,5 @@ detection:
 falsepositives:
 - Security teams running Vigilo
 level: low
+sigma_value_escapes: true
 version: 1

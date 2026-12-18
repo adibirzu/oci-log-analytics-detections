@@ -1,0 +1,5010 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-12-01T16:34:20.022635+00:00",
+  "summary": {
+    "total_fields": 88,
+    "parser_count": 9,
+    "source_count": 9,
+    "reserved_mapping_violations": 0,
+    "fields_with_query_usage": 27
+  },
+  "approved_builtins": [
+    "Channel",
+    "Client IP",
+    "Compartment Name",
+    "Compartment OCID",
+    "Count",
+    "Entity",
+    "Event ID",
+    "Event Name",
+    "Event Type",
+    "Image",
+    "Log Source",
+    "Original Log Content",
+    "Principal ID",
+    "Principal Name",
+    "Provider",
+    "Resource Name",
+    "Response Code",
+    "Severity",
+    "Status",
+    "Time",
+    "Type",
+    "User",
+    "User Name",
+    "msg",
+    "time"
+  ],
+  "reserved_for_custom_parsers": {
+    "Original Log Content": "mbody",
+    "mbody": "mbody"
+  },
+  "source_candidate_groups": {
+    "oci_audit": [
+      "OCI Audit Logs"
+    ],
+    "wazuh_alerts": [
+      "SOC Wazuh Alerts"
+    ],
+    "wazuh_vulnerabilities": [
+      "SOC Wazuh Vulnerabilities"
+    ],
+    "wazuh_inventory": [
+      "SOC Wazuh Inventory"
+    ],
+    "wazuh_sca": [
+      "SOC Wazuh SCA"
+    ],
+    "cloud_guard": [
+      "SOC Cloud Guard Logs",
+      "OCI Cloud Guard Problems",
+      "OCI Cloud Guard Logs"
+    ],
+    "cloud_guard_instance_security": [
+      "SOC Cloud Guard Instance Security Logs",
+      "OCI Cloud Guard Instance Security Logs",
+      "SOC OSQuery Result Logs"
+    ],
+    "osquery_results": [
+      "SOC OSQuery Result Logs",
+      "SOC Cloud Guard Instance Security Logs"
+    ],
+    "linux_syslog": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs",
+      "Linux Syslog Logs",
+      "Linux Audit Logs"
+    ],
+    "windows_sysmon": [
+      "SOC Windows Sysmon Logs",
+      "Windows Sysmon Events",
+      "Windows Sysmon Operational Logs"
+    ],
+    "windows_event_security": [
+      "Windows Event Security Logs",
+      "Windows Security Events"
+    ],
+    "windows_event_system": [
+      "Windows Event System Logs"
+    ],
+    "windows_powershell_operational": [
+      "Windows PowerShell Operational Logs"
+    ],
+    "windows_defender_operational": [
+      "Windows Defender Operational Logs"
+    ],
+    "linux_secure": [
+      "SOC Linux Syslog Logs",
+      "Linux Secure Logs"
+    ],
+    "sysmon_operational": [
+      "Windows Sysmon Operational Logs",
+      "SOC Windows Sysmon Logs",
+      "Windows Sysmon Events"
+    ],
+    "sysmon_network": [
+      "SOC Sysmon Network Logs",
+      "Windows Sysmon Operational Logs",
+      "Windows Sysmon Events"
+    ],
+    "waf_security": [
+      "SOC WAF Security Logs",
+      "OCI WAF Logs"
+    ],
+    "lb_access": [
+      "SOC Load Balancer Access Logs",
+      "OCI Load Balancer Access Logs"
+    ],
+    "webapp_security": [
+      "SOC Web Application Logs"
+    ],
+    "application_logs": [
+      "SOC Application Logs"
+    ],
+    "genai_gateway": [
+      "SOC GenAI Gateway Logs"
+    ],
+    "azure_log_analytics_custom": [
+      "Azure Log Analytics Custom Logs",
+      "SOC Application Logs"
+    ],
+    "vcn_flow": [
+      "SOC VCN Flow Logs",
+      "OCI VCN Flow Logs",
+      "VCN Flow Logs"
+    ],
+    "network_firewall": [
+      "SOC Network Firewall Logs",
+      "OCI Network Firewall Logs",
+      "Network Firewall Logs"
+    ],
+    "multicloud_health": [
+      "SOC Multicloud Health Logs"
+    ]
+  },
+  "parsers": [
+    {
+      "parser_name": "socWindowsSysmonJsonParser",
+      "parser_display": "SOC Windows Sysmon JSON Parser",
+      "source_internal": "socWindowsSysmonSource",
+      "source_display": "SOC Windows Sysmon Logs",
+      "field_count": 45
+    },
+    {
+      "parser_name": "socLinuxSyslogJsonParser",
+      "parser_display": "SOC Linux Syslog JSON Parser",
+      "source_internal": "socLinuxSyslogSource",
+      "source_display": "SOC Linux Syslog Logs",
+      "field_count": 19
+    },
+    {
+      "parser_name": "socWebAppJsonParser",
+      "parser_display": "SOC Web Application JSON Parser",
+      "source_internal": "socWebAppSource",
+      "source_display": "SOC Web Application Logs",
+      "field_count": 24
+    },
+    {
+      "parser_name": "socLbAccessJsonParser",
+      "parser_display": "SOC Load Balancer Access JSON Parser",
+      "source_internal": "socLbAccessSource",
+      "source_display": "SOC Load Balancer Access Logs",
+      "field_count": 24
+    },
+    {
+      "parser_name": "socProxySourceJsonParser",
+      "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+      "source_internal": "socProxySource",
+      "source_display": "SOC Proxy Logs",
+      "field_count": 17
+    },
+    {
+      "parser_name": "socAzureActivitySourceJsonParser",
+      "parser_display": "agentic-Azure Activity Logs JSON Parser",
+      "source_internal": "socAzureActivitySource",
+      "source_display": "Azure Activity Logs",
+      "field_count": 4
+    },
+    {
+      "parser_name": "socAzureEntraAuditSourceJsonParser",
+      "parser_display": "agentic-Azure Entra ID Audit Logs JSON Parser",
+      "source_internal": "socAzureEntraAuditSource",
+      "source_display": "Azure Entra ID Audit Logs",
+      "field_count": 4
+    },
+    {
+      "parser_name": "socAzureEntraSignInSourceJsonParser",
+      "parser_display": "agentic-Azure Entra ID Sign-in Logs JSON Parser",
+      "source_internal": "socAzureEntraSignInSource",
+      "source_display": "Azure Entra ID Sign-in Logs",
+      "field_count": 5
+    },
+    {
+      "parser_name": "socAwsCloudTrailSourceJsonParser",
+      "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+      "source_internal": "socAwsCloudTrailSource",
+      "source_display": "SOC AWS CloudTrail Logs",
+      "field_count": 9
+    }
+  ],
+  "sources": [
+    {
+      "source_internal": "socWindowsSysmonSource",
+      "source_display": "SOC Windows Sysmon Logs",
+      "parser_name": "socWindowsSysmonJsonParser",
+      "candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ]
+    },
+    {
+      "source_internal": "socLinuxSyslogSource",
+      "source_display": "SOC Linux Syslog Logs",
+      "parser_name": "socLinuxSyslogJsonParser",
+      "candidate_groups": [
+        "linux_secure",
+        "linux_syslog"
+      ]
+    },
+    {
+      "source_internal": "socWebAppSource",
+      "source_display": "SOC Web Application Logs",
+      "parser_name": "socWebAppJsonParser",
+      "candidate_groups": [
+        "webapp_security"
+      ]
+    },
+    {
+      "source_internal": "socLbAccessSource",
+      "source_display": "SOC Load Balancer Access Logs",
+      "parser_name": "socLbAccessJsonParser",
+      "candidate_groups": [
+        "lb_access"
+      ]
+    },
+    {
+      "source_internal": "socProxySource",
+      "source_display": "SOC Proxy Logs",
+      "parser_name": "socProxySourceJsonParser",
+      "candidate_groups": []
+    },
+    {
+      "source_internal": "socAzureActivitySource",
+      "source_display": "Azure Activity Logs",
+      "parser_name": "socAzureActivitySourceJsonParser",
+      "candidate_groups": []
+    },
+    {
+      "source_internal": "socAzureEntraAuditSource",
+      "source_display": "Azure Entra ID Audit Logs",
+      "parser_name": "socAzureEntraAuditSourceJsonParser",
+      "candidate_groups": []
+    },
+    {
+      "source_internal": "socAzureEntraSignInSource",
+      "source_display": "Azure Entra ID Sign-in Logs",
+      "parser_name": "socAzureEntraSignInSourceJsonParser",
+      "candidate_groups": []
+    },
+    {
+      "source_internal": "socAwsCloudTrailSource",
+      "source_display": "SOC AWS CloudTrail Logs",
+      "parser_name": "socAwsCloudTrailSourceJsonParser",
+      "candidate_groups": []
+    }
+  ],
+  "fields": [
+    {
+      "display_name": "Account Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.User"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 42,
+          "raw_json_path": "$.User"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "CORP\\admin"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl",
+        "windows_event_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Action",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Action"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 37,
+          "raw_json_path": "$.Action"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Detected"
+      ],
+      "contract_datasets": [
+        "network_firewall.jsonl",
+        "windows_defender_operational.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Application Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.appName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 15,
+          "raw_json_path": "$.appName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "seven-kingdoms-portal"
+      ],
+      "contract_datasets": [
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Attack Payload",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.attackPayload"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 11,
+          "raw_json_path": "$.attackPayload"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "id=1"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Attack Type",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.attackType"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 10,
+          "raw_json_path": "$.attackType"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "IDOR"
+      ],
+      "contract_datasets": [
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Auth Method",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.AuthMethod"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 10,
+          "raw_json_path": "$.AuthMethod"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog"
+      ],
+      "example_values": [
+        "password"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "AWS Error Code",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.errorCode"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.errorCode"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "AccessDenied"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/behaviors_aws_cloudtrail_access_denied.json",
+        "agentic/behaviors_aws_cloudtrail_dryrun_events.json",
+        "agentic/dashboard/cloudtrail.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "AWS Error Message",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.errorMessage"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.errorMessage"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "Synthetic denial"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "AWS Event Source",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.eventSource"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.eventSource"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "control.example.org"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/behaviors_aws_cloudtrail_dryrun_events.json",
+        "agentic/dashboard/cloudtrail.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_aws_cloudtrail_filterlogevents_secret_search.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "AWS Filter Pattern",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestParameters.filterPattern"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 6,
+          "raw_json_path": "$.requestParameters.filterPattern"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "example"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/dashboard/cloudtrail.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_aws_cloudtrail_filterlogevents_secret_search.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Azure Audit Message",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.properties.message"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAzureEntraAuditSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Audit Logs JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.properties.message"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAzureEntraAuditSource",
+          "source_display": "Azure Entra ID Audit Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "Synthetic audit action"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/dashboard/auditlogs.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_azure_audit_app_credential_added.json",
+        "agentic/general_azure_audit_app_role_assignment_to_sp.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Azure Operation Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.operationName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAzureActivitySourceJsonParser",
+          "parser_display": "agentic-Azure Activity Logs JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.operationName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAzureActivitySource",
+          "source_display": "Azure Activity Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "Microsoft.Resources/example/read"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/behaviors_azure_activity_arm_validate.json",
+        "agentic/dashboard/activitylogs.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Azure Result Type",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.resultType"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAzureEntraSignInSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Sign-in Logs JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.resultType"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAzureEntraSignInSource",
+          "source_display": "Azure Entra ID Sign-in Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "0"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/signinlogs.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_azure_signin_failure.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Backend Address",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.backendAddress"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 11,
+          "raw_json_path": "$.backendAddress"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "<IP_ADDRESS>:9010"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Backend Status Code",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.backendStatusCode"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 10,
+          "raw_json_path": "$.backendStatusCode"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "401"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Bytes Received",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.bytesReceived"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 12,
+          "raw_json_path": "$.bytesReceived"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "1024"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Bytes Sent",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.bytesSent"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 13,
+          "raw_json_path": "$.bytesSent"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "256"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Channel",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Channel"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 24,
+          "raw_json_path": "$.Channel"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Microsoft-Windows-Sysmon/Operational"
+      ],
+      "contract_datasets": [
+        "windows_defender_operational.jsonl",
+        "windows_powershell_operational.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Client IP",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.clientAddress",
+        "$.c-ip"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 7,
+          "raw_json_path": "$.clientAddress"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 7,
+          "raw_json_path": "$.clientAddress"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 12,
+          "raw_json_path": "$.c-ip"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "<IP_ADDRESS>"
+      ],
+      "contract_datasets": [
+        "application_logs.jsonl",
+        "lb_access.jsonl",
+        "octo_apm_workshop_application_logs.jsonl",
+        "waf_security.jsonl",
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Command Line",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.CommandLine"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 7,
+          "raw_json_path": "$.CommandLine"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 12,
+          "raw_json_path": "$.CommandLine"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "powershell.exe -enc SQBFAFgA",
+        "/usr/sbin/sshd"
+      ],
+      "contract_datasets": [
+        "sysmon_operational.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/agent-zero_proc_creation_agent_zero_container_or_tunnel.json",
+        "agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_password_spray.json",
+        "agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_toolkit.json",
+        "agentic/apex_proc_creation_apex_agent_commands.json",
+        "agentic/apex_proc_creation_apex_cli.json",
+        "agentic/ares_proc_creation_lnx_ares_certipy_output_names.json",
+        "agentic/ares_proc_creation_lnx_ares_crack_sessions.json",
+        "agentic/ares_proc_creation_lnx_ares_kerberos_helpers.json",
+        "agentic/ares_proc_creation_lnx_ares_machine_account.json",
+        "agentic/ares_proc_creation_lnx_ares_services.json",
+        "agentic/ares_proc_creation_lnx_ares_shadow_credentials.json",
+        "agentic/ares_proc_creation_lnx_ares_tool_children.json",
+        "agentic/ares_proc_creation_win_ares_mssql_hive_dump.json",
+        "agentic/aria-x_proc_creation_aria_x_engine_or_sandbox.json",
+        "agentic/artemis_proc_creation_artemis_codex_subagent.json",
+        "agentic/artemis_proc_creation_artemis_slack_report.json",
+        "agentic/artemis_proc_creation_artemis_supervisor.json",
+        "agentic/artex_proc_creation_artex_artifact_names.json",
+        "agentic/artex_proc_creation_win_fake_edge_update_task.json",
+        "agentic/autopentester_proc_creation_lnx_autopentester_agent.json",
+        "agentic/autopt_proc_creation_autopt_agent.json",
+        "agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_child_tools.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_mcp_server.json",
+        "agentic/breachweave_proc_creation_breachweave_host_or_solver.json",
+        "agentic/breachweave_proc_creation_breachweave_nps_client_staging.json",
+        "agentic/burp-ai-agent_proc_creation_burp_ai_agent_mcp.json",
+        "agentic/cai_proc_creation_cai_cli_install_or_container.json",
+        "agentic/cain_proc_creation_cain_agent_cli.json",
+        "agentic/cain_proc_creation_cain_agent_pi_bridge.json",
+        "agentic/cairn_proc_creation_lnx_cairn_worker_command_line.json",
+        "agentic/chying-agent_proc_creation_chying_agent_host.json",
+        "agentic/chying-agent_proc_creation_lnx_chying_agent_python_exec.json",
+        "agentic/clearwing_proc_creation_clearwing_cli.json",
+        "agentic/cochise_proc_creation_cochise_launcher.json",
+        "agentic/cochise_proc_creation_lnx_cochise_osint_userlist.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_launcher.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_solver_docker_exec.json",
+        "agentic/ctf-agent_proc_creation_lnx_ctf_agent_sandbox_command_wrapper.json",
+        "agentic/cyber-autoagent_proc_creation_cyber_autoagent_agent.json",
+        "agentic/cyber-autoagent_proc_creation_cyber_autoagent_module_tools.json",
+        "agentic/cyber-harness_proc_creation_cyber_harness_agent.json",
+        "agentic/cybermes_proc_creation_cybermes_launcher_or_mcp.json",
+        "agentic/cybermes_proc_creation_cybermes_mcp_scanner_arguments.json",
+        "agentic/cyberstrikeai_proc_creation_cyberstrikeai_webshell_os_probe.json",
+        "agentic/cyberstrikeai_proc_creation_lnx_cyberstrikeai_persistence_or_curl_beacon.json",
+        "agentic/cyberstrikeai_proc_creation_win_cyberstrikeai_persistence.json",
+        "agentic/darkmoon_proc_creation_darkmoon_stack.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/deadend-cli_proc_creation_deadend_cli_rpc_server.json",
+        "agentic/decepticon_proc_creation_decepticon_install_or_stack.json",
+        "agentic/decepticon_proc_creation_lnx_decepticon_sandbox.json",
+        "agentic/general_proc_creation_win_remote_tasklist.json",
+        "agentic/ghostcrew-pentestagent_proc_creation_ghostcrew_pentestagent_cli_or_mcp_server.json",
+        "agentic/guardian_proc_creation_guardian_cli.json",
+        "agentic/guardian_proc_creation_guardian_tool_markers.json",
+        "agentic/h-pentest_proc_creation_lnx_h_pentest_scanners_and_sandbox.json",
+        "agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_cli.json",
+        "agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_tmux_shell_markers.json",
+        "agentic/hackingbuddygpt_proc_creation_lnx_hackingbuddygpt_lse_on_target.json",
+        "agentic/hacksynth_proc_creation_hacksynth_attackbox_setup.json",
+        "agentic/hacksynth_proc_creation_hacksynth_launcher.json",
+        "agentic/hermes_proc_creation_hermes_yolo_or_godmode.json",
+        "agentic/hermes_proc_creation_lnx_carbonato_docker_host_escape.json",
+        "agentic/hexstrike-redteam_proc_creation_lnx_hexstrike_redteam_boaz_payload_build.json",
+        "agentic/hexstrike_proc_creation_lnx_hexstrike_server_or_mcp_client.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_action_commands.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_c2_server.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_implant_start.json",
+        "agentic/kaligpt_proc_creation_kaligpt_agent.json",
+        "agentic/kaligpt_proc_creation_kaligpt_web_launcher.json",
+        "agentic/lazyown_proc_creation_lazyown_beacon_quickstart_one_liner.json",
+        "agentic/lazyown_proc_creation_lnx_lazyown_c2_or_mcp.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_child.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_msf_resource.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_start.json",
+        "agentic/mitsu_proc_creation_mitsu_model_cli.json",
+        "agentic/mitsu_proc_creation_mitsu_searxng_container.json",
+        "agentic/mitsu_proc_creation_mitsu_shell_tool.json",
+        "agentic/nebula_proc_creation_lnx_nebula_agent_containers.json",
+        "agentic/nebula_proc_creation_lnx_nebula_core.json",
+        "agentic/neurosploit_proc_creation_lnx_neurosploit_beacon_persistence.json",
+        "agentic/neurosploit_proc_creation_neurosploit_harness.json",
+        "agentic/neurosploit_proc_creation_win_neurosploit_nsupdate_persistence.json",
+        "agentic/numasec_proc_creation_numasec_cli.json",
+        "agentic/numasec_proc_creation_numasec_server_all_interfaces.json",
+        "agentic/nyxstrike_proc_creation_lnx_nyxstrike_server_or_mcp_client.json",
+        "agentic/openhack_proc_creation_openhack_cli.json",
+        "agentic/openhack_proc_creation_openhack_scanner_arguments.json",
+        "agentic/openhack_proc_creation_openhack_subscription_cli_children.json",
+        "agentic/pentagi_proc_creation_lnx_pentagi_agent_command_wrapper.json",
+        "agentic/pentest-agent-suite_proc_creation_pentest_agent_suite_tools_and_hooks.json",
+        "agentic/pentest-ai_proc_creation_pentest_ai_cli.json",
+        "agentic/pentest-copilot_proc_creation_lnx_pentest_copilot_agent.json",
+        "agentic/pentest-harness_proc_creation_pentest_harness_launch_or_sandboxed_shell.json",
+        "agentic/pentestagent_proc_creation_lnx_pentestagent_paper_agents.json",
+        "agentic/pentestcode_proc_creation_lnx_pentestcode_pivot_staging.json",
+        "agentic/pentestcode_proc_creation_pentestcode_agent.json",
+        "agentic/pentestcode_proc_creation_win_pentestcode_os_hook_commands.json",
+        "agentic/pentesterflow_proc_creation_pentesterflow_agent.json",
+        "agentic/pentestgpt_proc_creation_pentestgpt_cli.json",
+        "agentic/pentestgpt_proc_creation_pentestgpt_model_cli_prompt.json",
+        "agentic/pentestswarm_proc_creation_pentestswarm_cli.json",
+        "agentic/raptor_proc_creation_raptor_launcher_and_helpers.json",
+        "agentic/redai_proc_creation_redai_workbench.json",
+        "agentic/redamon_proc_creation_redamon_stack_or_tunnel.json",
+        "agentic/sage-mythic_proc_creation_lnx_sage_mythic_container.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_encoded_marker_script.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_proof_commands.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_remote_exec_task.json",
+        "agentic/sapper-v2_proc_creation_lnx_sapper_v2_agents.json",
+        "agentic/shannon_proc_creation_shannon_cli_or_worker.json",
+        "agentic/shannon_proc_creation_shannon_php2shell_probe.json",
+        "agentic/strix_proc_creation_strix_cli_or_sandbox.json",
+        "agentic/vigilo_proc_creation_lnx_vigilo_platform.json",
+        "agentic/virga_proc_creation_virga_beacon_build.json",
+        "agentic/virga_proc_creation_virga_c2_server_or_cli.json",
+        "agentic/vulnbot_proc_creation_lnx_vulnbot_kali_shell_setup.json",
+        "agentic/vulnbot_proc_creation_vulnbot_cli.json",
+        "agentic/xalgorix_proc_creation_lnx_xalgorix_agent.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_cli_or_console.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_live_target_test.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_verify_container.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Company",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Company"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 19,
+          "raw_json_path": "$.Company"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Microsoft Corporation"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Content Type",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.contentType"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 19,
+          "raw_json_path": "$.contentType"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 18,
+          "raw_json_path": "$.contentType"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "application/json",
+        "application/x-www-form-urlencoded"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Current Directory",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.CurrentDirectory"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 8,
+          "raw_json_path": "$.CurrentDirectory"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 16,
+          "raw_json_path": "$.CurrentDirectory"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "C:\\Windows\\System32\\",
+        "/srv/example"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/kaligpt_proc_creation_kaligpt_agent.json",
+        "agentic/kaligpt_proc_creation_kaligpt_tool_command.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_start.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Description",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Description",
+        "$.description"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 21,
+          "raw_json_path": "$.Description"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 24,
+          "raw_json_path": "$.description"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Windows PowerShell",
+        "Load balancer access request"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Destination Hostname",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.DestinationHostname"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 32,
+          "raw_json_path": "$.DestinationHostname"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Destination IP",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.DestinationIp",
+        "$.dst_ip"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 33,
+          "raw_json_path": "$.DestinationIp"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 13,
+          "raw_json_path": "$.dst_ip"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "<IP_ADDRESS>"
+      ],
+      "contract_datasets": [
+        "sysmon_network.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Destination Port",
+      "kind": "custom",
+      "type": "LONG",
+      "raw_json_paths": [
+        "$.DestinationPort"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 34,
+          "raw_json_path": "$.DestinationPort"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [
+        "sysmon_network.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "DNS Query",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.r-dns"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 9,
+          "raw_json_path": "$.r-dns"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "proxy.example.org"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Event ID",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.EventID"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.EventID"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        1
+      ],
+      "contract_datasets": [
+        "sysmon_network.jsonl",
+        "sysmon_operational.jsonl",
+        "windows_defender_operational.jsonl",
+        "windows_event_security.jsonl",
+        "windows_event_system.jsonl",
+        "windows_powershell_operational.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/agent-zero_proc_creation_agent_zero_container_or_tunnel.json",
+        "agentic/agentic-bug-hunter_dns_query_agentic_bug_hunter_oob_markers.json",
+        "agentic/agentic-bug-hunter_file_event_agentic_bug_hunter_files.json",
+        "agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_password_spray.json",
+        "agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_toolkit.json",
+        "agentic/apex_file_event_apex_files.json",
+        "agentic/apex_proc_creation_apex_agent_commands.json",
+        "agentic/apex_proc_creation_apex_cli.json",
+        "agentic/ares_proc_creation_win_ares_mssql_hive_dump.json",
+        "agentic/aria-x_file_event_aria_x_files.json",
+        "agentic/aria-x_proc_creation_aria_x_engine_or_sandbox.json",
+        "agentic/artemis_file_event_artemis_session_files.json",
+        "agentic/artemis_proc_creation_artemis_codex_subagent.json",
+        "agentic/artemis_proc_creation_artemis_slack_report.json",
+        "agentic/artemis_proc_creation_artemis_subagent_child.json",
+        "agentic/artemis_proc_creation_artemis_supervisor.json",
+        "agentic/artex_dns_query_artex_infrastructure.json",
+        "agentic/artex_dns_query_artex_toolkit_payload_hosts.json",
+        "agentic/artex_file_event_artex_jsp_webshell_names.json",
+        "agentic/artex_file_event_artex_probe_artifacts.json",
+        "agentic/artex_file_event_win_bloodalchemy_files.json",
+        "agentic/artex_proc_creation_artex_artifact_names.json",
+        "agentic/artex_proc_creation_win_fake_edge_update_task.json",
+        "agentic/autopt_file_event_autopt_results.json",
+        "agentic/autopt_proc_creation_autopt_agent.json",
+        "agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json",
+        "agentic/blitzstrike_file_event_blitzstrike_files.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_child_tools.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_mcp_server.json",
+        "agentic/breachweave_file_event_breachweave_files.json",
+        "agentic/breachweave_proc_creation_breachweave_host_or_solver.json",
+        "agentic/breachweave_proc_creation_breachweave_nps_client_staging.json",
+        "agentic/burp-ai-agent_dns_query_burp_ai_agent_test_domains.json",
+        "agentic/burp-ai-agent_file_event_burp_ai_agent_files.json",
+        "agentic/burp-ai-agent_proc_creation_burp_ai_agent_mcp.json",
+        "agentic/cai_dns_query_cai_alias_telemetry_or_gateway.json",
+        "agentic/cai_file_event_cai_session_logs_and_state.json",
+        "agentic/cai_proc_creation_cai_cli_install_or_container.json",
+        "agentic/cain_file_event_cain_agent_workspace.json",
+        "agentic/cain_proc_creation_cain_agent_cli.json",
+        "agentic/cain_proc_creation_cain_agent_pi_bridge.json",
+        "agentic/cairn_dns_query_cairn_campaign_skimmer_hosts.json",
+        "agentic/chying-agent_file_event_chying_agent_files.json",
+        "agentic/chying-agent_proc_creation_chying_agent_host.json",
+        "agentic/clearwing_file_event_clearwing_home_files.json",
+        "agentic/clearwing_proc_creation_clearwing_cli.json",
+        "agentic/cochise_file_event_cochise_run_log.json",
+        "agentic/cochise_proc_creation_cochise_launcher.json",
+        "agentic/ctf-agent_file_event_ctf_agent_files.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_launcher.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_solver_docker_exec.json",
+        "agentic/cyber-autoagent_dns_query_cyber_autoagent_dalfox_callback.json",
+        "agentic/cyber-autoagent_file_event_cyber_autoagent_emulation_marker.json",
+        "agentic/cyber-autoagent_file_event_cyber_autoagent_outputs.json",
+        "agentic/cyber-autoagent_proc_creation_cyber_autoagent_agent.json",
+        "agentic/cyber-autoagent_proc_creation_cyber_autoagent_module_tools.json",
+        "agentic/cyber-autoagent_registry_set_cyber_autoagent_emulation_marker.json",
+        "agentic/cyber-harness_file_event_cyber_harness_files.json",
+        "agentic/cyber-harness_proc_creation_cyber_harness_agent.json",
+        "agentic/cybermes_file_event_cybermes_files.json",
+        "agentic/cybermes_proc_creation_cybermes_launcher_or_mcp.json",
+        "agentic/cybermes_proc_creation_cybermes_mcp_scanner_arguments.json",
+        "agentic/cyberstrikeai_proc_creation_cyberstrikeai_webshell_os_probe.json",
+        "agentic/cyberstrikeai_proc_creation_win_cyberstrikeai_persistence.json",
+        "agentic/cyberstrikeai_registry_set_cyberstrikeai_run_key.json",
+        "agentic/darkmoon_proc_creation_darkmoon_stack.json",
+        "agentic/dashboard/dns_query.json",
+        "agentic/dashboard/file_event.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/registry_set.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/deadend-cli_dns_query_deadend_cli_trace_collector.json",
+        "agentic/deadend-cli_file_event_deadend_cli_state_files.json",
+        "agentic/deadend-cli_proc_creation_deadend_cli_rpc_server.json",
+        "agentic/decepticon_dns_query_decepticon_telemetry_or_install.json",
+        "agentic/decepticon_file_event_decepticon_files.json",
+        "agentic/decepticon_proc_creation_decepticon_install_or_stack.json",
+        "agentic/general_dns_query_callback_services_from_servers.json",
+        "agentic/general_dns_query_out_of_band_testing_domain.json",
+        "agentic/general_proc_creation_win_remote_tasklist.json",
+        "agentic/general_proc_creation_win_sqlserver_spawns_shell.json",
+        "agentic/general_proc_creation_win_svchost_unusual_location.json",
+        "agentic/general_proc_creation_win_system_binary_masquerade.json",
+        "agentic/general_proc_creation_win_web_service_spawns_shell.json",
+        "agentic/ghostcrew-pentestagent_file_event_ghostcrew_pentestagent_files.json",
+        "agentic/ghostcrew-pentestagent_proc_creation_ghostcrew_pentestagent_cli_or_mcp_server.json",
+        "agentic/guardian_file_event_guardian_files.json",
+        "agentic/guardian_proc_creation_guardian_cli.json",
+        "agentic/guardian_proc_creation_guardian_tool_markers.json",
+        "agentic/hackingbuddygpt_file_event_hackingbuddygpt_outputs.json",
+        "agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_cli.json",
+        "agentic/hacksynth_proc_creation_hacksynth_launcher.json",
+        "agentic/hermes_proc_creation_hermes_yolo_or_godmode.json",
+        "agentic/kaligpt_proc_creation_kaligpt_web_launcher.json",
+        "agentic/lazyown_dns_query_lazyown_dns_c2.json",
+        "agentic/lazyown_proc_creation_lazyown_beacon_quickstart_one_liner.json",
+        "agentic/mitsu_file_event_mitsu_files.json",
+        "agentic/mitsu_proc_creation_mitsu_armory_tool.json",
+        "agentic/mitsu_proc_creation_mitsu_model_cli.json",
+        "agentic/mitsu_proc_creation_mitsu_searxng_container.json",
+        "agentic/mitsu_proc_creation_mitsu_shell_tool.json",
+        "agentic/neurosploit_dns_query_neurosploit_oob_callback.json",
+        "agentic/neurosploit_file_event_neurosploit_files.json",
+        "agentic/neurosploit_proc_creation_neurosploit_harness.json",
+        "agentic/neurosploit_proc_creation_win_neurosploit_nsupdate_persistence.json",
+        "agentic/neurosploit_registry_set_neurosploit_nsupdate_run_key.json",
+        "agentic/numasec_file_event_numasec_files.json",
+        "agentic/numasec_proc_creation_numasec_cli.json",
+        "agentic/numasec_proc_creation_numasec_server_all_interfaces.json",
+        "agentic/openhack_dns_query_openhack_oob_collector.json",
+        "agentic/openhack_file_event_openhack_files.json",
+        "agentic/openhack_proc_creation_openhack_cli.json",
+        "agentic/openhack_proc_creation_openhack_scanner_arguments.json",
+        "agentic/openhack_proc_creation_openhack_subscription_cli_children.json",
+        "agentic/pentagi_dns_query_pentagi_update_service.json",
+        "agentic/pentest-agent-suite_dns_query_pentest_agent_suite_oob_placeholder.json",
+        "agentic/pentest-agent-suite_file_event_pentest_agent_suite_files.json",
+        "agentic/pentest-agent-suite_proc_creation_pentest_agent_suite_tools_and_hooks.json",
+        "agentic/pentest-ai_dns_query_pentest_ai_services.json",
+        "agentic/pentest-ai_file_event_pentest_ai_files.json",
+        "agentic/pentest-ai_proc_creation_pentest_ai_cli.json",
+        "agentic/pentest-harness_file_event_pentest_harness_home_files.json",
+        "agentic/pentest-harness_proc_creation_pentest_harness_launch_or_sandboxed_shell.json",
+        "agentic/pentestcode_file_event_pentestcode_files.json",
+        "agentic/pentestcode_proc_creation_pentestcode_agent.json",
+        "agentic/pentestcode_proc_creation_win_pentestcode_os_hook_commands.json",
+        "agentic/pentesterflow_file_event_pentesterflow_files.json",
+        "agentic/pentesterflow_proc_creation_pentesterflow_agent.json",
+        "agentic/pentestgpt_file_event_pentestgpt_run_files.json",
+        "agentic/pentestgpt_proc_creation_pentestgpt_cli.json",
+        "agentic/pentestgpt_proc_creation_pentestgpt_model_cli_prompt.json",
+        "agentic/pentestswarm_file_event_pentestswarm_authorization_record.json",
+        "agentic/pentestswarm_proc_creation_pentestswarm_cli.json",
+        "agentic/prompt-packs_file_event_claude_red_offensive_skills.json",
+        "agentic/prompt-packs_file_event_codex_redteam_mode_install.json",
+        "agentic/prompt-packs_file_event_pentest_ai_agents_subagents.json",
+        "agentic/prompt-packs_file_event_vibe_pentest_skill.json",
+        "agentic/raptor_file_event_raptor_files.json",
+        "agentic/raptor_proc_creation_raptor_launcher_and_helpers.json",
+        "agentic/redai_file_event_redai_run_files.json",
+        "agentic/redai_proc_creation_redai_workbench.json",
+        "agentic/redamon_dns_query_redamon_ownership_check.json",
+        "agentic/redamon_proc_creation_redamon_stack_or_tunnel.json",
+        "agentic/sage-mythic_file_event_win_sage_mythic_proof_files.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_encoded_marker_script.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_proof_commands.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_remote_exec_task.json",
+        "agentic/shannon_file_event_shannon_workspace_files.json",
+        "agentic/shannon_proc_creation_shannon_cli_or_worker.json",
+        "agentic/shannon_proc_creation_shannon_php2shell_probe.json",
+        "agentic/strix_dns_query_strix_telemetry.json",
+        "agentic/strix_proc_creation_strix_cli_or_sandbox.json",
+        "agentic/virga_file_event_virga_files.json",
+        "agentic/virga_proc_creation_virga_beacon_build.json",
+        "agentic/virga_proc_creation_virga_c2_server_or_cli.json",
+        "agentic/vulnbot_proc_creation_vulnbot_cli.json",
+        "agentic/zerosecurity_dns_query_zerosecurity_cloud.json",
+        "agentic/zerosecurity_file_event_zerosecurity_files.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_cli_or_console.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_live_target_test.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_verify_container.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Event Name",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.eventName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.eventName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "DescribeResources"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/dashboard/cloudtrail.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_aws_cloudtrail_filterlogevents_secret_search.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Event Type",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.EventType",
+        "$.eventType"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 40,
+          "raw_json_path": "$.EventType"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 13,
+          "raw_json_path": "$.EventType"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 23,
+          "raw_json_path": "$.eventType"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "ProcessCreate",
+        "process_creation",
+        "lb_access"
+      ],
+      "contract_datasets": [
+        "oci_audit.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/agent-zero_proc_creation_agent_zero_container_or_tunnel.json",
+        "agentic/agentic-bug-hunter_dns_query_agentic_bug_hunter_oob_markers.json",
+        "agentic/agentic-bug-hunter_file_event_agentic_bug_hunter_files.json",
+        "agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_password_spray.json",
+        "agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_toolkit.json",
+        "agentic/apex_file_event_apex_files.json",
+        "agentic/apex_proc_creation_apex_agent_commands.json",
+        "agentic/apex_proc_creation_apex_cli.json",
+        "agentic/ares_file_event_lnx_ares_files.json",
+        "agentic/ares_proc_creation_lnx_ares_certipy_output_names.json",
+        "agentic/ares_proc_creation_lnx_ares_crack_sessions.json",
+        "agentic/ares_proc_creation_lnx_ares_kerberos_helpers.json",
+        "agentic/ares_proc_creation_lnx_ares_machine_account.json",
+        "agentic/ares_proc_creation_lnx_ares_services.json",
+        "agentic/ares_proc_creation_lnx_ares_shadow_credentials.json",
+        "agentic/ares_proc_creation_lnx_ares_tool_children.json",
+        "agentic/aria-x_file_event_aria_x_files.json",
+        "agentic/aria-x_proc_creation_aria_x_engine_or_sandbox.json",
+        "agentic/artemis_file_event_artemis_session_files.json",
+        "agentic/artemis_proc_creation_artemis_codex_subagent.json",
+        "agentic/artemis_proc_creation_artemis_slack_report.json",
+        "agentic/artemis_proc_creation_artemis_subagent_child.json",
+        "agentic/artemis_proc_creation_artemis_supervisor.json",
+        "agentic/artex_dns_query_artex_infrastructure.json",
+        "agentic/artex_dns_query_artex_toolkit_payload_hosts.json",
+        "agentic/artex_file_event_artex_jsp_webshell_names.json",
+        "agentic/artex_file_event_artex_probe_artifacts.json",
+        "agentic/artex_proc_creation_artex_artifact_names.json",
+        "agentic/autopentester_file_event_lnx_autopentester_run_files.json",
+        "agentic/autopentester_proc_creation_lnx_autopentester_agent.json",
+        "agentic/autopt_file_event_autopt_results.json",
+        "agentic/autopt_proc_creation_autopt_agent.json",
+        "agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json",
+        "agentic/blitzstrike_file_event_blitzstrike_files.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_child_tools.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_mcp_server.json",
+        "agentic/breachweave_file_event_breachweave_files.json",
+        "agentic/breachweave_proc_creation_breachweave_host_or_solver.json",
+        "agentic/breachweave_proc_creation_breachweave_nps_client_staging.json",
+        "agentic/burp-ai-agent_dns_query_burp_ai_agent_test_domains.json",
+        "agentic/burp-ai-agent_file_event_burp_ai_agent_files.json",
+        "agentic/burp-ai-agent_proc_creation_burp_ai_agent_mcp.json",
+        "agentic/cai_dns_query_cai_alias_telemetry_or_gateway.json",
+        "agentic/cai_file_event_cai_session_logs_and_state.json",
+        "agentic/cai_file_event_lnx_cai_cops_systemd_unit.json",
+        "agentic/cai_proc_creation_cai_cli_install_or_container.json",
+        "agentic/cain_file_event_cain_agent_workspace.json",
+        "agentic/cain_proc_creation_cain_agent_cli.json",
+        "agentic/cain_proc_creation_cain_agent_pi_bridge.json",
+        "agentic/cairn_dns_query_cairn_campaign_skimmer_hosts.json",
+        "agentic/cairn_file_event_lnx_cairn_artifacts.json",
+        "agentic/cairn_proc_creation_lnx_cairn_worker_command_line.json",
+        "agentic/chying-agent_file_event_chying_agent_files.json",
+        "agentic/chying-agent_proc_creation_chying_agent_host.json",
+        "agentic/chying-agent_proc_creation_lnx_chying_agent_python_exec.json",
+        "agentic/clearwing_file_event_clearwing_home_files.json",
+        "agentic/clearwing_proc_creation_clearwing_cli.json",
+        "agentic/cochise_file_event_cochise_run_log.json",
+        "agentic/cochise_proc_creation_cochise_launcher.json",
+        "agentic/cochise_proc_creation_lnx_cochise_osint_userlist.json",
+        "agentic/ctf-agent_file_event_ctf_agent_files.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_launcher.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_solver_docker_exec.json",
+        "agentic/ctf-agent_proc_creation_lnx_ctf_agent_sandbox_command_wrapper.json",
+        "agentic/cyber-autoagent_dns_query_cyber_autoagent_dalfox_callback.json",
+        "agentic/cyber-autoagent_file_event_cyber_autoagent_emulation_marker.json",
+        "agentic/cyber-autoagent_file_event_cyber_autoagent_outputs.json",
+        "agentic/cyber-autoagent_proc_creation_cyber_autoagent_agent.json",
+        "agentic/cyber-autoagent_proc_creation_cyber_autoagent_module_tools.json",
+        "agentic/cyber-harness_file_event_cyber_harness_files.json",
+        "agentic/cyber-harness_proc_creation_cyber_harness_agent.json",
+        "agentic/cybermes_file_event_cybermes_files.json",
+        "agentic/cybermes_proc_creation_cybermes_launcher_or_mcp.json",
+        "agentic/cybermes_proc_creation_cybermes_mcp_scanner_arguments.json",
+        "agentic/cyberstrikeai_proc_creation_cyberstrikeai_webshell_os_probe.json",
+        "agentic/cyberstrikeai_proc_creation_lnx_cyberstrikeai_persistence_or_curl_beacon.json",
+        "agentic/darkmoon_file_event_lnx_darkmoon_files.json",
+        "agentic/darkmoon_file_event_lnx_darkmoon_proof_file_on_target.json",
+        "agentic/darkmoon_proc_creation_darkmoon_stack.json",
+        "agentic/dashboard/dns_query.json",
+        "agentic/dashboard/file_event.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/deadend-cli_dns_query_deadend_cli_trace_collector.json",
+        "agentic/deadend-cli_file_event_deadend_cli_state_files.json",
+        "agentic/deadend-cli_proc_creation_deadend_cli_rpc_server.json",
+        "agentic/decepticon_dns_query_decepticon_telemetry_or_install.json",
+        "agentic/decepticon_file_event_decepticon_files.json",
+        "agentic/decepticon_proc_creation_decepticon_install_or_stack.json",
+        "agentic/decepticon_proc_creation_lnx_decepticon_sandbox.json",
+        "agentic/general_dns_query_callback_services_from_servers.json",
+        "agentic/general_dns_query_out_of_band_testing_domain.json",
+        "agentic/general_proc_creation_lnx_web_service_spawns_shell_or_downloader.json",
+        "agentic/ghostcrew-pentestagent_file_event_ghostcrew_pentestagent_files.json",
+        "agentic/ghostcrew-pentestagent_proc_creation_ghostcrew_pentestagent_cli_or_mcp_server.json",
+        "agentic/guardian_file_event_guardian_files.json",
+        "agentic/guardian_proc_creation_guardian_cli.json",
+        "agentic/guardian_proc_creation_guardian_tool_child.json",
+        "agentic/guardian_proc_creation_guardian_tool_markers.json",
+        "agentic/h-pentest_file_event_lnx_h_pentest_files.json",
+        "agentic/h-pentest_proc_creation_lnx_h_pentest_scanners_and_sandbox.json",
+        "agentic/hackingbuddygpt_file_event_hackingbuddygpt_outputs.json",
+        "agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_cli.json",
+        "agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_tmux_shell_markers.json",
+        "agentic/hackingbuddygpt_proc_creation_lnx_hackingbuddygpt_lse_on_target.json",
+        "agentic/hacksynth_proc_creation_hacksynth_attackbox_setup.json",
+        "agentic/hacksynth_proc_creation_hacksynth_command_wrapper.json",
+        "agentic/hacksynth_proc_creation_hacksynth_launcher.json",
+        "agentic/hermes_file_event_lnx_hermes_attack_files.json",
+        "agentic/hermes_proc_creation_hermes_yolo_or_godmode.json",
+        "agentic/hermes_proc_creation_lnx_carbonato_docker_host_escape.json",
+        "agentic/hexstrike-redteam_file_event_lnx_hexstrike_redteam_boaz_output.json",
+        "agentic/hexstrike-redteam_proc_creation_lnx_hexstrike_redteam_boaz_payload_build.json",
+        "agentic/hexstrike_proc_creation_lnx_hexstrike_server_or_mcp_client.json",
+        "agentic/incalmo_file_event_lnx_incalmo_files.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_action_commands.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_c2_server.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_implant_start.json",
+        "agentic/kaligpt_file_event_kaligpt_install.json",
+        "agentic/kaligpt_proc_creation_kaligpt_agent.json",
+        "agentic/kaligpt_proc_creation_kaligpt_tool_command.json",
+        "agentic/kaligpt_proc_creation_kaligpt_web_launcher.json",
+        "agentic/lazyown_dns_query_lazyown_dns_c2.json",
+        "agentic/lazyown_file_event_lnx_lazyown_c2_files.json",
+        "agentic/lazyown_proc_creation_lazyown_beacon_quickstart_one_liner.json",
+        "agentic/lazyown_proc_creation_lnx_lazyown_c2_or_mcp.json",
+        "agentic/mcp-kali-server_file_event_lnx_mcp_kali_server_files.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_child.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_msf_resource.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_start.json",
+        "agentic/mitsu_file_event_mitsu_files.json",
+        "agentic/mitsu_proc_creation_mitsu_armory_tool.json",
+        "agentic/mitsu_proc_creation_mitsu_model_cli.json",
+        "agentic/mitsu_proc_creation_mitsu_searxng_container.json",
+        "agentic/mitsu_proc_creation_mitsu_shell_tool.json",
+        "agentic/nebula_file_event_nebula_files.json",
+        "agentic/nebula_proc_creation_lnx_nebula_agent_containers.json",
+        "agentic/nebula_proc_creation_lnx_nebula_core.json",
+        "agentic/neurosploit_dns_query_neurosploit_oob_callback.json",
+        "agentic/neurosploit_file_event_neurosploit_files.json",
+        "agentic/neurosploit_proc_creation_lnx_neurosploit_beacon_persistence.json",
+        "agentic/neurosploit_proc_creation_neurosploit_harness.json",
+        "agentic/numasec_file_event_numasec_files.json",
+        "agentic/numasec_proc_creation_numasec_cli.json",
+        "agentic/numasec_proc_creation_numasec_server_all_interfaces.json",
+        "agentic/nyxstrike_file_event_lnx_nyxstrike_data.json",
+        "agentic/nyxstrike_proc_creation_lnx_nyxstrike_server_or_mcp_client.json",
+        "agentic/openhack_dns_query_openhack_oob_collector.json",
+        "agentic/openhack_file_event_openhack_files.json",
+        "agentic/openhack_proc_creation_openhack_cli.json",
+        "agentic/openhack_proc_creation_openhack_scanner_arguments.json",
+        "agentic/openhack_proc_creation_openhack_subscription_cli_children.json",
+        "agentic/pentagi_dns_query_pentagi_update_service.json",
+        "agentic/pentagi_proc_creation_lnx_pentagi_agent_command_wrapper.json",
+        "agentic/pentest-agent-suite_dns_query_pentest_agent_suite_oob_placeholder.json",
+        "agentic/pentest-agent-suite_file_event_pentest_agent_suite_files.json",
+        "agentic/pentest-agent-suite_proc_creation_pentest_agent_suite_tools_and_hooks.json",
+        "agentic/pentest-ai_dns_query_pentest_ai_services.json",
+        "agentic/pentest-ai_file_event_pentest_ai_files.json",
+        "agentic/pentest-ai_proc_creation_pentest_ai_cli.json",
+        "agentic/pentest-copilot_file_event_lnx_pentest_copilot_files.json",
+        "agentic/pentest-copilot_proc_creation_lnx_pentest_copilot_agent.json",
+        "agentic/pentest-harness_file_event_pentest_harness_home_files.json",
+        "agentic/pentest-harness_proc_creation_pentest_harness_launch_or_sandboxed_shell.json",
+        "agentic/pentestagent_file_event_lnx_pentestagent_paper_outputs.json",
+        "agentic/pentestagent_proc_creation_lnx_pentestagent_paper_agents.json",
+        "agentic/pentestcode_file_event_pentestcode_files.json",
+        "agentic/pentestcode_proc_creation_lnx_pentestcode_pivot_staging.json",
+        "agentic/pentestcode_proc_creation_pentestcode_agent.json",
+        "agentic/pentesterflow_file_event_pentesterflow_files.json",
+        "agentic/pentesterflow_proc_creation_pentesterflow_agent.json",
+        "agentic/pentestgpt_file_event_pentestgpt_run_files.json",
+        "agentic/pentestgpt_proc_creation_pentestgpt_cli.json",
+        "agentic/pentestgpt_proc_creation_pentestgpt_model_cli_prompt.json",
+        "agentic/pentestswarm_file_event_pentestswarm_authorization_record.json",
+        "agentic/pentestswarm_proc_creation_pentestswarm_cli.json",
+        "agentic/prompt-packs_file_event_claude_red_offensive_skills.json",
+        "agentic/prompt-packs_file_event_codex_redteam_mode_install.json",
+        "agentic/prompt-packs_file_event_pentest_ai_agents_subagents.json",
+        "agentic/prompt-packs_file_event_vibe_pentest_skill.json",
+        "agentic/raptor_file_event_raptor_files.json",
+        "agentic/raptor_proc_creation_raptor_launcher_and_helpers.json",
+        "agentic/redai_file_event_redai_run_files.json",
+        "agentic/redai_proc_creation_redai_workbench.json",
+        "agentic/redamon_dns_query_redamon_ownership_check.json",
+        "agentic/redamon_proc_creation_redamon_stack_or_tunnel.json",
+        "agentic/sage-mythic_file_event_lnx_sage_mythic_state.json",
+        "agentic/sage-mythic_proc_creation_lnx_sage_mythic_container.json",
+        "agentic/sapper-v2_file_event_lnx_sapper_v2_files.json",
+        "agentic/sapper-v2_proc_creation_lnx_sapper_v2_agents.json",
+        "agentic/shannon_file_event_shannon_workspace_files.json",
+        "agentic/shannon_proc_creation_shannon_cli_or_worker.json",
+        "agentic/shannon_proc_creation_shannon_php2shell_probe.json",
+        "agentic/strix_dns_query_strix_telemetry.json",
+        "agentic/strix_proc_creation_strix_cli_or_sandbox.json",
+        "agentic/vigilo_file_event_lnx_vigilo_files.json",
+        "agentic/vigilo_proc_creation_lnx_vigilo_platform.json",
+        "agentic/virga_file_event_virga_files.json",
+        "agentic/virga_proc_creation_virga_beacon_build.json",
+        "agentic/virga_proc_creation_virga_c2_server_or_cli.json",
+        "agentic/vulnbot_file_event_lnx_vulnbot_legal_notice.json",
+        "agentic/vulnbot_proc_creation_lnx_vulnbot_kali_shell_setup.json",
+        "agentic/vulnbot_proc_creation_vulnbot_cli.json",
+        "agentic/xalgorix_file_event_lnx_xalgorix_files.json",
+        "agentic/xalgorix_proc_creation_lnx_xalgorix_agent.json",
+        "agentic/zerosecurity_dns_query_zerosecurity_cloud.json",
+        "agentic/zerosecurity_file_event_zerosecurity_files.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_cli_or_console.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_live_target_test.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_verify_container.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Facility",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Facility"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 6,
+          "raw_json_path": "$.Facility"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog"
+      ],
+      "example_values": [
+        "auth"
+      ],
+      "contract_datasets": [
+        "linux_syslog.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Granted Access",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.GrantedAccess"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 30,
+          "raw_json_path": "$.GrantedAccess"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Hashes",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Hashes"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 13,
+          "raw_json_path": "$.Hashes"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "SHA1=E4A1...,MD5=11AA...,SHA256=2F9D..."
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Host Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Computer",
+        "$.Hostname",
+        "$.hostname"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 22,
+          "raw_json_path": "$.Computer"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.Hostname"
+        },
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 17,
+          "raw_json_path": "$.hostname"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 15,
+          "raw_json_path": "$.hostname"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 14,
+          "raw_json_path": "$.hostname"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        },
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "webapp_security",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "WS01.corp.local",
+        "web-prod-01",
+        "sevenkingdoms.example.com",
+        "gateway.example.org"
+      ],
+      "contract_datasets": [
+        "cloud_guard_instance_security.jsonl",
+        "linux_secure.jsonl",
+        "linux_syslog.jsonl",
+        "sysmon_network.jsonl",
+        "sysmon_operational.jsonl",
+        "windows_defender_operational.jsonl",
+        "windows_event_security.jsonl",
+        "windows_event_system.jsonl",
+        "windows_powershell_operational.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/dashboard/hosts.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Host Name (Server)",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Computer"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 35,
+          "raw_json_path": "$.Computer"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "WS01.corp.local"
+      ],
+      "contract_datasets": [
+        "sysmon_network.jsonl",
+        "sysmon_operational.jsonl",
+        "windows_defender_operational.jsonl",
+        "windows_event_security.jsonl",
+        "windows_event_system.jsonl",
+        "windows_powershell_operational.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "HTTP Cookie",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.cs-cookie"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 10,
+          "raw_json_path": "$.cs-cookie"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [],
+      "example_values": [
+        "demo=enabled"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "HTTP Method",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.httpMethod",
+        "$.cs-method"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.httpMethod"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.httpMethod"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 8,
+          "raw_json_path": "$.cs-method"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "POST",
+        "GET"
+      ],
+      "contract_datasets": [
+        "lb_access.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/behaviors_web_container_registry_agent_write_test.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/proxy.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json",
+        "agentic/incalmo_proxy_incalmo_c2_api.json",
+        "agentic/pentestswarm_web_pentestswarm_probe_markers.json",
+        "agentic/virga_proxy_virga_beacon_traffic.json",
+        "agentic/zerosecurity_web_zerosecurity_playbook_canaries.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "HTTP Request Host",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestHost",
+        "$.cs-host"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 22,
+          "raw_json_path": "$.requestHost"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 7,
+          "raw_json_path": "$.cs-host"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "proxy.example.org"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/apex_proxy_apex_pensar_services.json",
+        "agentic/behaviors_proxy_coding_agent_cli_model_api.json",
+        "agentic/blitzstrike_web_blitzstrike_scan_markers.json",
+        "agentic/burp-ai-agent_proxy_burp_ai_agent_test_domains.json",
+        "agentic/cai_proxy_cai_telemetry_upload_or_gateway.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/proxy.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json",
+        "agentic/deadend-cli_proxy_deadend_cli_downloads_and_telemetry.json",
+        "agentic/decepticon_proxy_decepticon_clients.json",
+        "agentic/kaligpt_proxy_kaligpt_install_and_web_launcher.json",
+        "agentic/lazyown_proxy_lazyown_beacon_or_operator_clients.json",
+        "agentic/neurosploit_proxy_neurosploit_oob_callback.json",
+        "agentic/numasec_web_numasec_probe_markers.json",
+        "agentic/openhack_proxy_openhack_oob_collector.json",
+        "agentic/openhack_proxy_openhack_vendor_hosts_and_user_agents.json",
+        "agentic/pentagi_proxy_pentagi_console_api.json",
+        "agentic/pentest-agent-suite_proxy_pentest_agent_suite_clients_and_markers.json",
+        "agentic/pentest-ai_proxy_pentest_ai_user_agents_and_services.json",
+        "agentic/pentest-harness_proxy_pentest_harness_model_console_or_telemetry.json",
+        "agentic/strix_proxy_strix_telemetry_or_viewer.json",
+        "agentic/zerosecurity_proxy_zerosecurity_client_traffic.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "HTTP Request Method",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.httpMethod"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 21,
+          "raw_json_path": "$.httpMethod"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "POST"
+      ],
+      "contract_datasets": [
+        "lb_access.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "HTTP Status Code",
+      "kind": "custom",
+      "type": "LONG",
+      "raw_json_paths": [
+        "$.statusCode"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 22,
+          "raw_json_path": "$.statusCode"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "401"
+      ],
+      "contract_datasets": [
+        "application_logs.jsonl",
+        "lb_access.jsonl",
+        "octo_apm_workshop_application_logs.jsonl",
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Integrity Level",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.IntegrityLevel"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 16,
+          "raw_json_path": "$.IntegrityLevel"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "High"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Listener Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.listenerName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 17,
+          "raw_json_path": "$.listenerName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "http-listener"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Load Balancer Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.lbName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 16,
+          "raw_json_path": "$.lbName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "seven-kingdoms-portal-lb"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Logon Guid",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.LogonGuid"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 15,
+          "raw_json_path": "$.LogonGuid"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "{12345678-1111-2222-3333-ABCDEF123456}"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Logon ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.LogonId"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 14,
+          "raw_json_path": "$.LogonId"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "0x3e7"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "msg",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.CommandLine",
+        "$.msg"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.CommandLine"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.msg"
+        },
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.msg"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.msg"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.msg"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        },
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "webapp_security",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "powershell.exe -enc SQBFAFgA",
+        "Failed password for admin from <IP_ADDRESS> port 54321 ssh2",
+        "IDOR: Unauthorized access to user profile id=1",
+        "POST /vulnerable/login 401 - Hydra/9.0",
+        "Synthetic proxy response"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl",
+        "linux_syslog.jsonl",
+        "sysmon_operational.jsonl",
+        "windows_defender_operational.jsonl",
+        "windows_event_security.jsonl",
+        "windows_event_system.jsonl",
+        "windows_powershell_operational.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Original File Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.OriginalFileName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 12,
+          "raw_json_path": "$.OriginalFileName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "powershell.exe"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_proc_creation_win_remote_tasklist.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "OWASP Category",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.owaspCategory"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 12,
+          "raw_json_path": "$.owaspCategory"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "A01:2021-Broken Access Control"
+      ],
+      "contract_datasets": [
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Parent Command Line",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ParentCommandLine"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 10,
+          "raw_json_path": "$.ParentCommandLine"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 15,
+          "raw_json_path": "$.ParentCommandLine"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "cmd.exe /c powershell.exe -enc SQBFAFgA",
+        "/usr/lib/systemd/systemd"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/aria-x_proc_creation_aria_x_engine_or_sandbox.json",
+        "agentic/artemis_proc_creation_artemis_subagent_child.json",
+        "agentic/autopentester_proc_creation_lnx_autopentester_agent.json",
+        "agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json",
+        "agentic/blitzstrike_proc_creation_blitzstrike_child_tools.json",
+        "agentic/cain_proc_creation_cain_agent_pi_bridge.json",
+        "agentic/ctf-agent_proc_creation_ctf_agent_launcher.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/guardian_proc_creation_guardian_tool_child.json",
+        "agentic/hexstrike-redteam_proc_creation_lnx_hexstrike_redteam_boaz_payload_build.json",
+        "agentic/hexstrike_proc_creation_lnx_hexstrike_server_or_mcp_client.json",
+        "agentic/kaligpt_proc_creation_kaligpt_tool_command.json",
+        "agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_child.json",
+        "agentic/mitsu_proc_creation_mitsu_armory_tool.json",
+        "agentic/mitsu_proc_creation_mitsu_shell_tool.json",
+        "agentic/nyxstrike_proc_creation_lnx_nyxstrike_server_or_mcp_client.json",
+        "agentic/openhack_proc_creation_openhack_scanner_arguments.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_remote_exec_task.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Parent Process Guid",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ParentProcessGuid"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 18,
+          "raw_json_path": "$.ParentProcessGuid"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "{FFEEDDCC-AAAA-BBBB-CCCC-DDDDEEEEFFFF}"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Parent Process ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ParentProcessId"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 11,
+          "raw_json_path": "$.ParentProcessId"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        1024
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Parent Process Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ParentImage"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 9,
+          "raw_json_path": "$.ParentImage"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 14,
+          "raw_json_path": "$.ParentImage"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "C:\\Windows\\System32\\cmd.exe",
+        "/usr/lib/systemd/systemd"
+      ],
+      "contract_datasets": [
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/ares_proc_creation_lnx_ares_tool_children.json",
+        "agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json",
+        "agentic/cybermes_proc_creation_cybermes_mcp_scanner_arguments.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_proc_creation_lnx_web_service_spawns_shell_or_downloader.json",
+        "agentic/general_proc_creation_win_sqlserver_spawns_shell.json",
+        "agentic/general_proc_creation_win_web_service_spawns_shell.json",
+        "agentic/hacksynth_proc_creation_hacksynth_command_wrapper.json",
+        "agentic/neurosploit_proc_creation_neurosploit_harness.json",
+        "agentic/pentestcode_proc_creation_pentestcode_agent.json",
+        "agentic/pentesterflow_proc_creation_pentesterflow_agent.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Pipe Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.PipeName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 31,
+          "raw_json_path": "$.PipeName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Process Guid",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ProcessGuid"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 17,
+          "raw_json_path": "$.ProcessGuid"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "{AABBCCDD-1111-2222-3333-444455556666}"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Process ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ProcessId",
+        "$.PID"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.ProcessId"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.PID"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        2048,
+        12345
+      ],
+      "contract_datasets": [
+        "linux_syslog.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Process Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Image",
+        "$.Process"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 6,
+          "raw_json_path": "$.Image"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.Process"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "C:\\Windows\\System32\\powershell.exe",
+        "sshd"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl",
+        "linux_syslog.jsonl",
+        "sysmon_network.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/artemis_proc_creation_artemis_slack_report.json",
+        "agentic/artex_proc_creation_win_fake_edge_update_task.json",
+        "agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json",
+        "agentic/cain_proc_creation_cain_agent_pi_bridge.json",
+        "agentic/cochise_file_event_cochise_run_log.json",
+        "agentic/cyber-harness_proc_creation_cyber_harness_agent.json",
+        "agentic/cybermes_proc_creation_cybermes_launcher_or_mcp.json",
+        "agentic/dashboard/file_event.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/process_creation.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/general_proc_creation_lnx_web_service_spawns_shell_or_downloader.json",
+        "agentic/general_proc_creation_win_remote_tasklist.json",
+        "agentic/general_proc_creation_win_sqlserver_spawns_shell.json",
+        "agentic/general_proc_creation_win_svchost_unusual_location.json",
+        "agentic/general_proc_creation_win_system_binary_masquerade.json",
+        "agentic/general_proc_creation_win_web_service_spawns_shell.json",
+        "agentic/guardian_proc_creation_guardian_tool_child.json",
+        "agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_tmux_shell_markers.json",
+        "agentic/hacksynth_proc_creation_hacksynth_command_wrapper.json",
+        "agentic/hermes_proc_creation_lnx_carbonato_docker_host_escape.json",
+        "agentic/incalmo_proc_creation_lnx_incalmo_implant_start.json",
+        "agentic/mitsu_proc_creation_mitsu_armory_tool.json",
+        "agentic/nebula_proc_creation_lnx_nebula_agent_containers.json",
+        "agentic/neurosploit_proc_creation_neurosploit_harness.json",
+        "agentic/numasec_proc_creation_numasec_cli.json",
+        "agentic/numasec_proc_creation_numasec_server_all_interfaces.json",
+        "agentic/openhack_proc_creation_openhack_cli.json",
+        "agentic/pentest-ai_proc_creation_pentest_ai_cli.json",
+        "agentic/pentest-harness_proc_creation_pentest_harness_launch_or_sandboxed_shell.json",
+        "agentic/pentestcode_proc_creation_pentestcode_agent.json",
+        "agentic/pentesterflow_proc_creation_pentesterflow_agent.json",
+        "agentic/pentestswarm_proc_creation_pentestswarm_cli.json",
+        "agentic/redai_proc_creation_redai_workbench.json",
+        "agentic/sage-mythic_proc_creation_win_sage_mythic_remote_exec_task.json",
+        "agentic/virga_proc_creation_virga_c2_server_or_cli.json",
+        "agentic/vulnbot_file_event_lnx_vulnbot_legal_notice.json",
+        "agentic/vulnbot_proc_creation_lnx_vulnbot_kali_shell_setup.json",
+        "agentic/xalgorix_proc_creation_lnx_xalgorix_agent.json",
+        "agentic/zerosecurity_proc_creation_zerosecurity_cli_or_console.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Product",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Product"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 20,
+          "raw_json_path": "$.Product"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Microsoft Windows Operating System"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Properties",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Properties"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 39,
+          "raw_json_path": "$.Properties"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Synthetic Sentinel properties"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Provider",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Provider"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 25,
+          "raw_json_path": "$.Provider"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Microsoft-Windows-Sysmon"
+      ],
+      "contract_datasets": [
+        "windows_defender_operational.jsonl",
+        "windows_powershell_operational.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Query Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.QueryName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 43,
+          "raw_json_path": "$.QueryName"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 18,
+          "raw_json_path": "$.QueryName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/artex_dns_query_artex_infrastructure.json",
+        "agentic/artex_dns_query_artex_toolkit_payload_hosts.json",
+        "agentic/burp-ai-agent_dns_query_burp_ai_agent_test_domains.json",
+        "agentic/cai_dns_query_cai_alias_telemetry_or_gateway.json",
+        "agentic/cairn_dns_query_cairn_campaign_skimmer_hosts.json",
+        "agentic/cyber-autoagent_dns_query_cyber_autoagent_dalfox_callback.json",
+        "agentic/dashboard/dns_query.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/deadend-cli_dns_query_deadend_cli_trace_collector.json",
+        "agentic/decepticon_dns_query_decepticon_telemetry_or_install.json",
+        "agentic/general_dns_query_callback_services_from_servers.json",
+        "agentic/general_dns_query_out_of_band_testing_domain.json",
+        "agentic/lazyown_dns_query_lazyown_dns_c2.json",
+        "agentic/neurosploit_dns_query_neurosploit_oob_callback.json",
+        "agentic/openhack_dns_query_openhack_oob_collector.json",
+        "agentic/pentagi_dns_query_pentagi_update_service.json",
+        "agentic/pentest-agent-suite_dns_query_pentest_agent_suite_oob_placeholder.json",
+        "agentic/pentest-ai_dns_query_pentest_ai_services.json",
+        "agentic/redamon_dns_query_redamon_ownership_check.json",
+        "agentic/strix_dns_query_strix_telemetry.json",
+        "agentic/zerosecurity_dns_query_zerosecurity_cloud.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Query Results",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.QueryResults"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 44,
+          "raw_json_path": "$.QueryResults"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 19,
+          "raw_json_path": "$.QueryResults"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Query String",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.queryString",
+        "$.c-uri-query"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 6,
+          "raw_json_path": "$.queryString"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 6,
+          "raw_json_path": "$.queryString"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.c-uri-query"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "",
+        "format=json"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/agentic-bug-hunter_web_agentic_bug_hunter_markers.json",
+        "agentic/artemis_web_artemis_prompt_payloads.json",
+        "agentic/artex_web_artex_probe_header.json",
+        "agentic/artex_web_oauth_callback_probe.json",
+        "agentic/blitzstrike_web_blitzstrike_scan_markers.json",
+        "agentic/burp-ai-agent_web_burp_ai_agent_payload_markers.json",
+        "agentic/cain_web_cain_agent_xss_marker.json",
+        "agentic/cyber-autoagent_web_cyber_autoagent_dalfox_callback.json",
+        "agentic/cyberstrikeai_web_cyberstrikeai_webshell_manager.json",
+        "agentic/darkmoon_web_darkmoon_probe_markers.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json",
+        "agentic/deadend-cli_web_deadend_cli_reflection_marker.json",
+        "agentic/general_web_jwt_alg_none_probe.json",
+        "agentic/hackingbuddygpt_web_hackingbuddygpt_api_discovery_values.json",
+        "agentic/hexstrike_web_hexstrike_user_agent_or_xss_probe.json",
+        "agentic/neurosploit_web_neurosploit_scan_markers.json",
+        "agentic/numasec_web_numasec_probe_markers.json",
+        "agentic/nyxstrike_web_nyxstrike_user_agents_or_probe_markers.json",
+        "agentic/openhack_web_openhack_oob_and_canary_markers.json",
+        "agentic/pentest-agent-suite_web_pentest_agent_suite_probe_markers.json",
+        "agentic/pentest-ai_web_pentest_ai_scan_markers.json",
+        "agentic/pentestagent_web_pentestagent_paper_success_marker.json",
+        "agentic/pentestcode_web_pentestcode_inject_probe_markers.json",
+        "agentic/pentestswarm_web_pentestswarm_probe_markers.json",
+        "agentic/raptor_web_raptor_scanner_markers.json",
+        "agentic/redamon_web_redamon_scanner_markers.json",
+        "agentic/vigilo_web_vigilo_assessment_markers.json",
+        "agentic/xalgorix_web_xalgorix_verifier_markers.json",
+        "agentic/zerosecurity_web_zerosecurity_playbook_canaries.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Referrer",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.referer",
+        "$.cs-referer"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 23,
+          "raw_json_path": "$.referer"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 19,
+          "raw_json_path": "$.referer"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 16,
+          "raw_json_path": "$.cs-referer"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "<URL>"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/burp-ai-agent_web_burp_ai_agent_payload_markers.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json",
+        "agentic/redamon_web_redamon_scanner_markers.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Registry Details",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Details"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 45,
+          "raw_json_path": "$.Details"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Request Body",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestBody"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 18,
+          "raw_json_path": "$.requestBody"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "{\"id\": 1, \"role\": \"admin\"}"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Request Headers",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestHeaders",
+        "$.cs-headers"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 24,
+          "raw_json_path": "$.requestHeaders"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 17,
+          "raw_json_path": "$.cs-headers"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "Accept: application/json"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/artex_web_artex_probe_header.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Request ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestId"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 16,
+          "raw_json_path": "$.requestId"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "req_789xyz"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Request Processing Time",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestProcessingTime"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 14,
+          "raw_json_path": "$.requestProcessingTime"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access"
+      ],
+      "example_values": [
+        "15"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Request URL",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.requestUrl",
+        "$.c-uri"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.requestUrl"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 4,
+          "raw_json_path": "$.requestUrl"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.c-uri"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "/vulnerable/api/users/1",
+        "/vulnerable/login",
+        "<URL>"
+      ],
+      "contract_datasets": [
+        "application_logs.jsonl",
+        "lb_access.jsonl",
+        "octo_apm_workshop_application_logs.jsonl",
+        "waf_security.jsonl",
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/apex_proxy_apex_pensar_services.json",
+        "agentic/aria-x_proxy_aria_x_user_agent_or_console_api.json",
+        "agentic/autopt_proxy_autopt_console_or_vulhub_fetch.json",
+        "agentic/blitzstrike_proxy_blitzstrike_ssrf_canary_or_user_agent.json",
+        "agentic/breachweave_proxy_breachweave_nps_and_console.json",
+        "agentic/burp-ai-agent_proxy_burp_ai_agent_test_domains.json",
+        "agentic/cai_proxy_cai_telemetry_upload_or_gateway.json",
+        "agentic/ctf-agent_proxy_ctf_agent_ctfd_client.json",
+        "agentic/cyber-autoagent_proxy_cyber_autoagent_langfuse.json",
+        "agentic/cyber-harness_proxy_cyber_harness_hub_or_release.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/proxy.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/deadend-cli_proxy_deadend_cli_downloads_and_telemetry.json",
+        "agentic/h-pentest_proxy_h_pentest_console_api_or_build.json",
+        "agentic/hacksynth_proxy_hacksynth_kali_headless_download.json",
+        "agentic/hexstrike-redteam_proxy_hexstrike_redteam_boaz_api.json",
+        "agentic/hexstrike_proxy_hexstrike_tool_api.json",
+        "agentic/incalmo_proxy_incalmo_c2_api.json",
+        "agentic/kaligpt_proxy_kaligpt_install_and_web_launcher.json",
+        "agentic/lazyown_proxy_lazyown_beacon_or_operator_clients.json",
+        "agentic/mcp-kali-server_proxy_mcp_kali_server_api.json",
+        "agentic/nebula_proxy_nebula_user_agents_and_core.json",
+        "agentic/numasec_proxy_numasec_user_agents_and_markers.json",
+        "agentic/nyxstrike_proxy_nyxstrike_update_check_or_server_api.json",
+        "agentic/openhack_proxy_openhack_vendor_hosts_and_user_agents.json",
+        "agentic/pentagi_proxy_pentagi_console_api.json",
+        "agentic/pentest-agent-suite_proxy_pentest_agent_suite_clients_and_markers.json",
+        "agentic/pentest-copilot_proxy_pentest_copilot_user_agent_or_console.json",
+        "agentic/pentest-harness_proxy_pentest_harness_model_console_or_telemetry.json",
+        "agentic/pentestcode_proxy_pentestcode_client.json",
+        "agentic/pentesterflow_proxy_pentesterflow_client.json",
+        "agentic/sage-mythic_proxy_sage_mythic_sharphound_fetch.json",
+        "agentic/sapper-v2_proxy_sapper_v2_board.json",
+        "agentic/strix_proxy_strix_telemetry_or_viewer.json",
+        "agentic/virga_proxy_virga_beacon_traffic.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Response Code",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.statusCode",
+        "$.sc-status"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 9,
+          "raw_json_path": "$.statusCode"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 9,
+          "raw_json_path": "$.statusCode"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 11,
+          "raw_json_path": "$.sc-status"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "200",
+        "401"
+      ],
+      "contract_datasets": [
+        "application_logs.jsonl",
+        "lb_access.jsonl",
+        "octo_apm_workshop_application_logs.jsonl",
+        "webapp_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Session ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.sessionId"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 14,
+          "raw_json_path": "$.sessionId"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "sess_abc123def456"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Session Type",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.SessionType"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 11,
+          "raw_json_path": "$.SessionType"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog"
+      ],
+      "example_values": [
+        "ssh"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Severity Level",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.Severity"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 7,
+          "raw_json_path": "$.Severity"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog"
+      ],
+      "example_values": [
+        "info"
+      ],
+      "contract_datasets": [
+        "linux_syslog.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Source IP",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.SourceIp",
+        "$.SourceIP",
+        "$.callerIpAddress",
+        "$.sourceIPAddress"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 36,
+          "raw_json_path": "$.SourceIp"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 9,
+          "raw_json_path": "$.SourceIP"
+        },
+        {
+          "parser_name": "socAzureActivitySourceJsonParser",
+          "parser_display": "agentic-Azure Activity Logs JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.callerIpAddress"
+        },
+        {
+          "parser_name": "socAzureEntraAuditSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Audit Logs JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.callerIpAddress"
+        },
+        {
+          "parser_name": "socAzureEntraSignInSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Sign-in Logs JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.callerIpAddress"
+        },
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 9,
+          "raw_json_path": "$.sourceIPAddress"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        },
+        {
+          "source_internal": "socAzureActivitySource",
+          "source_display": "Azure Activity Logs"
+        },
+        {
+          "source_internal": "socAzureEntraAuditSource",
+          "source_display": "Azure Entra ID Audit Logs"
+        },
+        {
+          "source_internal": "socAzureEntraSignInSource",
+          "source_display": "Azure Entra ID Sign-in Logs"
+        },
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "<IP_ADDRESS>"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl",
+        "sysmon_network.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Source Process",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.SourceImage"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 26,
+          "raw_json_path": "$.SourceImage"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [
+        "sysmon_operational.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Target Filename",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.TargetFilename"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 28,
+          "raw_json_path": "$.TargetFilename"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 17,
+          "raw_json_path": "$.TargetFilename"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/agentic-bug-hunter_file_event_agentic_bug_hunter_files.json",
+        "agentic/apex_file_event_apex_files.json",
+        "agentic/ares_file_event_lnx_ares_files.json",
+        "agentic/aria-x_file_event_aria_x_files.json",
+        "agentic/artemis_file_event_artemis_session_files.json",
+        "agentic/artex_file_event_artex_jsp_webshell_names.json",
+        "agentic/artex_file_event_artex_probe_artifacts.json",
+        "agentic/artex_file_event_win_bloodalchemy_files.json",
+        "agentic/autopentester_file_event_lnx_autopentester_run_files.json",
+        "agentic/autopt_file_event_autopt_results.json",
+        "agentic/blitzstrike_file_event_blitzstrike_files.json",
+        "agentic/breachweave_file_event_breachweave_files.json",
+        "agentic/burp-ai-agent_file_event_burp_ai_agent_files.json",
+        "agentic/cai_file_event_cai_session_logs_and_state.json",
+        "agentic/cai_file_event_lnx_cai_cops_systemd_unit.json",
+        "agentic/cain_file_event_cain_agent_workspace.json",
+        "agentic/cairn_file_event_lnx_cairn_artifacts.json",
+        "agentic/chying-agent_file_event_chying_agent_files.json",
+        "agentic/clearwing_file_event_clearwing_home_files.json",
+        "agentic/cochise_file_event_cochise_run_log.json",
+        "agentic/ctf-agent_file_event_ctf_agent_files.json",
+        "agentic/cyber-autoagent_file_event_cyber_autoagent_emulation_marker.json",
+        "agentic/cyber-autoagent_file_event_cyber_autoagent_outputs.json",
+        "agentic/cyber-harness_file_event_cyber_harness_files.json",
+        "agentic/cybermes_file_event_cybermes_files.json",
+        "agentic/darkmoon_file_event_lnx_darkmoon_files.json",
+        "agentic/darkmoon_file_event_lnx_darkmoon_proof_file_on_target.json",
+        "agentic/dashboard/file_event.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/deadend-cli_file_event_deadend_cli_state_files.json",
+        "agentic/decepticon_file_event_decepticon_files.json",
+        "agentic/ghostcrew-pentestagent_file_event_ghostcrew_pentestagent_files.json",
+        "agentic/guardian_file_event_guardian_files.json",
+        "agentic/h-pentest_file_event_lnx_h_pentest_files.json",
+        "agentic/hackingbuddygpt_file_event_hackingbuddygpt_outputs.json",
+        "agentic/hermes_file_event_lnx_hermes_attack_files.json",
+        "agentic/hexstrike-redteam_file_event_lnx_hexstrike_redteam_boaz_output.json",
+        "agentic/incalmo_file_event_lnx_incalmo_files.json",
+        "agentic/kaligpt_file_event_kaligpt_install.json",
+        "agentic/lazyown_file_event_lnx_lazyown_c2_files.json",
+        "agentic/mcp-kali-server_file_event_lnx_mcp_kali_server_files.json",
+        "agentic/mitsu_file_event_mitsu_files.json",
+        "agentic/nebula_file_event_nebula_files.json",
+        "agentic/neurosploit_file_event_neurosploit_files.json",
+        "agentic/numasec_file_event_numasec_files.json",
+        "agentic/nyxstrike_file_event_lnx_nyxstrike_data.json",
+        "agentic/openhack_file_event_openhack_files.json",
+        "agentic/pentest-agent-suite_file_event_pentest_agent_suite_files.json",
+        "agentic/pentest-ai_file_event_pentest_ai_files.json",
+        "agentic/pentest-copilot_file_event_lnx_pentest_copilot_files.json",
+        "agentic/pentest-harness_file_event_pentest_harness_home_files.json",
+        "agentic/pentestagent_file_event_lnx_pentestagent_paper_outputs.json",
+        "agentic/pentestcode_file_event_pentestcode_files.json",
+        "agentic/pentesterflow_file_event_pentesterflow_files.json",
+        "agentic/pentestgpt_file_event_pentestgpt_run_files.json",
+        "agentic/pentestswarm_file_event_pentestswarm_authorization_record.json",
+        "agentic/prompt-packs_file_event_claude_red_offensive_skills.json",
+        "agentic/prompt-packs_file_event_codex_redteam_mode_install.json",
+        "agentic/prompt-packs_file_event_pentest_ai_agents_subagents.json",
+        "agentic/prompt-packs_file_event_vibe_pentest_skill.json",
+        "agentic/raptor_file_event_raptor_files.json",
+        "agentic/redai_file_event_redai_run_files.json",
+        "agentic/sage-mythic_file_event_lnx_sage_mythic_state.json",
+        "agentic/sage-mythic_file_event_win_sage_mythic_proof_files.json",
+        "agentic/sapper-v2_file_event_lnx_sapper_v2_files.json",
+        "agentic/shannon_file_event_shannon_workspace_files.json",
+        "agentic/vigilo_file_event_lnx_vigilo_files.json",
+        "agentic/virga_file_event_virga_files.json",
+        "agentic/vulnbot_file_event_lnx_vulnbot_legal_notice.json",
+        "agentic/xalgorix_file_event_lnx_xalgorix_files.json",
+        "agentic/zerosecurity_file_event_zerosecurity_files.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Target Object",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.TargetObject"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 29,
+          "raw_json_path": "$.TargetObject"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/cyber-autoagent_registry_set_cyber_autoagent_emulation_marker.json",
+        "agentic/cyberstrikeai_registry_set_cyberstrikeai_run_key.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/registry_set.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/neurosploit_registry_set_neurosploit_nsupdate_run_key.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Target Process",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.TargetImage"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 27,
+          "raw_json_path": "$.TargetImage"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Threat Name",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.ThreatName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 38,
+          "raw_json_path": "$.ThreatName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "Synthetic Sentinel Threat"
+      ],
+      "contract_datasets": [
+        "windows_defender_operational.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "time",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.TimeCreated",
+        "$.Timestamp",
+        "$.timestamp",
+        "$.timeCreated",
+        "$.time",
+        "$.eventTime"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.TimeCreated"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.Timestamp"
+        },
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.timestamp"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.timeCreated"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.timestamp"
+        },
+        {
+          "parser_name": "socAzureActivitySourceJsonParser",
+          "parser_display": "agentic-Azure Activity Logs JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.time"
+        },
+        {
+          "parser_name": "socAzureEntraAuditSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Audit Logs JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.time"
+        },
+        {
+          "parser_name": "socAzureEntraSignInSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Sign-in Logs JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.time"
+        },
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 1,
+          "raw_json_path": "$.eventTime"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        },
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        },
+        {
+          "source_internal": "socAzureActivitySource",
+          "source_display": "Azure Activity Logs"
+        },
+        {
+          "source_internal": "socAzureEntraAuditSource",
+          "source_display": "Azure Entra ID Audit Logs"
+        },
+        {
+          "source_internal": "socAzureEntraSignInSource",
+          "source_display": "Azure Entra ID Sign-in Logs"
+        },
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "webapp_security",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "2026-02-10T10:30:00.000Z",
+        "2026-02-15T14:30:00.000Z"
+      ],
+      "contract_datasets": [
+        "application_logs.jsonl",
+        "cloud_guard_instance_security.jsonl",
+        "genai_gateway.jsonl",
+        "lb_access.jsonl",
+        "linux_secure.jsonl",
+        "linux_syslog.jsonl",
+        "multicloud_health.jsonl",
+        "oci_audit.jsonl",
+        "octo_apm_workshop_application_logs.jsonl",
+        "sysmon_operational.jsonl",
+        "vcn_flow.jsonl",
+        "waf_security.jsonl",
+        "wazuh_alerts.jsonl",
+        "wazuh_inventory.jsonl",
+        "wazuh_sca.jsonl",
+        "wazuh_vulnerabilities.jsonl",
+        "webapp_security.jsonl",
+        "windows_defender_operational.jsonl",
+        "windows_event_security.jsonl",
+        "windows_event_system.jsonl",
+        "windows_powershell_operational.jsonl",
+        "windows_sysmon.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Trace ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.traceId"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 21,
+          "raw_json_path": "$.traceId"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 20,
+          "raw_json_path": "$.traceId"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "trace_demo_webapp_001",
+        "trace_demo_lb_001"
+      ],
+      "contract_datasets": [
+        "application_logs.jsonl",
+        "octo_apm_workshop_application_logs.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "URI Path",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.uriPath",
+        "$.c-uri-stem"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.uriPath"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.uriPath"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.c-uri-stem"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "/vulnerable/api/users/1",
+        "/vulnerable/login",
+        "/status"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [
+        "agentic/agentic-bug-hunter_web_agentic_bug_hunter_markers.json",
+        "agentic/artex_web_artex_placeholder_probe_paths.json",
+        "agentic/behaviors_web_container_registry_agent_write_test.json",
+        "agentic/breachweave_web_breachweave_redis_webroot_pages.json",
+        "agentic/burp-ai-agent_web_burp_ai_agent_payload_markers.json",
+        "agentic/darkmoon_web_darkmoon_probe_markers.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json",
+        "agentic/deadend-cli_web_deadend_cli_reflection_marker.json",
+        "agentic/decepticon_web_decepticon_markers.json",
+        "agentic/general_web_wsus_admin_api_from_internet.json",
+        "agentic/hackingbuddygpt_web_hackingbuddygpt_api_discovery_values.json",
+        "agentic/hexstrike-redteam_web_hexstrike_redteam_boaz_api.json",
+        "agentic/nebula_web_nebula_core_requests.json",
+        "agentic/neurosploit_web_neurosploit_scan_markers.json",
+        "agentic/numasec_web_numasec_probe_markers.json",
+        "agentic/openhack_web_openhack_oob_and_canary_markers.json",
+        "agentic/pentest-ai_web_pentest_ai_scan_markers.json",
+        "agentic/pentest-copilot_web_pentest_copilot_user_agent_or_console.json",
+        "agentic/raptor_web_raptor_scanner_markers.json",
+        "agentic/vigilo_web_vigilo_assessment_markers.json",
+        "agentic/xalgorix_web_xalgorix_verifier_markers.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "User",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.User",
+        "$.user",
+        "$.identity",
+        "$.userIdentity.userName"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 23,
+          "raw_json_path": "$.User"
+        },
+        {
+          "parser_name": "socLinuxSyslogJsonParser",
+          "parser_display": "SOC Linux Syslog JSON Parser",
+          "sequence": 8,
+          "raw_json_path": "$.User"
+        },
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 20,
+          "raw_json_path": "$.user"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 15,
+          "raw_json_path": "$.user"
+        },
+        {
+          "parser_name": "socAzureActivitySourceJsonParser",
+          "parser_display": "agentic-Azure Activity Logs JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.identity"
+        },
+        {
+          "parser_name": "socAzureEntraAuditSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Audit Logs JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.identity"
+        },
+        {
+          "parser_name": "socAzureEntraSignInSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Sign-in Logs JSON Parser",
+          "sequence": 2,
+          "raw_json_path": "$.identity"
+        },
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 8,
+          "raw_json_path": "$.userIdentity.userName"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        },
+        {
+          "source_internal": "socLinuxSyslogSource",
+          "source_display": "SOC Linux Syslog Logs"
+        },
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        },
+        {
+          "source_internal": "socAzureActivitySource",
+          "source_display": "Azure Activity Logs"
+        },
+        {
+          "source_internal": "socAzureEntraAuditSource",
+          "source_display": "Azure Entra ID Audit Logs"
+        },
+        {
+          "source_internal": "socAzureEntraSignInSource",
+          "source_display": "Azure Entra ID Sign-in Logs"
+        },
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "linux_secure",
+        "linux_syslog",
+        "sysmon_operational",
+        "webapp_security",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "CORP\\admin",
+        "admin",
+        "anonymous",
+        "example-user"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl",
+        "windows_event_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "User Agent",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.userAgent",
+        "$.c-useragent",
+        "$.properties.userAgent"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 8,
+          "raw_json_path": "$.userAgent"
+        },
+        {
+          "parser_name": "socLbAccessJsonParser",
+          "parser_display": "SOC Load Balancer Access JSON Parser",
+          "sequence": 8,
+          "raw_json_path": "$.userAgent"
+        },
+        {
+          "parser_name": "socProxySourceJsonParser",
+          "parser_display": "agentic-SOC Proxy Logs JSON Parser",
+          "sequence": 6,
+          "raw_json_path": "$.c-useragent"
+        },
+        {
+          "parser_name": "socAzureEntraSignInSourceJsonParser",
+          "parser_display": "agentic-Azure Entra ID Sign-in Logs JSON Parser",
+          "sequence": 5,
+          "raw_json_path": "$.properties.userAgent"
+        },
+        {
+          "parser_name": "socAwsCloudTrailSourceJsonParser",
+          "parser_display": "agentic-SOC AWS CloudTrail Logs JSON Parser",
+          "sequence": 7,
+          "raw_json_path": "$.userAgent"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        },
+        {
+          "source_internal": "socLbAccessSource",
+          "source_display": "SOC Load Balancer Access Logs"
+        },
+        {
+          "source_internal": "socProxySource",
+          "source_display": "SOC Proxy Logs"
+        },
+        {
+          "source_internal": "socAzureEntraSignInSource",
+          "source_display": "Azure Entra ID Sign-in Logs"
+        },
+        {
+          "source_internal": "socAwsCloudTrailSource",
+          "source_display": "SOC AWS CloudTrail Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "lb_access",
+        "webapp_security"
+      ],
+      "example_values": [
+        "python-requests/2.28.0",
+        "Mozilla/5.0 (compatible; Hydra/9.0)",
+        "Example Browser"
+      ],
+      "contract_datasets": [
+        "lb_access.jsonl"
+      ],
+      "queries_using_it": [
+        "agentic/agentic-bug-hunter_proxy_agentic_bug_hunter_user_agents.json",
+        "agentic/agentic-bug-hunter_web_agentic_bug_hunter_markers.json",
+        "agentic/apex_web_apex_user_agents.json",
+        "agentic/aria-x_proxy_aria_x_user_agent_or_console_api.json",
+        "agentic/aria-x_web_aria_x_user_agent.json",
+        "agentic/artex_aws_cloudtrail_artex_user_agent.json",
+        "agentic/artex_azure_signin_artex_user_agent.json",
+        "agentic/artex_proxy_artex_user_agent.json",
+        "agentic/artex_web_artex_user_agent.json",
+        "agentic/autopt_proxy_autopt_console_or_vulhub_fetch.json",
+        "agentic/autopt_web_autopt_page_reader_user_agent.json",
+        "agentic/behaviors_proxy_coding_agent_cli_model_api.json",
+        "agentic/behaviors_web_claude_code_webfetch_user_agent.json",
+        "agentic/blitzstrike_proxy_blitzstrike_ssrf_canary_or_user_agent.json",
+        "agentic/blitzstrike_web_blitzstrike_scan_markers.json",
+        "agentic/cai_web_cai_fetch_url_user_agent.json",
+        "agentic/clearwing_proxy_clearwing_user_agents.json",
+        "agentic/clearwing_web_clearwing_user_agents.json",
+        "agentic/ctf-agent_proxy_ctf_agent_ctfd_client.json",
+        "agentic/ctf-agent_web_ctf_agent_ctfd_client.json",
+        "agentic/cyber-harness_web_cyber_harness_user_agents.json",
+        "agentic/cybermes_proxy_cybermes_user_agents.json",
+        "agentic/cybermes_web_cybermes_user_agents.json",
+        "agentic/cyberstrikeai_proxy_cyberstrikeai_user_agents.json",
+        "agentic/cyberstrikeai_web_cyberstrikeai_webshell_manager.json",
+        "agentic/darkmoon_web_darkmoon_probe_markers.json",
+        "agentic/dashboard/cloudtrail.json",
+        "agentic/dashboard/framework.json",
+        "agentic/dashboard/hosts.json",
+        "agentic/dashboard/proxy.json",
+        "agentic/dashboard/signinlogs.json",
+        "agentic/dashboard/source.json",
+        "agentic/dashboard/tactic.json",
+        "agentic/dashboard/users.json",
+        "agentic/dashboard/webserver.json",
+        "agentic/decepticon_proxy_decepticon_clients.json",
+        "agentic/decepticon_web_decepticon_markers.json",
+        "agentic/ghostcrew-pentestagent_web_ghostcrew_pentestagent_browser_user_agent.json",
+        "agentic/guardian_proxy_guardian_user_agent.json",
+        "agentic/guardian_web_guardian_screenshot_user_agent.json",
+        "agentic/hexstrike_web_hexstrike_user_agent_or_xss_probe.json",
+        "agentic/kaligpt_proxy_kaligpt_user_agent.json",
+        "agentic/kaligpt_web_kaligpt_user_agent.json",
+        "agentic/lazyown_proxy_lazyown_beacon_or_operator_clients.json",
+        "agentic/mitsu_proxy_mitsu_user_agent.json",
+        "agentic/mitsu_web_mitsu_page_fetch_user_agent.json",
+        "agentic/nebula_proxy_nebula_user_agents_and_core.json",
+        "agentic/nebula_web_nebula_core_requests.json",
+        "agentic/neurosploit_proxy_neurosploit_user_agents.json",
+        "agentic/neurosploit_web_neurosploit_scan_markers.json",
+        "agentic/numasec_proxy_numasec_user_agents_and_markers.json",
+        "agentic/numasec_web_numasec_probe_markers.json",
+        "agentic/nyxstrike_web_nyxstrike_user_agents_or_probe_markers.json",
+        "agentic/openhack_proxy_openhack_vendor_hosts_and_user_agents.json",
+        "agentic/pentest-agent-suite_proxy_pentest_agent_suite_clients_and_markers.json",
+        "agentic/pentest-ai_proxy_pentest_ai_user_agents_and_services.json",
+        "agentic/pentest-ai_web_pentest_ai_scan_markers.json",
+        "agentic/pentest-copilot_proxy_pentest_copilot_user_agent_or_console.json",
+        "agentic/pentest-copilot_web_pentest_copilot_user_agent_or_console.json",
+        "agentic/pentest-harness_proxy_pentest_harness_model_console_or_telemetry.json",
+        "agentic/pentest-harness_web_pentest_harness_user_agent.json",
+        "agentic/pentestcode_proxy_pentestcode_client.json",
+        "agentic/pentestcode_web_pentestcode_inject_probe_markers.json",
+        "agentic/pentesterflow_proxy_pentesterflow_client.json",
+        "agentic/pentesterflow_web_pentesterflow_user_agents.json",
+        "agentic/pentestswarm_web_pentestswarm_probe_markers.json",
+        "agentic/raptor_proxy_raptor_client_user_agents.json",
+        "agentic/raptor_web_raptor_scanner_markers.json",
+        "agentic/redamon_web_redamon_scanner_markers.json",
+        "agentic/sage-mythic_proxy_sage_mythic_sharphound_fetch.json",
+        "agentic/vigilo_proxy_vigilo_user_agents.json",
+        "agentic/vigilo_web_vigilo_assessment_markers.json",
+        "agentic/virga_proxy_virga_beacon_traffic.json",
+        "agentic/xalgorix_web_xalgorix_verifier_markers.json",
+        "agentic/zerosecurity_proxy_zerosecurity_client_traffic.json"
+      ],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "User Name",
+      "kind": "built-in",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.User"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 41,
+          "raw_json_path": "$.User"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "CORP\\admin"
+      ],
+      "contract_datasets": [
+        "linux_secure.jsonl",
+        "windows_event_security.jsonl"
+      ],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Utc Time",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.UtcTime"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWindowsSysmonJsonParser",
+          "parser_display": "SOC Windows Sysmon JSON Parser",
+          "sequence": 3,
+          "raw_json_path": "$.UtcTime"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWindowsSysmonSource",
+          "source_display": "SOC Windows Sysmon Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "sysmon_operational",
+        "windows_sysmon"
+      ],
+      "example_values": [
+        "2026-02-10T10:30:00.000Z"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    },
+    {
+      "display_name": "Vulnerability ID",
+      "kind": "custom",
+      "type": "STRING",
+      "raw_json_paths": [
+        "$.vulnerabilityId"
+      ],
+      "parsers": [
+        {
+          "parser_name": "socWebAppJsonParser",
+          "parser_display": "SOC Web Application JSON Parser",
+          "sequence": 13,
+          "raw_json_path": "$.vulnerabilityId"
+        }
+      ],
+      "sources": [
+        {
+          "source_internal": "socWebAppSource",
+          "source_display": "SOC Web Application Logs"
+        }
+      ],
+      "source_candidate_groups": [
+        "webapp_security"
+      ],
+      "example_values": [
+        "CVE-2024-DEMO-001"
+      ],
+      "contract_datasets": [],
+      "queries_using_it": [],
+      "dashboards_using_it": [],
+      "reserved_backing_field": ""
+    }
+  ],
+  "validation": {
+    "reserved_mapping_errors": []
+  }
+}

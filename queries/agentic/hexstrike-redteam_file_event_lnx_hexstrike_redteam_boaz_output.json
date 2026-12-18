@@ -1,0 +1,34 @@
+{
+  "title": "Hexstrike-redteam BOAZ Payload Written",
+  "description": "Detects a Windows executable, DLL, control panel item or raw binary written under BOAZ_beta/output/, where\nHexstrike-redteam tells the AI assistant to put the evasive payloads it builds with BOAZ (README, MCP tool\ndescription and .gitignore). The output path is chosen per request, so a payload written elsewhere in BOAZ_beta\nis missed.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (('Target Filename' like '*/BOAZ_beta/output/*' and ('Target Filename' like '*.exe' or 'Target Filename' like '*.dll' or 'Target Filename' like '*.cpl' or 'Target Filename' like '*.bin')))",
+  "sigma_id": "e4e709c5-6cc1-5366-b3a1-997183bc4510",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1587.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1587.001"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hexstrike-redteam",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Red teams building payloads with BOAZ for an agreed engagement"
+  ]
+}

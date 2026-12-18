@@ -1,0 +1,32 @@
+title: Cyber-AutoAgent Dalfox Blind XSS Callback DNS Query
+id: 4f00c370-3800-5551-81ed-ff487e16c2bb
+status: experimental
+description: 'Detects lookups of dalfox-xss-test.com, the blind XSS callback Cyber-AutoAgent''s
+  general module gives dalfox. A
+
+  lookup from a browser or server you own means a stored payload ran there.
+
+  '
+references:
+- https://github.com/westonbrown/Cyber-AutoAgent/blob/54897ff91d16ed05bacfb9b96526021d7aaa3026/src/modules/operation_plugins/general/tools/advanced_payload_coordinator.py
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/cyber-autoagent/sigma/dns_query/dns_query_cyber_autoagent_dalfox_callback.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: dns_query
+detection:
+  selection:
+  - QueryName:
+    - dalfox-xss-test.com
+  - QueryName|endswith:
+    - .dalfox-xss-test.com
+  condition: selection
+falsepositives:
+- Authorized tests with Cyber-AutoAgent
+level: medium
+sigma_value_escapes: true
+version: 1

@@ -1,0 +1,20 @@
+{
+  "title": "agentic-registry set",
+  "description": "Events matching agentic registry set detections.",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '13') and (('Target Object' like '*\\\\SOFTWARE\\\\EmulationMarkers\\\\*'))) or (('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '13') and (('Target Object' like '*\\\\CurrentVersion\\\\Run\\\\SystemUpdate'))) or (('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '13') and (('Target Object' like '*\\\\CurrentVersion\\\\Run\\\\NSUpdate')))",
+  "level": "informational",
+  "logsource": {
+    "product": "agentic",
+    "candidates": [
+      "Azure Activity Logs",
+      "Azure Entra ID Audit Logs",
+      "Azure Entra ID Sign-in Logs",
+      "SOC AWS CloudTrail Logs",
+      "SOC Linux Syslog Logs",
+      "SOC Load Balancer Access Logs",
+      "SOC Proxy Logs",
+      "SOC Web Application Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  }
+}

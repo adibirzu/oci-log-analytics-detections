@@ -1,0 +1,39 @@
+{
+  "title": "Custom AI Agent (burp-ai-agent) Test Domain Lookup",
+  "description": "Detects a lookup of the made-up domains in the Custom AI Agent Burp extension's payload table: evil-burp-ai.com\n(OAuth redirect payloads, also as legitimate.com.evil-burp-ai.com), evil-burp-ai-test.com (host header injection)\nand evil-burp-ai-cache.com (cache poisoning). A server that resolves one followed a payload the scanner sent it.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (('Query Name' like '*evil-burp-ai*'))",
+  "sigma_id": "49d026da-f31b-5ee2-a2db-e1f14107cf04",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1190",
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "burp-ai-agent",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized tests with the Custom AI Agent extension's active scanner"
+  ]
+}

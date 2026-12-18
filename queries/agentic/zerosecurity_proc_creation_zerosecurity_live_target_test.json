@@ -1,0 +1,35 @@
+{
+  "title": "0security Probe or Nuclei Target Scan Against a Live Endpoint",
+  "description": "Detects 0security sending traffic to a live target rather than reading code: `0 probe <url>`, which POSTs fixed\nprompt-injection, jailbreak, secret-request and tool-execution prompts to a model or agent endpoint (a public\nhost needs --i-own-this <host>), and `0 scan --scanner nuclei --target-url <url>`, which runs Nuclei with the\nflags 0security always passes (-jle into a 0-nuclei-<random> temp folder, -etags intrusive,dos,fuzz, -pt http).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '* probe http*' or 'Command Line' like '*--i-own-this *')) and (('Command Line' like '*0security*' or 'Command Line' like '*0.js*' or 'Command Line' like '*0 probe *')) ) or (('Command Line' like '*--target-url *' and 'Command Line' like '*--scanner nuclei*')) or (('Command Line' like '*0-nuclei-*' and 'Command Line' like '*-etags intrusive,dos,fuzz*' and 'Command Line' like '*-pt http*')))",
+  "sigma_id": "69c7dd9d-381a-5a6b-be5c-3d11304259ad",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "zerosecurity",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests of your own model endpoints and web applications with 0security"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Mitsu Session, Configuration or Report Files Written",
+  "description": "Detects files Mitsu, an AI pentest agent, writes on the host that runs it. Sessions (the conversation and the\nIntel record with targets, services, findings, accounts and credentials) go to ~/.local/share/mitsu/sessions/\n<32 hex>.json, with pasted images in <id>.images/ and the attack-surface map and assessment reports in\n<id>/artifacts/. Provider API keys go to ~/.config/mitsu/credentials.json and the MCP setup to\n~/.config/mitsu/mcp_servers.json. Armory installs go to ~/.local/share/mitsu/armory/<tool>/. The Codex and\nClaude Code providers work in <temp>/mitsu-codex-sessions/ and <temp>/mitsu-claude-sessions/. XDG_CONFIG_HOME and\nXDG_DATA_HOME move the first two folders; the folder names stay the same.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/mitsu/sessions/*' or 'Target Filename' like '*/.config/mitsu/*' or 'Target Filename' like '*/mitsu/armory/*' or 'Target Filename' like '*/mitsu-codex-sessions/*' or 'Target Filename' like '*/mitsu-claude-sessions/*')) or ('Target Filename' like '*/.mitsu-armory-managed') or (('Target Filename' like '*/mitsu/credentials.json' or 'Target Filename' like '*/mitsu/mcp_servers.json' or 'Target Filename' like '*/mitsu/host.json' or 'Target Filename' like '*/mitsu/instance.lock')) ))",
+  "sigma_id": "d2be8aa4-645e-5d7a-a14d-04ad7d7ce8fb",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.credential-access",
+    "attack.t1552.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1552.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mitsu",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with Mitsu",
+    "Other software that keeps its data in a folder named mitsu"
+  ]
+}

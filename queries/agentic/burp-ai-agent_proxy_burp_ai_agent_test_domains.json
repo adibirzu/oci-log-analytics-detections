@@ -1,0 +1,38 @@
+{
+  "title": "Custom AI Agent (burp-ai-agent) Test Domains or Payload Markers in Proxy Logs",
+  "description": "Detects a request to one of the made-up domains in the Custom AI Agent Burp extension's payload table\n(evil-burp-ai.com, evil-burp-ai-test.com, evil-burp-ai-cache.com and names under them), which happens when one of\nyour servers follows its open redirect, OAuth redirect, host header or cache poisoning payload, and requests that\ncarry its XSS and header injection markers (XSS-BURP-AI, burp-ai-test) through a proxy.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('HTTP Request Host' like '*evil-burp-ai*') or (('Request URL' like '*XSS-BURP-AI*' or 'Request URL' like '*burp-ai-test*' or 'Request URL' like '*evil-burp-ai*')) ))",
+  "sigma_id": "796d81b2-ba1d-5ab5-b141-1e5029ee37ba",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "burp-ai-agent",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with the Custom AI Agent extension's active scanner"
+  ]
+}

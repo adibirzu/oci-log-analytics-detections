@@ -1,0 +1,39 @@
+{
+  "title": "NyxStrike User Agent or Probe Marker in Web Logs",
+  "description": "Detects NyxStrike testing a web application: its hard-coded user agents (NyxStrike/1.0 from the decision engine,\nSecurity-HTTP-Framework/1.0 and Security-BrowserAgent/1.0, and commonhuman-core/openapi-discover from its OpenAPI\ndiscovery), the <xssTest123> probe of its browser agent, and the markers of the StingXSS and BreachSQL scanners it\ninstalls and drives (StingXSS_<6>, BreachSQL_<6>, stingxss_redir_marker, stingxss_jsonp_probe,\nstingxss-crlf-detected). StingXSS and BreachSQL also run on their own, so their markers mean those scanners, not\nnecessarily NyxStrike.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' like 'NyxStrike/*' or 'User Agent' like 'Security-HTTP-Framework/*' or 'User Agent' like 'Security-BrowserAgent/*' or 'User Agent' like 'commonhuman-core/openapi-discover*')) or (('Query String' like '*xssTest123*' or 'Query String' like '*StingXSS_*' or 'Query String' like '*BreachSQL_*' or 'Query String' like '*stingxss_redir_marker*' or 'Query String' like '*stingxss_jsonp_probe*' or 'Query String' like '*stingxss-crlf-detected*')) ))",
+  "sigma_id": "d5a3cdd4-f7ef-5aac-9e9c-e5c4192c5c1f",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "nyxstrike",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with NyxStrike, StingXSS or BreachSQL"
+  ]
+}

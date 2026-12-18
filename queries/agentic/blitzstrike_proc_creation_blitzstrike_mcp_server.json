@@ -1,0 +1,36 @@
+{
+  "title": "Blitz Strike MCP Server or CLI on a Host",
+  "description": "Detects Blitz Strike running: its MCP server over stdio (blitzstrike serve --mcp, started by an AI coding client\nthrough npx -y blitzstrike, bunx blitzstrike, a global npm install or bun run src/index.ts), and its other commands\n(install, which writes itself into the MCP settings of every AI client it finds, install-tools, sync-data, doctor).\nThe npm package is blitzstrike. The entry point is a Node.js script, so on Linux and macOS the image is node or bun and\nthe script path is on the command line.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*blitzstrike serve*' or 'Command Line' like '*/src/index.ts serve --mcp*' or 'Command Line' like '*blitzstrike/dist/index.js serve*')) or (('Command Line' like '*blitzstrike install*' or 'Command Line' like '*blitzstrike install-tools*' or 'Command Line' like '*blitzstrike sync-data*' or 'Command Line' like '*blitzstrike doctor*' or 'Command Line' like '*npx -y blitzstrike*' or 'Command Line' like '*bunx blitzstrike*' or 'Command Line' like '*npm i -g blitzstrike*' or 'Command Line' like '*npm install -g blitzstrike*' or 'Command Line' like '*bun add -g blitzstrike*' or 'Command Line' like '*github.com/shinthink/blitzstrike*')) ))",
+  "sigma_id": "6f207162-61d5-5894-8af9-d8c01e73dc77",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "blitzstrike",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Security teams and bug bounty researchers running Blitz Strike",
+    "/src/index.ts serve --mcp is the generic shape of a Bun MCP server started from source; check the folder name"
+  ]
+}

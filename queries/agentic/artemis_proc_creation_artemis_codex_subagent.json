@@ -1,0 +1,35 @@
+{
+  "title": "ARTEMIS Codex Sub-Agent Started",
+  "description": "Detects a sub-agent of the ARTEMIS pentest agent: the forked Codex CLI started by the ARTEMIS supervisor as\ncodex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check --log-session-dir <dir> --instance-id <id>\n--wait-for-followup -C <dir> --mode <specialist> <task> (supervisor/orchestration/instance_manager.py:77-105).\n--wait-for-followup and --instance-id exist only in the ARTEMIS fork of Codex (codex-rs/exec/src/cli.rs:66-80).\nEach sub-agent runs model-written shell commands with no sandbox and no approval.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '* exec *' and 'Command Line' like '*--wait-for-followup*' and 'Command Line' like '*--instance-id*' and 'Command Line' like '*--log-session-dir*')))",
+  "sigma_id": "2454e7c4-6eef-53a7-a1db-ad4c8ed4152f",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artemis",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized research or test runs of ARTEMIS"
+  ]
+}

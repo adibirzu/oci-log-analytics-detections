@@ -1,7 +1,7 @@
 {
   "title": "Sage (Mythic) Encoded Marker Script Such as Its Defender Change",
   "description": "Detects powershell.exe started with an -EncodedCommand whose text begins the way Sage's marker scripts do:\n\"$ErrorActionPreference='Continue';$lines=New-Object System.Collections.Generic.List[string];$lines.Add('SAGE_\".\nSage, the AI operator for the Mythic C2 framework, runs its endpoint-protection script this way through the run and shell\ncommands and on remote hosts through WMI; by default the script turns off Defender real-time monitoring and adds\nC:\\Windows\\Temp as an exclusion. The value below is the base64 of that fixed opening in UTF-16LE.\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (('Command Line' like '*JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAQwBvAG4AdABpAG4AdQBlACcAOwAkAGwAaQBuAGUAcwA9AE4AZQB3AC0ATwBiAGoAZQBjAHQAIABTAHkAcwB0AGUAbQAuAEMAbwBsAGwAZQBjAHQAaQBvAG4AcwAuAEcAZQBuAGUAcgBpAGMALgBMAGkAcwB0AFsAcwB0AHIAaQBuAGcAXQA7ACQAbABpAG4AZQBzAC4AQQBkAGQAKAAnAFMAQQBHAEUA*'))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (('Command Line' like '*JABFAHIAcgBvAHIAQQBjAHQAaQBvAG4AUAByAGUAZgBlAHIAZQBuAGMAZQA9ACcAQwBvAG4AdABpAG4AdQBlACcAOwAkAGwAaQBuAGUAcwA9AE4AZQB3AC0ATwBiAGoAZQBjAHQAIABTAHkAcwB0AGUAbQAuAEMAbwBsAGwAZQBjAHQAaQBvAG4AcwAuAEcAZQBuAGUAcgBpAGMALgBMAGkAcwB0AFsAcwB0AHIAaQBuAGcAXQA7ACQAbABpAG4AZQBzAC4AQQBkAGQAKAAnAFMAQQBHAEUA*'))",
   "sigma_id": "26ceca59-2a0b-5c2d-9aeb-347eb426ad8f",
   "level": "high",
   "stig_category": "CAT I",
@@ -25,10 +25,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "sage-mythic",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized red-team engagements run with Sage in Mythic"

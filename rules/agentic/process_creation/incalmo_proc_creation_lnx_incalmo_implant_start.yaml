@@ -46,4 +46,5 @@ falsepositives:
   arguments
 - Research use of Incalmo in a lab
 level: high
+sigma_value_escapes: true
 version: 1

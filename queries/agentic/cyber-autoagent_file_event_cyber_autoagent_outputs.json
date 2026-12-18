@@ -1,0 +1,35 @@
+{
+  "title": "Cyber-AutoAgent Operation Files Written",
+  "description": "Detects the files Cyber-AutoAgent writes on the host that runs it: the operation log and report in\noutputs/<target>/OP_<timestamp>/, the optimized execution prompt, and the front end's settings file\n~/.cyber-autoagent/config.json, which can hold model provider keys.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/OP_*' or 'Target Filename' like '*\\\\OP_*')) and (('Target Filename' like '*cyber_operations.log' or 'Target Filename' like '*security_assessment_report.md' or 'Target Filename' like '*execution_prompt_optimized.txt')) ) or (('Target Filename' like '*/.cyber-autoagent/config.json*' or 'Target Filename' like '*\\\\.cyber-autoagent\\\\config.json*')))",
+  "sigma_id": "2dbb915f-15f8-5498-bf43-527bcf704946",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-autoagent",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests with Cyber-AutoAgent"
+  ]
+}

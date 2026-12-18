@@ -71,4 +71,5 @@ falsepositives:
 - Application servers that run shell scripts by design. Baseline each service before
   alerting
 level: medium
+sigma_value_escapes: true
 version: 1

@@ -42,12 +42,8 @@ from oci_config import (
 )
 
 import oci
-from oci.log_analytics.models import (
-    LogAnalyticsField,
-    LogAnalyticsParserField,
-    UpsertLogAnalyticsFieldDetails,
-    UpsertLogAnalyticsParserDetails,
-)
+from oci.log_analytics.models import UpsertLogAnalyticsFieldDetails
+from logsources.builders import build_parser_details, build_source_details
 
 # ─── Static definitions + pure helpers (extracted to the logsources package) ───
 from logsources.definitions import *  # noqa: F401,F403,E402
@@ -200,38 +196,17 @@ def create_fields(client, namespace, field_display_names):
 def create_parser(client, namespace, parser_name, display_name, description,
                   field_mappings, field_map, example_log):
     """Create or upsert a JSON parser with field mappings."""
-    parser_field_maps = []
-    for name_or_display, json_path, seq in field_mappings:
-        internal = field_map.get(name_or_display) or field_map.get(name_or_display.lower())
+    resolved = {}
+    mappings = []
+    for field, path, sequence in field_mappings:
+        internal = field_map.get(field) or field_map.get(field.lower())
         if not internal:
-            print(f"  WARNING: Field '{name_or_display}' not found in field_map, skipping from parser")
+            print(f"  WARNING: Field '{field}' not found in field_map, skipping from parser")
             continue
-        parser_field_maps.append(
-            LogAnalyticsParserField(
-                field=LogAnalyticsField(name=internal),
-                parser_field_name=internal,
-                parser_field_sequence=seq,
-                storage_field_name=internal,
-                structured_column_info=json_path,
-            )
-        )
-
-    example_content = json.dumps(example_log, indent=2)
-
-    parser_details = UpsertLogAnalyticsParserDetails(
-        name=parser_name,
-        display_name=display_name,
-        description=description,
-        type="JSON",
-        language="en_US",
-        encoding="UTF-8",
-        is_default=True,
-        is_single_line_content=False,
-        is_system=False,
-        header_content="$:0",
-        content=example_content,
-        example_content=example_content,
-        field_maps=parser_field_maps,
+        resolved[field] = internal
+        mappings.append((field, path, sequence))
+    parser_details = build_parser_details(
+        parser_name, display_name, description, mappings, resolved, example_log,
     )
 
     etag = None
@@ -303,12 +278,12 @@ def create_source(client, namespace, compartment_id, source_internal_name,
     except Exception:
         pass
 
-    parsers_json = json.dumps([{"name": parser_name, "isDefault": True}])
-    entity_types_json = json.dumps(
-        [{"entityType": "oci_generic_resource",
-          "entityTypeCategory": "Undefined",
-          "entityTypeDisplayName": "OCI Generic Resource"}]
-    )
+    details = build_source_details(source_name, source_display_name, source_description, parser_name)
+    parsers_json = json.dumps([{"name": parser.name, "isDefault": parser.is_default} for parser in details.parsers])
+    entity_types_json = json.dumps([
+        {alias: getattr(entity, key) for key, alias in entity.attribute_map.items() if getattr(entity, key) is not None}
+        for entity in details.entity_types
+    ])
 
     with tempfile.NamedTemporaryFile(mode="w", suffix=".json", delete=False) as pf:
         pf.write(parsers_json)
@@ -321,12 +296,12 @@ def create_source(client, namespace, compartment_id, source_internal_name,
         cmd = [
             "oci", "log-analytics", "source", "upsert-source",
             "--namespace-name", namespace,
-            "--name", source_name,
-            "--display-name", source_display_name,
-            "--description", source_description,
-            "--type-name", "os_file",
-            "--is-system", "false",
-            "--is-for-cloud", "false",
+            "--name", details.name,
+            "--display-name", details.display_name,
+            "--description", details.description,
+            "--type-name", details.type_name,
+            "--is-system", str(details.is_system).lower(),
+            "--is-for-cloud", str(details.is_for_cloud).lower(),
             "--parsers", f"file://{parsers_path}",
             "--entity-types", f"file://{entity_path}",
         ]
@@ -538,12 +513,12 @@ def main():
     print("\n--- Linux Syslog Parser ---")
     create_parser(la_client, namespace,
                   LINUX_PARSER_NAME, LINUX_PARSER_DISPLAY, LINUX_PARSER_DESC,
-                  LINUX_FIELD_MAPPINGS, field_map, LINUX_EXAMPLE)
+                  LINUX_FIELD_MAPPINGS + LINUX_AGENTIC_FIELD_MAPPINGS, field_map, LINUX_EXAMPLE)
 
     print("\n--- Windows Sysmon Parser ---")
     create_parser(la_client, namespace,
                   WINDOWS_PARSER_NAME, WINDOWS_PARSER_DISPLAY, WINDOWS_PARSER_DESC,
-                  WINDOWS_FIELD_MAPPINGS, field_map, WINDOWS_EXAMPLE)
+                  WINDOWS_FIELD_MAPPINGS + WINDOWS_AGENTIC_FIELD_MAPPINGS, field_map, WINDOWS_EXAMPLE)
 
     print("\n--- Cloud Guard Parser ---")
     create_parser(la_client, namespace,
@@ -603,7 +578,7 @@ def main():
     print("\n--- Web Application Parser ---")
     create_parser(la_client, namespace,
                   WEBAPP_PARSER_NAME, WEBAPP_PARSER_DISPLAY, WEBAPP_PARSER_DESC,
-                  WEBAPP_FIELD_MAPPINGS, field_map, WEBAPP_EXAMPLE)
+                  WEBAPP_FIELD_MAPPINGS + WEBAPP_AGENTIC_FIELD_MAPPINGS, field_map, WEBAPP_EXAMPLE)
 
     print("\n--- Application Telemetry Parser ---")
     create_parser(la_client, namespace,
@@ -635,6 +610,10 @@ def main():
         create_parser(la_client, namespace,
                       _wz_name, _wz_display, _wz_desc,
                       _wz_mappings, field_map, _wz_example)
+
+    for spec in AGENTIC_EXTRA_SOURCES:
+        create_parser(la_client, namespace, spec.parser, spec.parser_display, spec.description,
+                      spec.fields, field_map, spec.sample)
 
     # Step 3: Create log sources
     print("\n" + "=" * 60)
@@ -757,6 +736,8 @@ def main():
         HEALTH_SOURCE_INTERNAL, HEALTH_SOURCE_DISPLAY, HEALTH_SOURCE_DESC, HEALTH_PARSER_NAME
     )
 
+    for spec in AGENTIC_EXTRA_SOURCES:
+        create_source_if_needed(spec.internal, spec.display, spec.description, spec.parser)
     for _wz_internal, _wz_display, _wz_desc, _wz_parser in WAZUH_SOURCE_SPECS:
         print(f"\n--- {_wz_display} Source ---")
         create_source_if_needed(_wz_internal, _wz_display, _wz_desc, _wz_parser)
@@ -765,26 +746,9 @@ def main():
     print("SETUP COMPLETE")
     print("=" * 60)
     print(f"\nConfigured log sources/parsers:")
-    print(f"  - {LINUX_SOURCE_DISPLAY}")
-    print(f"  - {WINDOWS_SOURCE_DISPLAY}")
-    print(f"  - {CG_SOURCE_DISPLAY}")
-    print(f"  - {CGIS_SOURCE_DISPLAY}")
-    print(f"  - {OSQUERY_SOURCE_DISPLAY}")
-    print(f"  - {WINSEC_SOURCE_DISPLAY}")
-    print(f"  - {WINSYS_SOURCE_DISPLAY}")
-    print(f"  - {WINPS_SOURCE_DISPLAY}")
-    print(f"  - {WINDEF_SOURCE_DISPLAY}")
-    print(f"  - {LINSEC_SOURCE_DISPLAY}")
-    print(f"  - {SYSMON_SOURCE_DISPLAY}")
-    print(f"  - {SYSNET_SOURCE_DISPLAY}")
-    print(f"  - {WAF_SOURCE_DISPLAY}")
-    print(f"  - {LB_SOURCE_DISPLAY}")
-    print(f"  - {WEBAPP_SOURCE_DISPLAY}")
-    print(f"  - {APP_SOURCE_DISPLAY}")
-    print(f"  - {AZURE_CUSTOM_SOURCE_DISPLAY}")
-    print(f"  - {VCN_SOURCE_DISPLAY}")
-    print(f"  - {FW_SOURCE_DISPLAY}")
-    print(f"  - {HEALTH_SOURCE_DISPLAY}")
+    for display in (*NATIVE_SOURCE_ALTERNATIVES, WINPS_SOURCE_DISPLAY, WINDEF_SOURCE_DISPLAY,
+                    *(spec.display for spec in AGENTIC_EXTRA_SOURCES)):
+        print(f"  - {display}")
     for _wz_internal, _wz_display, _wz_desc, _wz_parser in WAZUH_SOURCE_SPECS:
         print(f"  - {_wz_display}")
     print(f"  - OCI Audit Logs (built-in)")

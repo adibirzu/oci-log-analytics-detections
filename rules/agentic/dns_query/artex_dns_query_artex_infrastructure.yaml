@@ -1,0 +1,45 @@
+title: DNS Query for Reported ARTEX Infrastructure
+id: 7229e832-84df-55f9-b5bc-3d9591d5abbb
+status: experimental
+description: 'Detects DNS lookups for command and control domains reported in ARTEX
+  campaigns (VAPOR PANDA
+
+  BLOODALCHEMY) and community-reported ARTEX hosting.
+
+  '
+references:
+- https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+- https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+- https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/artex/sigma/dns_query/dns_query_artex_infrastructure.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-20
+modified: 2026-11-23
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: dns_query
+detection:
+  selection_c2:
+    QueryName:
+    - nginxmysql.com
+    - sqlserver-sqlite.com
+    - www.ddduuuppp.com
+  selection_artex:
+  - QueryName:
+    - artex.lol
+    - artex.tokena2b.top
+    - artex.ok7777.eu.cc
+    - artex.noog2infra.site
+  - QueryName|endswith:
+    - .artex.lol
+    - .artex.tokena2b.top
+    - .artex.ok7777.eu.cc
+    - .artex.noog2infra.site
+  condition: 1 of selection_*
+falsepositives:
+- Unknown
+level: high
+sigma_value_escapes: true
+version: 1

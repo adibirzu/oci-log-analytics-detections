@@ -1,0 +1,35 @@
+{
+  "title": "Virga Beacon Built with go build",
+  "description": "Detects Virga's operator CLI building a beacon: it runs go build on ./internal/implant/main.go with linker flags\nthat set github.com/r74tech/virga/internal/implant/config.BuildC2Host, BuildC2Port, BuildC2Path and\nBuildUserAgent, and with the build tag llama_selfextract when the beacon carries a local model. The Go linker\nchild process receives the same -X values. The command line names the C2 host and port of the new beacon.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*internal/implant/config.BuildC2Host=*' or 'Command Line' like '*internal/implant/config.BuildLlamaEnabled=*')) or (('Command Line' like '*llama_selfextract,prebuilt*' and 'Command Line' like '*internal/implant/main.go*')) ))",
+  "sigma_id": "c24c2aae-c27a-5d81-ad3b-4814a9c3e4c8",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1587.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1587.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "virga",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Red teams and researchers building Virga beacons"
+  ]
+}

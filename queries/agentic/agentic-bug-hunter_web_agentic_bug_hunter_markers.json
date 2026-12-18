@@ -1,0 +1,39 @@
+{
+  "title": "Agentic Bug Hunter Scanner Markers in Web Logs",
+  "description": "Detects requests from the Agentic Bug Hunter toolkit (awarexone/Agentic-Bug-Hunter at 82f4512e): the user agents its\nscanners and verifiers set (agentic-bug-hunter/<tool>), the user agent of its password spray and wordlist crawl\n(Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Bug-Bounty-Research), its WAF analyzer user agent, the WAF\nbaseline parameter _waftest=, the CRLF canary Set-Cookie:crlftest=1, the DOM XSS hook window.__cbbx and the SAML\ncontrol path /saml-control-<number>. All strings are fixed in the scripts.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like 'agentic-bug-hunter/*') or ('User Agent' like '*Bug-Bounty-Research') or ('User Agent' like '*waf-response-analyzer/1.0*') or (('Query String' like '*_waftest=*' or 'Query String' like '*window.__cbbx*')) or (('URI Path' like '*crlftest=1*' or 'URI Path' like '*/saml-control-*')) ))",
+  "sigma_id": "6e8b9896-8608-56e0-96ed-a67d31fe57cb",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "agentic-bug-hunter",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Bug bounty hunters testing your applications with Agentic Bug Hunter under a program's rules"
+  ]
+}

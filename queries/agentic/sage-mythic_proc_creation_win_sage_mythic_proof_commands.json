@@ -1,7 +1,7 @@
 {
   "title": "Sage (Mythic) Proof Marker or Proof File in a Command Line",
   "description": "Detects the default proof markers, proof file names and PFX password prefix that Sage, the AI operator for the Mythic C2\nframework, puts into the commands its tasks run on Windows hosts: the WMI remote command\n\"cmd.exe /c echo SAGE_REMOTE_EXEC_PROOF_<host>_<callback> & whoami & hostname & echo ... > C:\\Windows\\Temp\\sage_remote_exec_...\"\n(a child of WmiPrvSE.exe), the wmic and scheduled-task fallbacks that read the same file back, the CA key export\n\"certutil.exe -f -p SagePfx-v1-... -backupKey C:\\Windows\\Temp\\sage_ca_export_<slug>_backup\", certificate enrolment in\n%TEMP%\\sage_cert_enroll_<slug>, and the GPO task proof \"whoami > C:\\Users\\Public\\sage_gpo_<slug>_whoami.txt\".\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( (('Command Line' like '*SAGE_REMOTE_EXEC_PROOF_*' or 'Command Line' like '*SAGE_EP_ADJUST_PROOF*' or 'Command Line' like '*SAGE_CA_EXPORT_PROOF*' or 'Command Line' like '*SAGE_CERT_ENROLL_PROOF*' or 'Command Line' like '*SAGE_CERT_AUTH_PROOF*' or 'Command Line' like '*SagePfx-v1-*')) or (('Command Line' like '*\\\\sage_remote_exec*' or 'Command Line' like '*\\\\sage_ep_adjust*' or 'Command Line' like '*\\\\sage_ca_export_*' or 'Command Line' like '*\\\\sage_ca_dpapi_*' or 'Command Line' like '*\\\\sage_forged_cert_*' or 'Command Line' like '*\\\\sage_ca_signing_*' or 'Command Line' like '*\\\\sage_cert_enroll_*' or 'Command Line' like '*\\\\sage_gpo_*')) ))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (( (('Command Line' like '*SAGE_REMOTE_EXEC_PROOF_*' or 'Command Line' like '*SAGE_EP_ADJUST_PROOF*' or 'Command Line' like '*SAGE_CA_EXPORT_PROOF*' or 'Command Line' like '*SAGE_CERT_ENROLL_PROOF*' or 'Command Line' like '*SAGE_CERT_AUTH_PROOF*' or 'Command Line' like '*SagePfx-v1-*')) or (('Command Line' like '*\\\\sage_remote_exec*' or 'Command Line' like '*\\\\sage_ep_adjust*' or 'Command Line' like '*\\\\sage_ca_export_*' or 'Command Line' like '*\\\\sage_ca_dpapi_*' or 'Command Line' like '*\\\\sage_forged_cert_*' or 'Command Line' like '*\\\\sage_ca_signing_*' or 'Command Line' like '*\\\\sage_cert_enroll_*' or 'Command Line' like '*\\\\sage_gpo_*')) ))",
   "sigma_id": "2ae9dac8-6526-5252-b96a-097fbfd8004f",
   "level": "high",
   "stig_category": "CAT I",
@@ -27,10 +27,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "sage-mythic",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized red-team engagements run with Sage in Mythic"

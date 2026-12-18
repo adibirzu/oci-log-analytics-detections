@@ -1,0 +1,29 @@
+title: HexStrike Tool API Requested Through a Proxy
+id: c4520661-3276-5c29-932a-38a5620eea04
+status: experimental
+description: 'Detects an MCP client driving a remote HexStrike server: requests to
+  /api/tools/<tool> or /api/command on port 8888.
+
+  '
+references:
+- https://github.com/0x4m4/hexstrike-ai
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/hexstrike/sigma/proxy/proxy_hexstrike_tool_api.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-21
+tags:
+- attack.command-and-control
+- attack.t1071.001
+logsource:
+  category: proxy
+detection:
+  selection_path:
+    c-uri|contains:
+    - :8888/api/tools/
+    - :8888/api/command
+  condition: selection_path
+falsepositives:
+- Authorized tests with HexStrike
+level: medium
+sigma_value_escapes: true
+version: 1

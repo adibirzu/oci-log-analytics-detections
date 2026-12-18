@@ -1,0 +1,38 @@
+title: DNS Query for Payload Hosts Active in ARTEX Operator Toolkits
+id: bfe42b74-3709-50d9-ab8c-33f20bd53185
+status: experimental
+description: 'Detects lookups for payload hosts that ThreatDefence saw active in ARTEX
+  operator toolkits on November 20, 2026.
+
+  Fortinet separately reports the vietnam852.com hosts serving Gh0st RAT and an XMRig
+  miner to brute-forced SQL Servers.
+
+  '
+references:
+- https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+- https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/artex/sigma/dns_query/dns_query_artex_toolkit_payload_hosts.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-20
+modified: 2026-11-23
+tags:
+- attack.command-and-control
+- attack.t1105
+logsource:
+  category: dns_query
+detection:
+  selection:
+  - QueryName:
+    - vietnam852.com
+    - zhzy999.net
+    - jiancai008.com
+  - QueryName|endswith:
+    - .vietnam852.com
+    - .zhzy999.net
+    - .jiancai008.com
+  condition: selection
+falsepositives:
+- Unknown
+level: high
+sigma_value_escapes: true
+version: 1

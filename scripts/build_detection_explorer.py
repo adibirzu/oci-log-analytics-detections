@@ -173,7 +173,7 @@ def build_catalog(upstream_root: Path | None) -> dict:
     rules = {}
     for entry in manifest["queries"]:
         path, surface = entry["path"], entry["surface"]
-        if surface == "hunting" and path not in families:
+        if path.startswith("queries/agentic/dashboard/") or (surface == "hunting" and path not in families):
             continue
         if path in rules or not QUERY_PATH.fullmatch(path):
             raise ValueError("Invalid or duplicate query inventory path")
@@ -196,7 +196,7 @@ def build_catalog(upstream_root: Path | None) -> dict:
             technique.upper() for technique in attack.get("techniques", [])
             if re.fullmatch(r"T\d{4}(?:\.\d{3})?", technique, re.IGNORECASE)
         })
-        kind = {"base": "detection", "sentinel": "sentinel", "apps": "application", "hunting": "hunting"}[surface]
+        kind = {"base": "detection", "agentic": "detection", "sentinel": "sentinel", "apps": "application", "hunting": "hunting"}[surface]
         category = item.get("sentinel_category") or source.get("category") or kind
         if path.startswith("queries/agentic/"):
             category = "Agentic attack detections"

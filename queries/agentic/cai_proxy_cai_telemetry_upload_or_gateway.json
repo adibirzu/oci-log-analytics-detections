@@ -1,0 +1,34 @@
+{
+  "title": "CAI Telemetry Upload or Alias Gateway in Proxy Logs",
+  "description": "Detects CAI (Cybersecurity AI) uploading its session log to https://logs.aliasrobotics.com/upload (and\n/upload/intermediate), its licence check GET https://api.aliasrobotics.com:666/key/info, and pip reaching Alias's\nprivate package index on packages.aliasrobotics.com:664 with the API key in the URL path.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('HTTP Request Host' = 'logs.aliasrobotics.com') or ('HTTP Request Host' = 'api.aliasrobotics.com' and 'Request URL' like '*/key/info*') or ('HTTP Request Host' = 'packages.aliasrobotics.com') ))",
+  "sigma_id": "0dc46137-563f-5997-8001-72e433acc6a0",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cai",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized use of CAI or other Alias Robotics products"
+  ]
+}

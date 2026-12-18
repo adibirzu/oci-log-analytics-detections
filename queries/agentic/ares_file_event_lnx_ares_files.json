@@ -1,0 +1,37 @@
+{
+  "title": "Ares Working Files on Its Attack Box",
+  "description": "Detects files Ares (dreadnode/ares) writes on the host that runs it: Kerberos tickets in /tmp/ares-tickets\n(privesc/delegation.rs:166, privesc/trust.rs:133) and their <ticket>.krb5.conf, the relay working folder\n/tmp/ares_relay_<random>/ with relay.log and coerce.log (coercion.rs:815-822), Shadow Credentials exports\n<temp>/ares_shadowcred_* (acl.rs:270,409-418), the SQL hive folder <temp>/ares-hive-<uuid> (lateral/mssql.rs:558),\nworker and orchestrator logs in /var/log/ares/ and transcripts in ~/.ares/sessions/ and reports in ~/.ares/reports/\n(agent_loop/config.rs:319-345, orchestrator/blue/investigation.rs:555).\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and ((('Target Filename' like '*/tmp/ares-tickets/*' or 'Target Filename' like '*/tmp/ares_relay_*' or 'Target Filename' like '*/ares_shadowcred_*' or 'Target Filename' like '*/ares-hive-*' or 'Target Filename' like '*/var/log/ares/*' or 'Target Filename' like '*/.ares/sessions/*' or 'Target Filename' like '*/.ares/reports/*')))",
+  "sigma_id": "803df3dd-f368-5641-8c18-8866ecce2778",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.credential-access",
+    "attack.t1558",
+    "attack.t1557.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "credential-access"
+    ],
+    "techniques": [
+      "T1558",
+      "T1557.001"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "ares",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized Ares deployments",
+    "Other software that uses an ares folder under /var/log or the home directory"
+  ]
+}

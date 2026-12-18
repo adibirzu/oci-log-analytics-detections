@@ -1,0 +1,39 @@
+{
+  "title": "BreachWeave (tch-agent) Web Console, Solver Container or Image Build Started",
+  "description": "Detects the BreachWeave multi-agent pentest platform (package tch-agent) on a host: the web console started from\nthe source tree (bun run apps/cli/src/main.ts web) or a compiled tch-agent binary, the docker run that starts a\nsolver container named tch-solver-<id> with the host's tch-agent binary mounted at /opt/tch-agent/tch-agent, the\nsolver RPC process inside that container, the docker buildx build of the tch-agent:latest solver image, and the\nbun compile of the Linux solver binary into ~/.tch-agent/runtime/self/.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*apps/cli/src/main.ts web*' or 'Command Line' like '*tch-agent-linux-x64 web*' or 'Command Line' like '*tch-agent-darwin-arm64 web*' or 'Command Line' like '*tch-agent-darwin-x64 web*' or 'Command Line' like '*tch-agent-windows-x64.exe web*')) or (('Command Line' like '*--name tch-solver-*' and 'Command Line' like '*/opt/tch-agent/tch-agent*')) or ('Command Line' like '*/opt/tch-agent/tch-agent solver rpc*') or ('Command Line' like '*ai.tch-agent.dockerfile-sha256=*') or (('Command Line' like '*scripts/build.ts*' and 'Command Line' like '*bun-linux-x64-baseline*' and 'Command Line' like '*/.tch-agent/runtime/self/tch-agent-linux-x64*')) ))",
+  "sigma_id": "90eaf5e0-cc8c-51ce-acdb-aaa55a3bd0b6",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1610",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1610",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "breachweave",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Red teams, CTF teams and researchers running BreachWeave"
+  ]
+}

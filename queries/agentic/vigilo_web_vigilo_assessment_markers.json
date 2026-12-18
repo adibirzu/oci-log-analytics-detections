@@ -1,0 +1,39 @@
+{
+  "title": "Vigilo Assessment Markers in Web Logs",
+  "description": "Detects a Vigilo assessment reaching a web server: the user agent Vigilo-Greybox/1 (authorised security test) on\nevery grey-box request, the user agent Vigilo-Preflight/1.0 on the reachability check at the start of a white-box\nrun, the probe host vigilo-probe-<hex>.invalid in redirect parameters, the callback check tokens\nvigilo-callback-<hex> and vigilo-control-<hex>, and the soft-404 baseline path /vgl-<hex>. All strings are in the\nVigilo code (certeu/vigilo) at 82c2d353. Vigilo is a CERT-EU tool for assessing your own applications.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' like 'Vigilo-Greybox/*' or 'User Agent' like 'Vigilo-Preflight/*')) or (('Query String' like '*vigilo-probe-*' or 'Query String' like '*vigilo-callback-*' or 'Query String' like '*vigilo-control-*')) or (('URI Path' like '*vigilo-callback-*' or 'URI Path' like '*vigilo-control-*')) ))",
+  "sigma_id": "6a4e502c-ff5f-5909-bff7-251c78718093",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "vigilo",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Agreed Vigilo assessments of your applications"
+  ]
+}

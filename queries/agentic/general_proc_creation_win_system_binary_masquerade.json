@@ -1,7 +1,7 @@
 {
   "title": "Windows System Binary Name Running From the Wrong Folder",
   "description": "Detects smss.exe, winlogon.exe, dllhost.exe, sihost.exe and MicrosoftEdgeUpdate.exe started from a folder\nother than their real one. A toolkit active in ARTEX operations ships Gh0st RAT as winlogon.exe and an XMRig\nminer as MicrosoftEdgeUpdate.exe, downloaded into user-writable folders.\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (( (('Process Name' like '*\\\\smss.exe' or 'Process Name' like '*\\\\winlogon.exe' or 'Process Name' like '*\\\\dllhost.exe' or 'Process Name' like '*\\\\sihost.exe')) and not (('Process Name' like 'C:\\\\Windows\\\\System32\\\\*' or 'Process Name' like 'C:\\\\Windows\\\\SysWOW64\\\\*')) ) or ( ('Process Name' like '*\\\\MicrosoftEdgeUpdate.exe') and not (('Process Name' like '*\\\\Microsoft\\\\EdgeUpdate\\\\*' or 'Process Name' like '*\\\\Microsoft\\\\Temp\\\\*')) ))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (( (('Process Name' like '*\\\\smss.exe' or 'Process Name' like '*\\\\winlogon.exe' or 'Process Name' like '*\\\\dllhost.exe' or 'Process Name' like '*\\\\sihost.exe')) and not (('Process Name' like 'C:\\\\Windows\\\\System32\\\\*' or 'Process Name' like 'C:\\\\Windows\\\\SysWOW64\\\\*')) ) or ( ('Process Name' like '*\\\\MicrosoftEdgeUpdate.exe') and not (('Process Name' like '*\\\\Microsoft\\\\EdgeUpdate\\\\*' or 'Process Name' like '*\\\\Microsoft\\\\Temp\\\\*')) ))",
   "sigma_id": "d7ffbe3f-7838-53ca-89cc-d441a1088634",
   "level": "high",
   "stig_category": "CAT I",
@@ -21,10 +21,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Unknown"

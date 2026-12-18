@@ -37,4 +37,5 @@ falsepositives:
 - An operator who names test machine accounts ARES- followed by eight hex digits by
   hand
 level: high
+sigma_value_escapes: true
 version: 1

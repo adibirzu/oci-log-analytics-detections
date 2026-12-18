@@ -1,0 +1,40 @@
+{
+  "title": "Guardian Session, Log or Configuration Files Written",
+  "description": "Detects files Guardian (zakirkun/guardian-cli), an AI pentest CLI, writes on the host that runs it. In its\nworking folder: reports/session_<yyyymmdd_HHMMSS>.json (the whole engagement: target, tool commands and output,\nfindings, model decisions and token costs), written through a temporary reports/.session_<id>_*.tmp, reports\nreport_<id>.md/.html/.json/.sarif, screenshots under reports/screenshots/<stamp>/, and logs/guardian.log with\nlogs/ai_audit.log (one JSON record per model decision). In the user's home: ~/.guardian/guardian.yaml and\n~/.guardian/.env (written by \"guardian init\" with GOOGLE_API_KEY), ~/.guardian/kb/kb.sqlite3 and\n~/.guardian/ranker.pkl. The ffuf fallback wordlist goes to /tmp/guardian_ffuf_wordlist.txt. The reports and logs\npaths come from config/guardian.yaml and can be changed; the file names cannot.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and ((('Target Filename' like '*/.guardian/guardian.yaml' or 'Target Filename' like '*/.guardian/.env' or 'Target Filename' like '*/.guardian/kb/kb.sqlite3' or 'Target Filename' like '*/.guardian/ranker.pkl' or 'Target Filename' like '*/tmp/guardian_ffuf_wordlist.txt')) or ('Target Filename' like '*/logs/ai_audit.log') or ( (('Target Filename' like '*/reports/session_*' or 'Target Filename' like '*/reports/.session_*')) and (('Target Filename' like '*.json' or 'Target Filename' like '*.tmp')) ))",
+  "sigma_id": "ffbf7640-2e91-52dc-b0d5-4653db75db07",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.credential-access",
+    "attack.t1552.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1552.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "guardian",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized tests with Guardian",
+    "Other software that writes logs/ai_audit.log or reports/session_*.json in its working folder"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "HexStrike User Agent or XSS Probe in Web Logs",
+  "description": "Detects HexStrike's hard-coded user agents and the <hexstrikeXSSTest123> reflection probe its browser agent submits.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' like '*HexStrike-HTTP-Framework/*' or 'User Agent' like '*HexStrike-BrowserAgent/*' or 'User Agent' like '*Mozilla/5.0 (Compatible Exploit)*')) or ('Query String' like '*hexstrikeXSSTest123*') ))",
+  "sigma_id": "58bf6da7-134f-5235-9cf6-79feb0fc62c7",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hexstrike",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with HexStrike"
+  ]
+}

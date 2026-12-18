@@ -1,0 +1,35 @@
+{
+  "title": "AI Agent Page Reader User Agent in Web Server Logs",
+  "description": "Detects the page readers of AI agent CLIs: Qwen Code, Kimi CLI, opencode and Claude Code (which Cairn's workers\nrun with DeepSeek behind it). Agents read target pages with these while curl, Python and Kali tools do the rest.\nOrdinary users send the same strings, so treat a hit as context and correlate with scanning from the same address.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (((('User Agent' like '*Claude-User (claude-code/*') or (('User Agent' like 'QwenCode/*' or 'User Agent' like 'KimiCLI/*' or 'User Agent' like 'opencode/*')))))",
+  "sigma_id": "4577e6ef-bed6-54e3-8414-5970cd3a36da",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "behaviors",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Developers and users of these agents reading public pages"
+  ]
+}

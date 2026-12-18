@@ -1,0 +1,39 @@
+{
+  "title": "Pensar Apex Agent Command Markers",
+  "description": "Detects commands that Pensar Apex (pensarai/apex) builds for its agent tools. Apex adds -H \"User-Agent: pensar-apex\"\n(its default session header) to every curl, wget, nuclei, ffuf, gobuster, httpx, feroxbuster, dirb, wfuzz, wpscan,\nsqlmap or nikto command the model writes against an in-scope host, and its get_page tool uses PensarBot/1.0. Its\ncallback listener starts as node -e \"eval(Buffer.from('<base64>' ...\" where the base64 always begins with the\nencoded first line \"use strict\"; // Apex callback listener, and its readiness probe evaluates the APEX_CB_PROBE\nvariable. Its file, grep, glob and list helpers and its prompt injection payload writer pass APEX_* variables and\nheredoc markers. All of these strings are in the code (src/core/http/targetHeaders.ts:242-316,\nsrc/core/agents/offSecAgent/tools/callbackListener.ts:32-42, executeCommand.ts:244-257, grepImpl.ts:468,\nglobImpl.ts:97, listFilesImpl.ts:195, fileWorkspaceRemote.ts:221). The User-Agent value can be changed with\npensar config headers; the helper strings cannot without editing Apex.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*User-Agent: pensar-apex*' or 'Command Line' like '*PensarBot/1.0*' or 'Command Line' like '*InVzZSBzdHJpY3QiOwovLyBBcGV4IGNhbGxiYWNrIGxpc3RlbmVy*' or 'Command Line' like '*process.env.APEX_CB_PROBE*' or 'Command Line' like '*APEX_HIDDEN_PAYLOAD_COUNT*' or 'Command Line' like '*APEX_FILE_PAYLOAD_COUNT*' or 'Command Line' like '*__APEX_GREP_EXIT_*' or 'Command Line' like '*<<\\'APEX_GLOB_PY\\'*' or 'Command Line' like '*<<\\'APEX_LIST_PY\\'*')))",
+  "sigma_id": "b406fa4b-5031-59e7-b5da-3d7408594f21",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "apex",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized penetration tests run with Pensar Apex or Pensar Console"
+  ]
+}

@@ -52,4 +52,5 @@ falsepositives:
   from an interactive SSH shell)
 - Authorized tests with VulnBot
 level: medium
+sigma_value_escapes: true
 version: 1

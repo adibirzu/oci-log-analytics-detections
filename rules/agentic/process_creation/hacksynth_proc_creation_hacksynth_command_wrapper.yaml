@@ -39,4 +39,5 @@ falsepositives:
 - Health checks and scripts run with docker exec that wrap a command in timeout and
   bash
 level: low
+sigma_value_escapes: true
 version: 1

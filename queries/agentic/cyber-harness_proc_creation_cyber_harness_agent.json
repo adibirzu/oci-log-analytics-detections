@@ -1,0 +1,40 @@
+{
+  "title": "cyber-harness Agent, Node or Web Hub Started",
+  "description": "Detects cyber-harness (chainreactors/cyber-harness, formerly AIScan) on a host: its release binaries cyber-scan,\ncyber-harness and cyber-audit (aiscan and aiscan-full up to v1.0.0-rc9), a node started with --server-url and\n--node-name, which carries the Hub access key in the URL, and the Quick Connect installer the Hub generates, which\ndownloads a release zip to a temporary node.zip (cyber-node-<guid> on Windows) and starts the node.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/cyber-scan' or 'Process Name' like '*\\\\cyber-scan.exe' or 'Process Name' like '*/cyber-harness' or 'Process Name' like '*\\\\cyber-harness.exe' or 'Process Name' like '*/cyber-audit' or 'Process Name' like '*\\\\cyber-audit.exe' or 'Process Name' like '*/aiscan' or 'Process Name' like '*\\\\aiscan.exe' or 'Process Name' like '*/aiscan-full' or 'Process Name' like '*\\\\aiscan-full.exe')) or (('Command Line' like '*--server-url http*' and 'Command Line' like '*--node-name*')) or (('Command Line' like '*chainreactors/cyber-harness/releases/*' or 'Command Line' like '*chainreactors/aiscan/releases/*')) or (('Command Line' like '*cyber-node-*' and 'Command Line' like '*node.zip*')) ))",
+  "sigma_id": "ebb09efa-4f08-5fdf-8988-d6fd6ae3fa13",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-harness",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Security teams running cyber-harness for authorized tests",
+    "Another program named cyber-scan or aiscan"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "title": "Hexstrike-redteam BOAZ Evasive Payload Build",
   "description": "Detects the command Hexstrike-redteam's server runs when an AI assistant asks it for an evasive payload:\npython3 <dir>/BOAZ_beta/Boaz.py -f <dir>/BOAZ_beta/<input> -o <dir>/BOAZ_beta/<output>, started by hexstrike_server.py\nwith BOAZ_beta as the working folder. Through the MCP client the command also carries -l <loader> -c <compiler>\n-t <shellcode type> (defaults -l 16 -c mingw -t donut). A Boaz.py run outside HexStrike matches too, which is\nstill a Windows payload being wrapped for evasion on a Linux host.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Command Line' like '*/BOAZ_beta/Boaz.py*') or ('Parent Command Line' like '*hexstrike_server.py*' and ('Command Line' like '*Boaz.py*' and 'Command Line' like '* -f *' and 'Command Line' like '* -o *')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Command Line' like '*/BOAZ_beta/Boaz.py*') or ('Parent Command Line' like '*hexstrike_server.py*' and ('Command Line' like '*Boaz.py*' and 'Command Line' like '* -f *' and 'Command Line' like '* -o *')) ))",
   "sigma_id": "ce9f3452-ef61-53d3-bb9e-fa7bdf6d0bf4",
   "level": "high",
   "stig_category": "CAT I",
@@ -25,11 +25,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "hexstrike-redteam",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Red teams building payloads with BOAZ for an agreed engagement"

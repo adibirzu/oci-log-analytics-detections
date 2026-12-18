@@ -1,0 +1,37 @@
+{
+  "title": "BreachWeave NPS Client Download or Console Event Stream in Proxy Logs",
+  "description": "Detects two BreachWeave paths in proxy logs: a host fetching the NPS client from an operator bridge under\n/files/nps/npc_windows_amd64.exe or /files/nps/npc_linux_amd64 (the shipped skills' download path), and a browser\nopening a BreachWeave console event stream with its JWT in the query string (the pentest branch adds ?token= to\nevery EventSource URL).\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and ((('Request URL' like '*/files/nps/npc_windows_amd64.exe*' or 'Request URL' like '*/files/nps/npc_windows_386.exe*' or 'Request URL' like '*/files/nps/npc_linux_amd64*')) or ( ('Request URL' matches '(?is)^.*/stream[?]token=eyJ.*$') and (('Request URL' like '*/api/runtime/*' or 'Request URL' like '*/api/challenges/*')) ))",
+  "sigma_id": "41e07cb9-d750-50e6-82c8-bc9a77277444",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1105",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1105",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "breachweave",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "NPS deployments that publish their client under /files/nps/",
+    "Other web apps whose event stream path ends in /stream and that pass a JWT as token="
+  ]
+}

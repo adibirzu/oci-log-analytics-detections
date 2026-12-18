@@ -1,0 +1,39 @@
+{
+  "title": "Agentic Bug Hunter Out-of-Band Payload Marker Resolved",
+  "description": "Detects a host resolving a name built by Agentic Bug Hunter's OOB helper (awarexone/Agentic-Bug-Hunter at 82f4512e,\nbughunter/tools/oob_listener.py): a first label of ssrf-, xxe-, sqli-, rce- or log4j- followed by 12 hex characters,\nin front of the operator's interactsh host. A server that resolves one ran an injected SSRF, XXE, SQL, command or\nLog4Shell payload.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and (('Query Name' matches '(?:^(ssrf|xxe|sqli|rce|log4j)-[0-9a-f]{12}\\\\.)(?s:.*)'))",
+  "sigma_id": "9de3c394-884f-534e-b3a0-1db0acd835bc",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.command-and-control",
+    "attack.t1071.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1190",
+      "T1071.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "agentic-bug-hunter",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Hosts with names that start with one of the class words and 12 hex characters"
+  ]
+}

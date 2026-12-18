@@ -1,7 +1,7 @@
 {
   "title": "Ares Worker Starting Active Directory Attack Tools",
   "description": "Detects an Ares (dreadnode/ares) worker process starting the attack tools it wraps. The worker is the single ares\nbinary (installed as /usr/local/bin/ares, run as \"ares worker\" or \"ares orchestrator\") and starts every tool as a\ndirect child with tokio Command, with no shell in between (ares-tools/src/executor.rs:348-370): impacket-*,\nnetexec or nxc, certipy, bloodyAD, pywhisker, Responder, coercer, hashcat under nice, and the others in its\ndispatch table (ares-tools/src/lib.rs). The parent name ares is a common word, so the rule also needs one of the\ntools.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ('Parent Process Name' like '*/ares') and (('Command Line' like '*impacket-*' or 'Command Line' like '*netexec*' or 'Command Line' like '*nxc *' or 'Command Line' like '*certipy*' or 'Command Line' like '*bloodyAD*' or 'Command Line' like '*pywhisker*' or 'Command Line' like '*pygpoabuse*' or 'Command Line' like '*responder*' or 'Command Line' like '*coercer*' or 'Command Line' like '*petitpotam*' or 'Command Line' like '*dfscoerce*' or 'Command Line' like '*bloodhound-python*' or 'Command Line' like '*hashcat*' or 'Command Line' like '*lsassy*' or 'Command Line' like '*evil-winrm*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ('Parent Process Name' like '*/ares') and (('Command Line' like '*impacket-*' or 'Command Line' like '*netexec*' or 'Command Line' like '*nxc *' or 'Command Line' like '*certipy*' or 'Command Line' like '*bloodyAD*' or 'Command Line' like '*pywhisker*' or 'Command Line' like '*pygpoabuse*' or 'Command Line' like '*responder*' or 'Command Line' like '*coercer*' or 'Command Line' like '*petitpotam*' or 'Command Line' like '*dfscoerce*' or 'Command Line' like '*bloodhound-python*' or 'Command Line' like '*hashcat*' or 'Command Line' like '*lsassy*' or 'Command Line' like '*evil-winrm*')) ))",
   "sigma_id": "4ab84c38-598f-5d0e-b311-fcce7d97a466",
   "level": "medium",
   "stig_category": "CAT II",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "ares",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized Ares operations",

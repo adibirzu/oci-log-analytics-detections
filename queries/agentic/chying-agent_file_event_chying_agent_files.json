@@ -1,0 +1,35 @@
+{
+  "title": "CHYing-agent Work Folder, Database or Log Files Written",
+  "description": "Detects files CHYing-agent writes on the operator's host or in its tools container: the per-target work folder\nagent-work/ctf/<Category>/<challenge>/ with findings.log, attack_timeline.md, progress.md, dumps/commands.log and\npoc_scripts/poc_<time>.py, its SQLite database data/chying.db, its run logs logs/chying_agent_<time>.log, and the\ndata folder ~/.taie/null-zone/ of its Null Zone contest skills.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( ('Target Filename' like '*/agent-work/ctf/*' and ('Target Filename' like '*/findings.log' or 'Target Filename' like '*/attack_timeline.md' or 'Target Filename' like '*/dumps/commands.log' or 'Target Filename' like '*/dumps/execution_summary.md' or 'Target Filename' like '*/dumps/reflection_history.md')) or (('Target Filename' like '*/agent-work/ctf/*' and 'Target Filename' like '*/poc_scripts/poc_*') and 'Target Filename' like '*.py') or ('Target Filename' like '*/data/chying.db') or ('Target Filename' like '*/logs/chying_agent_*' and 'Target Filename' like '*.log') or ('Target Filename' like '*/.taie/null-zone/*') ))",
+  "sigma_id": "56e2db42-5bb1-5724-bd1e-c939642cb0fe",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "chying-agent",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams and contest players running CHYing-agent"
+  ]
+}

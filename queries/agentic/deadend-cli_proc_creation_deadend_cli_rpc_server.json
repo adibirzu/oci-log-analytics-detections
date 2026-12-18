@@ -1,0 +1,35 @@
+{
+  "title": "Deadend CLI Agent Backend or Launcher Started",
+  "description": "Detects Deadend CLI, an autonomous web application penetration testing agent. The Bun terminal UI (deadend) starts\nits Python JSON-RPC backend as a child process, either the installed PyOxidizer build through the wrapper\n~/.cache/deadend/bin/deadend.sh (or ~/.cache/deadend/server/deadend.sh from install.sh) with\n--log-file ~/.cache/deadend/logs/rpc-server-<ms>.log, or from source with uv run python -m deadend_cli.jsonrpc_server.\nThe PyPI package also installs a deadend-jsonrpc-server entry point.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*deadend*' and 'Command Line' like '*--log-file*' and 'Command Line' like '*rpc-server-*')) or (('Command Line' like '*deadend_cli.jsonrpc_server*' or 'Command Line' like '*deadend-jsonrpc-server*')) ))",
+  "sigma_id": "dbdc81db-59be-504a-b89a-ca0857eb1628",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "deadend-cli",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized penetration testers or researchers running Deadend CLI"
+  ]
+}

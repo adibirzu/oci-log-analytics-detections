@@ -1,0 +1,38 @@
+{
+  "title": "Custom AI Agent (burp-ai-agent) MCP Server Certificate or MCP Bridge",
+  "description": "Detects the Custom AI Agent Burp extension preparing its MCP server for remote use: the keytool command it runs to\nmake the self-signed CN=burp-mcp certificate when TLS is needed (mcp/McpTls.kt at b1738c0e), and the supergateway\nbridge its README tells MCP clients such as Claude Desktop to run against http://127.0.0.1:9876/sse.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*-genkeypair*' and 'Command Line' like '*CN=burp-mcp*')) or (('Command Line' like '*supergateway*' and 'Command Line' like '*:9876/sse*')) ))",
+  "sigma_id": "f39908c5-5234-5ef1-9ec1-f8ca7d491be7",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1587.003",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1587.003",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "burp-ai-agent",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Penetration testers and security teams who use the extension",
+    "Other Burp MCP extensions on the same default port, for the bridge selection"
+  ]
+}

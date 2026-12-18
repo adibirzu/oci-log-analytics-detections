@@ -1,0 +1,39 @@
+{
+  "title": "Blitz Strike SSRF Canary Fetched or Blitz Strike User Agent Through a Proxy",
+  "description": "Detects, in proxy logs, a request to http://httpbin.org/anything/blitzstrike-ssrf-canary, the URL Blitz Strike puts in\n23 URL-like parameters during run_engagement to find server-side request forgery. When one of your servers requests it,\nthe server fetched a URL an outside tester supplied: the SSRF worked. Also detects Blitz Strike's own user agents\nleaving a host that runs it. The strings are in the Blitz Strike code at 9d7a6ecb.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('Request URL' like '*blitzstrike-ssrf-canary*') or (('User Agent' like '*blitzstrike*' or 'User Agent' like '*BlitzStrike*')) ))",
+  "sigma_id": "f277be6f-0ef6-5aab-8185-bfd34dd06335",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1190",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "blitzstrike",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with Blitz Strike",
+    "The host of a tester who runs Blitz Strike (user agent branch)"
+  ]
+}

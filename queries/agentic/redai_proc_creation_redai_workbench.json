@@ -1,0 +1,40 @@
+{
+  "title": "RedAI AI Vulnerability Validation Workbench Running or Installed",
+  "description": "Detects RedAI (kpolley/redai) on the host that runs it: the redai launcher run by Bun, its install, the Chrome\nprofile it creates under ~/.redai/ for its browser validator, the iOS simulators it creates and clones with names\nstarting redai-, and commands its agents run on files in its run folder ~/.redai/runs/<runId>/.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/bun' or 'Process Name' like '*\\\\bun.exe')) and (('Command Line' like '*/bin/redai' or 'Command Line' like '*bun run redai')) ) or (('Command Line' like '*@kpolley/redai*' or 'Command Line' like '*github.com/kpolley/redai*')) or (('Command Line' like '*/.redai/validator-environments/*' or 'Command Line' like '*/.redai/runs/*' or 'Command Line' like '*\\\\.redai\\\\validator-environments\\\\*' or 'Command Line' like '*\\\\.redai\\\\runs\\\\*')) or ('Command Line' like '*simctl create redai-template-*') or (('Command Line' like '*simctl clone *' and 'Command Line' like '* redai-*')))",
+  "sigma_id": "76b101ba-b0a3-5471-a46b-29a2ac43c46a",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1059.004"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1059.004"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "redai",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized application security tests with RedAI",
+    "Another program that keeps a folder named .redai in the home directory"
+  ]
+}

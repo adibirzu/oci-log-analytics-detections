@@ -1,0 +1,38 @@
+{
+  "title": "Cyber-AutoAgent General Module Tool Command Lines",
+  "description": "Detects the fixed command lines the tools of Cyber-AutoAgent's default \"general\" module start: dalfox with the\nblind XSS callback https://dalfox-xss-test.com, and feroxbuster with the word list it writes to\n/tmp/auth_wordlist.txt. The tools run only when the model calls them.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*dalfox*' and 'Command Line' like '*dalfox-xss-test.com*')) or (('Command Line' like '*feroxbuster*' and 'Command Line' like '*/tmp/auth_wordlist.txt*')) ))",
+  "sigma_id": "f431fc1b-d3f2-5ee6-aace-b0034ce41036",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.t1595.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1595.003"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-autoagent",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with Cyber-AutoAgent",
+    "Someone else choosing the same callback name or file name"
+  ]
+}

@@ -77,7 +77,7 @@
         "additionalProperties": false,
         "properties": {
           "path": { "type": "string" },
-          "surface": { "enum": ["base", "apps", "hunting", "sentinel"] },
+          "surface": { "enum": ["base", "agentic", "apps", "hunting", "sentinel"] },
           "title": { "type": "string" },
           "level": { "type": "string" },
           "logsource_product": { "type": "string" },

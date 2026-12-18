@@ -1,7 +1,7 @@
 {
   "title": "Decepticon Sandbox, Agent Server or C2 Container Process",
   "description": "Detects processes that only Decepticon's containers start: the sandbox command daemon (python3 -m\ndecepticon_sandbox.server on port 9999), its web and browser runners (python3 -I -m decepticon_sandbox.web or\n.browser), the prompt hook that reports each command's exit status to tmux (@dcptn_completion), the LangGraph agent\nserver and time-window resumer, and the Sliver operator config the c2-sliver container creates for the decepticon\noperator. Needs process telemetry from inside containers (Linux EDR, auditd, Falco).\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*decepticon_sandbox.server*' or 'Command Line' like '*decepticon_sandbox.web*' or 'Command Line' like '*decepticon_sandbox.browser*' or 'Command Line' like '*@dcptn_completion*')) or (('Command Line' like '*decepticon.cli time-window-resume*' or 'Command Line' like '*/app/litellm_startup.py*')) or (('Command Line' like '*sliver-server operator*' and 'Command Line' like '*--name decepticon*')) or (('Command Line' like '*teamserver server*' and 'Command Line' like '*/opt/havoc/profiles/havoc.yaotl*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Command Line' like '*decepticon_sandbox.server*' or 'Command Line' like '*decepticon_sandbox.web*' or 'Command Line' like '*decepticon_sandbox.browser*' or 'Command Line' like '*@dcptn_completion*')) or (('Command Line' like '*decepticon.cli time-window-resume*' or 'Command Line' like '*/app/litellm_startup.py*')) or (('Command Line' like '*sliver-server operator*' and 'Command Line' like '*--name decepticon*')) or (('Command Line' like '*teamserver server*' and 'Command Line' like '*/opt/havoc/profiles/havoc.yaotl*')) ))",
   "sigma_id": "83265ac6-f94e-588e-9b1b-74fa1ece484d",
   "level": "high",
   "stig_category": "CAT I",
@@ -25,11 +25,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "decepticon",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized tests and research with Decepticon",

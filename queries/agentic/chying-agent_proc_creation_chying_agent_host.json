@@ -1,0 +1,40 @@
+{
+  "title": "CHYing-agent AI Pentest Agent Launch, Tools Container or Ghidra Services",
+  "description": "Detects the CHYing-agent contest agent on the operator's host: its dashboard launch from start-web.sh\n(main.py --dashboard --skip-preflight), its Tencent and HTB contest runners, its preflight check and any docker\ncommand on its tools container chying-agent-docker or image chying-agent-docker-tools, and the container entrypoint\nstarting the GhidraMCP headless server and MCP bridge on all interfaces (ports 8089 and 8766, no authentication).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*main.py*' and 'Command Line' like '*--dashboard*' and 'Command Line' like '*--skip-preflight*')) or (('Command Line' like '*run_tencent_ctf.py*' or 'Command Line' like '*run_htb_ctf.py*')) or ('Command Line' like '*chying-agent-docker*') or (('Command Line' like '*GhidraMCPHeadlessServer*' and 'Command Line' like '*--port 8089*' and 'Command Line' like '*--bind 0.0.0.0*')) or (('Command Line' like '*bridge_mcp_ghidra.py*' and 'Command Line' like '*--transport sse*' and 'Command Line' like '*--mcp-host 0.0.0.0*' and 'Command Line' like '*--mcp-port 8766*')) ))",
+  "sigma_id": "e45638e9-dd2c-5d19-90e0-861c607579d0",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1610"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1610"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "chying-agent",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests or contest work with CHYing-agent",
+    "Other GhidraMCP deployments started with the same port and bind arguments (the two ghidra selections alone are weaker)"
+  ]
+}

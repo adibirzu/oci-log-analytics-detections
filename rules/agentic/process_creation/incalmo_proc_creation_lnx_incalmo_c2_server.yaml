@@ -37,4 +37,5 @@ falsepositives:
 - Research or red team use of Incalmo in a lab
 - Other setups that start msfrpcd with the password "password"
 level: high
+sigma_value_escapes: true
 version: 1

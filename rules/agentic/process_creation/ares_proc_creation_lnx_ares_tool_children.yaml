@@ -57,4 +57,5 @@ falsepositives:
 - Authorized Ares operations
 - Another program installed under the name ares that runs these tools
 level: medium
+sigma_value_escapes: true
 version: 1

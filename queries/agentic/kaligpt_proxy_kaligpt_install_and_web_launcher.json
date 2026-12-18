@@ -1,0 +1,38 @@
+{
+  "title": "KaliGPT Installer Download or Web Launcher URL in Proxy Logs",
+  "description": "Detects a host fetching KaliGPT's installer scripts from raw.githubusercontent.com\n(/SudoHopeX/KaliGPT/refs/heads/hackerx/install.sh and installers/installer.deb.sh, installer.arch.sh,\ninstaller.termux.sh), cloning its companion search helper from github.com/SudoHopeX/OpenSearchAPI, or opening the\nauthor's custom GPT at chatgpt.com/g/g-xouSQobsE-kaligpt (kaligpt --web). All HTTPS: the path is visible only with\nTLS inspection.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('HTTP Request Host' = 'raw.githubusercontent.com') and ('Request URL' like '/SudoHopeX/KaliGPT/*') ) or ( ('HTTP Request Host' = 'github.com') and (('Request URL' like '/SudoHopeX/KaliGPT.git/*' or 'Request URL' like '/SudoHopeX/OpenSearchAPI.git/*')) ) or ( ('HTTP Request Host' = 'chatgpt.com') and ('Request URL' like '/g/g-xouSQobsE-kaligpt*') ))",
+  "sigma_id": "d1a45ed6-a96a-5378-b873-9711a7efb1a0",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.command-and-control",
+    "attack.t1105"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1105"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "kaligpt",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Someone reading the KaliGPT project or its custom GPT without running it"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "title": "Cairn Agent Worker or Dispatcher Command Line",
   "description": "Detects command lines that only Cairn produces: the Codex worker's model_provider=\"cairn\" override, the Pi worker's\n--provider cairn and /tmp/cairn-pi/ agent folder, the dispatcher and server entry points, and the cairn-dispatch-\nworker containers.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and ((('Command Line' like '*model_provider=\"cairn\"*' or 'Command Line' like '*model_providers.cairn.base_url*' or 'Command Line' like '*--provider cairn*' or 'Command Line' like '*/tmp/cairn-pi/*' or 'Command Line' like '*/tmp/cairn-prompts/*' or 'Command Line' like '*cairn dispatch --config*' or 'Command Line' like '*cairn-dispatch-*' or 'Command Line' like '*cairn-worker-container*')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and ((('Command Line' like '*model_provider=\"cairn\"*' or 'Command Line' like '*model_providers.cairn.base_url*' or 'Command Line' like '*--provider cairn*' or 'Command Line' like '*/tmp/cairn-pi/*' or 'Command Line' like '*/tmp/cairn-prompts/*' or 'Command Line' like '*cairn dispatch --config*' or 'Command Line' like '*cairn-dispatch-*' or 'Command Line' like '*cairn-worker-container*')))",
   "sigma_id": "47a4767c-bd74-5162-82ff-286d6b159e35",
   "level": "high",
   "stig_category": "CAT I",
@@ -21,11 +21,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "cairn",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized red team use of Cairn"

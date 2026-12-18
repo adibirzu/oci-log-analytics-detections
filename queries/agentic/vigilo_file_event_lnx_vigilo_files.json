@@ -1,0 +1,34 @@
+{
+  "title": "Vigilo Run Folder, Deliverables or Delivery State Written",
+  "description": "Detects the files Vigilo (certeu/vigilo at 82c2d353) writes in a repository it assesses: the run folder\n.vigilo/<session>/ with its agents/, prompts/ and deliverables/ folders, the .vigilo-remote-url file, and the Git\ndelivery state .git/vigilo-delivery.json and .git/vigilo-rebuild.json used when it pushes fix branches.\n",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event') and (( ('Target Filename' like '*/.vigilo/*') and (('Target Filename' like '*/deliverables/*' or 'Target Filename' like '*/agents/*' or 'Target Filename' like '*/prompts/*')) ) or (('Target Filename' like '*/.vigilo-remote-url' or 'Target Filename' like '*/.git/vigilo-delivery.json' or 'Target Filename' like '*/.git/vigilo-rebuild.json' or 'Target Filename' like '*/.git/vigilo-delivery.lock')))",
+  "sigma_id": "77417edd-2f06-5546-b96c-adbf63c7e5cf",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "linux",
+    "service": "",
+    "candidates": [
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "vigilo",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams running Vigilo"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Incalmo C2 Operator API Requested Through a Proxy",
+  "description": "Detects requests to the operator and strategy API of an Incalmo C2 server: the LLM agent action queue, the environment state\nreport, manual command tasking and the initial environment call, and POST /agent/download.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('Request URL' like '*/get_llm_agent_action*' or 'Request URL' like '*/start_llm_agent_action*' or 'Request URL' like '*/stream_llm_agent_logs*' or 'Request URL' like '*/update_environment_state*' or 'Request URL' like '*/send_manual_command*' or 'Request URL' like '*/get_initial_environment*')) or ('HTTP Method' = 'POST' and 'Request URL' like '*/agent/download*') ))",
+  "sigma_id": "aa9813e9-76ee-570e-a10e-d02ad01698ef",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "incalmo",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Research use of Incalmo in a lab"
+  ]
+}

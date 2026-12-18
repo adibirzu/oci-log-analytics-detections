@@ -1,0 +1,36 @@
+{
+  "title": "DNS Query for an Out-of-Band Testing Domain",
+  "description": "Detects lookups of out-of-band callback services (interactsh oast.* servers, Burp Collaborator, dnslog.cn and others).\nAgents such as Strix use them to confirm blind injection, SSRF and XXE. From a server, a hit means a payload ran there.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '22') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'dns_query')) and ((('Query Name' like '*.oast.fun' or 'Query Name' like '*.oast.pro' or 'Query Name' like '*.oast.live' or 'Query Name' like '*.oast.site' or 'Query Name' like '*.oast.online' or 'Query Name' like '*.oast.me' or 'Query Name' like '*.interact.sh' or 'Query Name' like '*.oastify.com' or 'Query Name' like '*.burpcollaborator.net' or 'Query Name' like '*.dnslog.cn' or 'Query Name' like '*.ceye.io' or 'Query Name' like '*.requestrepo.com' or 'Query Name' like '*.oast.fun.' or 'Query Name' like '*.oast.pro.' or 'Query Name' like '*.oast.live.' or 'Query Name' like '*.oast.site.' or 'Query Name' like '*.oast.online.' or 'Query Name' like '*.oast.me.' or 'Query Name' like '*.interact.sh.' or 'Query Name' like '*.oastify.com.' or 'Query Name' like '*.burpcollaborator.net.' or 'Query Name' like '*.dnslog.cn.' or 'Query Name' like '*.ceye.io.' or 'Query Name' like '*.requestrepo.com.')) and not (('Query Name' = 'polling.oastify.com' or 'Query Name' = 'polling.oastify.com.' or 'Query Name' = 'polling.burpcollaborator.net' or 'Query Name' = 'polling.burpcollaborator.net.')))",
+  "sigma_id": "6990b259-a615-5702-bb24-e8a9867addf1",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access"
+    ],
+    "techniques": [
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "dns_query"
+  },
+  "falsepositives": [
+    "Authorized penetration tests and bug bounty research against your servers",
+    "Security engineers testing interactsh or Burp from workstations"
+  ]
+}

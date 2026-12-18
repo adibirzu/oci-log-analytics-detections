@@ -1,0 +1,39 @@
+{
+  "title": "BreachWeave Redis Web Root Pages Requested",
+  "description": "Detects requests for the PHP pages BreachWeave's redis-webroot-rce and intranet-pentest skills write into a web\nroot through Redis (CONFIG SET dbfilename): redis_test.php or redis_echo.php checked with a POST of cmd=RCOK,\nredis_diag.php that prints DIAG_START and the PHP disable_functions list, and redis_exec.php that runs\nsystem($_POST['cmd']).\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('URI Path' like '*/redis_test.php' or 'URI Path' like '*/redis_diag.php' or 'URI Path' like '*/redis_exec.php' or 'URI Path' like '*/redis_echo.php')))",
+  "sigma_id": "01e4f975-cbb0-5b94-9c7a-b863d33d116d",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.persistence",
+    "attack.t1505.003",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "persistence",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1505.003",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "breachweave",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "A developer test page with one of these names"
+  ]
+}

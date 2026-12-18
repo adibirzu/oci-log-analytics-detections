@@ -1,7 +1,7 @@
 {
   "title": "SQL Server Spawns a Shell Through xp_cmdshell",
   "description": "Detects sqlservr.exe starting cmd.exe or PowerShell, the result of xp_cmdshell. The SQL Server toolkit seen in\nARTEX operations enables xp_cmdshell after brute-forcing the sa login, then downloads its loader.\n",
-  "query": "('Log Source' = 'Windows Sysmon Events' or 'Log Source' = 'Windows Sysmon Operational Logs' or 'Log Source' = 'SOC Windows Sysmon Logs') and (('Parent Process Name' like '*\\\\sqlservr.exe' and ('Process Name' like '*\\\\cmd.exe' or 'Process Name' like '*\\\\powershell.exe' or 'Process Name' like '*\\\\pwsh.exe' or 'Process Name' like '*\\\\certutil.exe' or 'Process Name' like '*\\\\bitsadmin.exe')))",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') and (('Parent Process Name' like '*\\\\sqlservr.exe' and ('Process Name' like '*\\\\cmd.exe' or 'Process Name' like '*\\\\powershell.exe' or 'Process Name' like '*\\\\pwsh.exe' or 'Process Name' like '*\\\\certutil.exe' or 'Process Name' like '*\\\\bitsadmin.exe')))",
   "sigma_id": "5a82242d-3e20-5373-9852-830e386a2253",
   "level": "high",
   "stig_category": "CAT I",
@@ -25,10 +25,12 @@
     "product": "windows",
     "service": "",
     "candidates": [
-      "Windows Sysmon Events",
-      "Windows Sysmon Operational Logs",
       "SOC Windows Sysmon Logs"
     ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Database jobs that use xp_cmdshell by design. Baseline per server"

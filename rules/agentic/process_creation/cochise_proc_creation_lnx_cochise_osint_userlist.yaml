@@ -39,4 +39,5 @@ detection:
 falsepositives:
 - Lab exercises that follow the Cochise setup by hand
 level: medium
+sigma_value_escapes: true
 version: 1

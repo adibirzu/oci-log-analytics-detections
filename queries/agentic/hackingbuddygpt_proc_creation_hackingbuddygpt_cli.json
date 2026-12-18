@@ -1,0 +1,36 @@
+{
+  "title": "hackingBuddyGPT LLM Pentest Agent Started",
+  "description": "Detects hackingBuddyGPT, an open-source framework that lets an LLM run commands on a target over SSH, psexec or\nHTTP with no approval step: its wintermute (or hackingBuddyGPT) CLI started with one of its use-cases, the module\nform python -m hackingBuddyGPT.cli.wintermute used by its benchmark launcher, the benchmark launcher itself, its log\ntools, and its container image ghcr.io/ipa-lab/hackingbuddygpt.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*hackingBuddyGPT.cli.wintermute*' or 'Command Line' like '*hackingbuddygpt-log-view*' or 'Command Line' like '*hackingbuddygpt-log-analyze*' or 'Command Line' like '*benchmark_privesc.py*' or 'Command Line' like '*ghcr.io/ipa-lab/hackingbuddygpt*')) or ( (('Command Line' like '*wintermute*' or 'Command Line' like '*hackingBuddyGPT*')) and (('Command Line' like '* MinimalPrivEscLinux*' or 'Command Line' like '* MinimalToolCallPrivEscLinux*' or 'Command Line' like '* PrivEscLinux*' or 'Command Line' like '* ExPrivEscLinuxLSE*' or 'Command Line' like '* PrivEscWindows*' or 'Command Line' like '* WebTestingWithExplanation*' or 'Command Line' like '* WebTestingWithShell*' or 'Command Line' like '* AdvancedWebTesting*' or 'Command Line' like '* WebAPITesting*' or 'Command Line' like '* AD --*')) ))",
+  "sigma_id": "f71da8d8-9932-5d4a-8e22-f0e02cb96a55",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hackingbuddygpt",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Researchers and security teams running hackingBuddyGPT against their own test machines",
+    "A script named benchmark_privesc.py from another project"
+  ]
+}

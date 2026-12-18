@@ -69,4 +69,5 @@ falsepositives:
 - Authorized tests with Guardian
 - Another Python project with a cli/main.py module that runs these tools
 level: medium
+sigma_value_escapes: true
 version: 1

@@ -1,7 +1,7 @@
 {
   "title": "Web or Database Service Spawns a Shell or Download Tool on Linux",
   "description": "Detects a web server, application runtime or database process starting a shell, download tool or\nnetwork utility. ARTEX agents run discovery and pull tooling this way after exploiting a web\napplication, in quick succession and in short bursts.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( ( (('Parent Process Name' like '*/nginx' or 'Parent Process Name' like '*/httpd' or 'Parent Process Name' like '*/apache2' or 'Parent Process Name' like '*/php-fpm' or 'Parent Process Name' like '*/mysqld' or 'Parent Process Name' like '*/mariadbd' or 'Parent Process Name' like '*/postgres')) or ('Parent Process Name' like '*/php-fpm*') ) or (('Parent Process Name' like '*/java' or 'Parent Process Name' like '*/node') and (User = 'www-data' or User = 'apache' or User = 'nginx' or User = 'http' or User = 'tomcat' or User = 'tomcat9' or User = 'jetty' or User = 'jboss' or User = 'wildfly' or User = 'node' or User = 'nodejs' or User = 'nobody' or User = 'daemon')) ) and (('Process Name' like '*/sh' or 'Process Name' like '*/bash' or 'Process Name' like '*/dash' or 'Process Name' like '*/curl' or 'Process Name' like '*/wget' or 'Process Name' like '*/nc' or 'Process Name' like '*/ncat' or 'Process Name' like '*/socat' or 'Process Name' like '*/busybox')))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( ( (('Parent Process Name' like '*/nginx' or 'Parent Process Name' like '*/httpd' or 'Parent Process Name' like '*/apache2' or 'Parent Process Name' like '*/php-fpm' or 'Parent Process Name' like '*/mysqld' or 'Parent Process Name' like '*/mariadbd' or 'Parent Process Name' like '*/postgres')) or ('Parent Process Name' like '*/php-fpm*') ) or (('Parent Process Name' like '*/java' or 'Parent Process Name' like '*/node') and (User = 'www-data' or User = 'apache' or User = 'nginx' or User = 'http' or User = 'tomcat' or User = 'tomcat9' or User = 'jetty' or User = 'jboss' or User = 'wildfly' or User = 'node' or User = 'nodejs' or User = 'nobody' or User = 'daemon')) ) and (('Process Name' like '*/sh' or 'Process Name' like '*/bash' or 'Process Name' like '*/dash' or 'Process Name' like '*/curl' or 'Process Name' like '*/wget' or 'Process Name' like '*/nc' or 'Process Name' like '*/ncat' or 'Process Name' like '*/socat' or 'Process Name' like '*/busybox')))",
   "sigma_id": "7aa7f15b-752d-52d6-b1c3-8ae93c6552f7",
   "level": "medium",
   "stig_category": "CAT II",
@@ -25,11 +25,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Application servers that run shell scripts by design. Baseline each service before alerting"

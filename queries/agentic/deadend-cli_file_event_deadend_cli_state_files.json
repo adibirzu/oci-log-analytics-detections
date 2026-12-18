@@ -1,0 +1,35 @@
+{
+  "title": "Deadend CLI Credential Wallet or Session Logs Written",
+  "description": "Detects files Deadend CLI writes on the host that runs it: the test-credential wallet copied on every start\n(~/.deadend/reusable_credentials.json; ~/.cache/deadend/memory/reusable_credentials.json in v0.1.15 and earlier),\nthe raw target responses of its requester tool (requester.jsonl) and the Python tool results\n(python_interpreter.jsonl) under ~/.cache/deadend/logs/, the backend log rpc-server-<ms>.log, and the\nPlaywright cookie state of each session (~/.deadend/agents/<agent>/<session>/auth_context/playwright_state.json).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.deadend/reusable_credentials.json' or 'Target Filename' like '*/.cache/deadend/memory/reusable_credentials.json')) or ('Target Filename' like '*/.cache/deadend/logs/*' and ('Target Filename' like '*/requester.jsonl' or 'Target Filename' like '*/python_interpreter.jsonl' or 'Target Filename' like '*.log')) or ('Target Filename' like '*/.deadend/agents/*' and 'Target Filename' like '*/auth_context/playwright_state.json') ))",
+  "sigma_id": "eff86319-406f-5534-b9ac-7ef50b199b05",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "deadend-cli",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized penetration testers or researchers running Deadend CLI"
+  ]
+}

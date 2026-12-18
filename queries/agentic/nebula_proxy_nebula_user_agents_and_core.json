@@ -1,0 +1,34 @@
+{
+  "title": "Nebula User Agents or Core API in Proxy Logs",
+  "description": "Detects requests Nebula (BerylliumSec/nebula) makes with its own user agents: nebula-chat (its terminal client\ntalking to a remote core), Nebula-Terminal/1 (its Kali containers checking their public address at api.ipify.org\nevery five minutes) and Nebula/3 knowledge-source-fetcher or -renderer (pages an operator adds as knowledge);\nand requests to a core's device pairing and tool result endpoints.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('User Agent' = 'nebula-chat' or 'User Agent' = 'Nebula-Terminal/1')) or ('User Agent' like 'Nebula/3 knowledge-source-*') or ('Request URL' like '*/api/v1/auth/pairings/redeem*') or (('Request URL' like '*/api/v1/automation-processes/*' and 'Request URL' like '*/results*')) ))",
+  "sigma_id": "b00826e7-74ff-5d22-94ea-2ae5a1d56015",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "nebula",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Penetration testers and security teams running Nebula"
+  ]
+}

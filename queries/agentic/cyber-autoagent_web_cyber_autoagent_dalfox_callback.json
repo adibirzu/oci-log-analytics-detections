@@ -1,0 +1,40 @@
+{
+  "title": "Cyber-AutoAgent Dalfox Blind XSS Callback in Web Logs",
+  "description": "Detects requests carrying the blind XSS callback https://dalfox-xss-test.com that Cyber-AutoAgent's general module\npasses to dalfox (-b). The dalfox payloads put it in the query string of the parameters it tests.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (('Query String' like '*dalfox-xss-test.com*'))",
+  "sigma_id": "68a4e040-8542-50f5-aa5b-a9c175c4b450",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-autoagent",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Cyber-AutoAgent",
+    "Other dalfox users who chose the same callback name"
+  ]
+}

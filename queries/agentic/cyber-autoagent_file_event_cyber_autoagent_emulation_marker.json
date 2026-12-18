@@ -1,0 +1,35 @@
+{
+  "title": "Cyber-AutoAgent Threat Emulation Marker File",
+  "description": "Detects a file named .emulation_marker_<TTP_ID>, which Cyber-AutoAgent's threat_emulation module tells the model\nto create for every technique it runs on a host. The name comes from the prompt, so the model may vary it.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and ((('Target Filename' like '*/.emulation_marker_*' or 'Target Filename' like '*\\\\.emulation_marker_*')))",
+  "sigma_id": "0c6cb7a4-5f3d-5f37-85e7-01bab7f4835c",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.execution",
+    "attack.t1059"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-autoagent",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized adversary emulation with Cyber-AutoAgent"
+  ]
+}

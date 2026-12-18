@@ -1,0 +1,39 @@
+{
+  "title": "BreachWeave (tch-agent) Home Folder, Solver State or Crawler Output Written",
+  "description": "Detects files BreachWeave writes on the host that runs it: ~/.tch-agent/config (auth.json, models.json,\nprovider-prefs.json, settings.json, users.json on the pentest branch), ~/.tch-agent/solvers/<id> and\narchive_solvers (startup.json, session, workspace), ~/.tch-agent/challenge, the compiled Linux solver binary in\n~/.tch-agent/runtime/self/, the marker file its solver image writes, and the .tch-networks-output folder of the\ntch-headless crawler its skill drives.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.tch-agent/config/*' or 'Target Filename' like '*/.tch-agent/solvers/*' or 'Target Filename' like '*/.tch-agent/archive_solvers/*' or 'Target Filename' like '*/.tch-agent/challenge/*' or 'Target Filename' like '*/.tch-agent/runtime/*' or 'Target Filename' like '*\\\\.tch-agent\\\\config\\\\*' or 'Target Filename' like '*\\\\.tch-agent\\\\solvers\\\\*')) or ('Target Filename' like '*/THIS_IS_DOCKER_CONTAINER_NOT_TARGET_MACHINE.txt') or ('Target Filename' like '*/.tch-networks-output/*') ))",
+  "sigma_id": "55bd5b4d-01fe-5887-b038-f7f5cf898c47",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.credential-access",
+    "attack.t1552.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "credential-access"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1552.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "breachweave",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Red teams, CTF teams and researchers running BreachWeave"
+  ]
+}

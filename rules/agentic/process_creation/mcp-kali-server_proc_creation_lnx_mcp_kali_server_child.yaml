@@ -53,4 +53,5 @@ falsepositives:
   server is hexstrike_server.py)
 - Authorized tests driven through MCP Kali Server
 level: medium
+sigma_value_escapes: true
 version: 1

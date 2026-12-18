@@ -1,0 +1,36 @@
+{
+  "title": "cyber-harness Files Written",
+  "description": "Detects files cyber-harness writes: the agent pid file cyber-agent.pid in the temp folder, the MITM CA of its traffic\nhub under .cyber/mitm/, JEV decisions under .cyber/jev/, the inbox store .cyber/active/active.sqlite, tools it\ninstalls under .cyber/arsenal/bin/, the per-command output logs under .cyber/output/, the Web Hub database\ncyber-harness.db, and the .aiscan data folder of builds before September 2026.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/cyber-agent.pid' or 'Target Filename' like '*\\\\cyber-agent.pid' or 'Target Filename' like '*/cyber-harness.db' or 'Target Filename' like '*\\\\cyber-harness.db' or 'Target Filename' like '*/.cyber/mitm/mitmproxy-ca-cert.pem' or 'Target Filename' like '*\\\\.cyber\\\\mitm\\\\mitmproxy-ca-cert.pem' or 'Target Filename' like '*/.cyber/active/active.sqlite' or 'Target Filename' like '*\\\\.cyber\\\\active\\\\active.sqlite' or 'Target Filename' like '*/.cyber/jev/decisions.jsonl' or 'Target Filename' like '*\\\\.cyber\\\\jev\\\\decisions.jsonl')) or (('Target Filename' like '*/.cyber/arsenal/bin/*' or 'Target Filename' like '*\\\\.cyber\\\\arsenal\\\\bin\\\\*' or 'Target Filename' like '*/.aiscan/*' or 'Target Filename' like '*\\\\.aiscan\\\\*')) or (('Target Filename' like '*/.cyber/output/*' or 'Target Filename' like '*\\\\.cyber\\\\output\\\\*') and 'Target Filename' like '*.log') ))",
+  "sigma_id": "6c7540af-c762-5fd0-84e7-5cf2d052b713",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-harness",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security teams running cyber-harness for authorized tests",
+    "Another tool that keeps its data in a .cyber folder"
+  ]
+}

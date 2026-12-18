@@ -53,4 +53,5 @@ falsepositives:
 - Authorized Ares operations
 - An administrator who saves registry hives to files named a.hive, b.hive or c.hive
 level: high
+sigma_value_escapes: true
 version: 1

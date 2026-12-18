@@ -1,0 +1,35 @@
+{
+  "title": "Deadend CLI Reflection Probe Marker in Web Logs",
+  "description": "Detects the marker deadend7x7probe, which the Deadend CLI supervisor prompt tells the model to send to find where\ninput is reflected before choosing an XSS payload. The project's own benchmark runs show it in query strings such\nas GET /page?test=deadend7x7probe. Request bodies, where the marker and the agent's shipped test account\n(deadendtester, deadendpassword123!, hacker@straylabs.ai) also appear, are not in most web server logs; the\nSuricata rules cover them.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('Query String' like '*deadend7x7probe*') or ('URI Path' like '*deadend7x7probe*') ))",
+  "sigma_id": "d7d4c728-e038-54b2-9563-9b344eec1df9",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "deadend-cli",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with Deadend CLI"
+  ]
+}

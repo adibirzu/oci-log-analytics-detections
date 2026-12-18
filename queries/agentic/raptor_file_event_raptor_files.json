@@ -1,0 +1,37 @@
+{
+  "title": "RAPTOR Run Folders, Generated Exploits or Configuration Written",
+  "description": "Detects files RAPTOR (gadievron/raptor) writes: the .raptor-run.json in every run folder, the Claude Code environment\nfile .claude/raptor.env its SessionStart hook writes, its model configuration ~/.config/raptor/models.json, its\nper-user state under ~/.raptor/ and ~/.local/share/raptor/sessions.d/, and the exploit and patch files its agentic\npipeline writes under autonomous/exploits/ (<finding>_exploit.cpp from the LLM analysis; .c, .java, .js, .go, .rb or .py from the CodeQL analysis) and autonomous/patches/ (<finding>_patch.md).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.raptor-run.json' or 'Target Filename' like '*/.claude/raptor.env' or 'Target Filename' like '*/.config/raptor/models.json' or 'Target Filename' like '*/.raptor/identity.json')) or (('Target Filename' like '*/.raptor/projects/*' or 'Target Filename' like '*/.raptor/labeled_attempts/*' or 'Target Filename' like '*/.raptor/cache/*' or 'Target Filename' like '*/.local/share/raptor/sessions.d/*')) ) or ( ('Target Filename' like '*/autonomous/exploits/*') and (('Target Filename' like '*_exploit.cpp' or 'Target Filename' like '*_exploit.c' or 'Target Filename' like '*_exploit.py' or 'Target Filename' like '*_exploit.java' or 'Target Filename' like '*_exploit.js' or 'Target Filename' like '*_exploit.go' or 'Target Filename' like '*_exploit.rb')) ) or ( ('Target Filename' like '*/autonomous/patches/*') and ('Target Filename' like '*_patch.md') ))",
+  "sigma_id": "39348d65-ba8a-5516-aea7-5b14c119f540",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1587.004",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1587.004",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "raptor",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized security research and code review with RAPTOR"
+  ]
+}

@@ -49,4 +49,5 @@ detection:
 falsepositives:
 - Contest teams and testers running sapper-v2 or a fork of it
 level: medium
+sigma_value_escapes: true
 version: 1

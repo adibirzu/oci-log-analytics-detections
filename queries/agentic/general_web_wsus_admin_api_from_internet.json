@@ -1,0 +1,35 @@
+{
+  "title": "WSUS Administration or Sync API Requested",
+  "description": "Detects requests to the WSUS administration, reporting or server-sync web services. JPCERT/CC Case E reports attacks\non internet-facing WSUS servers by operators using Cairn, CyberStrikeAI and ARTEX. These services should not answer\nthe internet; client endpoints are excluded.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('URI Path' like '*/ApiRemoting30/WebService.asmx*' or 'URI Path' like '*/ServerSyncWebService/ServerSyncWebService.asmx*' or 'URI Path' like '*/ReportingWebService/ReportingWebService.asmx*')))",
+  "sigma_id": "11edf1dc-e52b-55f2-9d08-db9c563701b6",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "initial-access"
+    ],
+    "techniques": [
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "general",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Internal WSUS administration consoles and downstream servers reaching the log source"
+  ]
+}

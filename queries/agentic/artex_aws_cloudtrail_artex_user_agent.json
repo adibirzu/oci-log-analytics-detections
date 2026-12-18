@@ -1,0 +1,34 @@
+{
+  "title": "ARTEX User Agent in AWS CloudTrail",
+  "description": "Detects AWS API calls whose user agent names ARTEX.\n",
+  "query": "'Log Source' = 'SOC AWS CloudTrail Logs' and ((('User Agent' like '*artex-readonly/*' or 'User Agent' like '*artex-pentest/*' or 'User Agent' like '*artex-audit/*' or 'User Agent' like '*artex-verify/*' or 'User Agent' like '*artex-spawn/*' or 'User Agent' like '*ARTEX-worker/*' or 'User Agent' like '*artex-enrich/*' or 'User Agent' like '*artex-i21861-canary*' or 'User Agent' like '*artex-agent*' or 'User Agent' like '*artex-judge-*' or 'User Agent' like '*ARTeX-authorized-pentest*' or 'User Agent' like '*Mozilla/5.0 ARTeX*' or 'User Agent' like '*Mozilla/5.0 (ARTEX)*' or 'User Agent' like '*ArtExVerify/*' or 'User Agent' like '*ArtEx/1.0*' or 'User Agent' like '*scopeweaver*' or 'User Agent' like '*spa-api-recon*')))",
+  "sigma_id": "ea96b8da-687c-502e-b65b-938836e55638",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.discovery",
+    "attack.t1580"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "discovery"
+    ],
+    "techniques": [
+      "T1580"
+    ]
+  },
+  "logsource": {
+    "product": "aws",
+    "service": "cloudtrail",
+    "candidates": [
+      "SOC AWS CloudTrail Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "cloudtrail"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

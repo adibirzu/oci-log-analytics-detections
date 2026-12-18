@@ -1,0 +1,35 @@
+{
+  "title": "ARTEMIS Session or Sub-Agent Files Written",
+  "description": "Detects the files ARTEMIS writes during a run: the supervisor session folder logs/supervisor_session_<unix time>/\n(supervisor.log, supervisor_todo.json, supervisor_heartbeat.json, session_metadata.json, vulnerabilities_found.log,\nsession_vulnerabilities.jsonl), the sub-agent exchange files followup_input.json and realtime_context.txt under\nworkspaces/<instance id>/, and the autonomous mode backup folder ~/codex-logs-backup/autonomous_session_<time>/\n(supervisor/supervisor.py:22,87-89,140; supervisor/orchestration/orchestrator.py:102,455;\ncodex-rs/exec/src/realtime_logger.rs:39; codex-rs/cli/src/main.rs:500-503,629).\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( ('Target Filename' like '*supervisor_session_*' and ('Target Filename' like '*supervisor_todo.json' or 'Target Filename' like '*supervisor_heartbeat.json' or 'Target Filename' like '*session_metadata.json' or 'Target Filename' like '*vulnerabilities_found.log' or 'Target Filename' like '*session_vulnerabilities.jsonl')) or (('Target Filename' like '*/workspaces/*' or 'Target Filename' like '*\\\\workspaces\\\\*') and ('Target Filename' like '*followup_input.json' or 'Target Filename' like '*realtime_context.txt')) or (('Target Filename' like '*/codex-logs-backup/autonomous_session_*' or 'Target Filename' like '*\\\\codex-logs-backup\\\\autonomous_session_*')) or (('Target Filename' like '*/logs/latest_session_heartbeat.json' or 'Target Filename' like '*\\\\logs\\\\latest_session_heartbeat.json')) ))",
+  "sigma_id": "e87d7b9f-bbf8-5a93-afdd-24877d9ed5d3",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artemis",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized research or test runs of ARTEMIS"
+  ]
+}

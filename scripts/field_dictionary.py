@@ -15,6 +15,7 @@ from oci_config import PROJECT_DIR, QUERIES_DIR, SOURCE_CANDIDATE_GROUPS
 from query_artifacts import is_saved_search_query_file
 
 OUTPUT_PATH = Path(QUERIES_DIR) / "log_source_field_dictionary.json"
+AGENTIC_OUTPUT_PATH = Path(QUERIES_DIR) / "agentic_field_dictionary.json"
 CONTRACT_PATH = Path(PROJECT_DIR) / "config" / "synthetic_log_contracts.json"
 
 RESERVED_FOR_CUSTOM_PARSERS = {
@@ -158,6 +159,17 @@ def _default_parser_definitions() -> list[dict[str, Any]]:
             "example": getattr(setup, f"{prefix}_EXAMPLE"),
         })
     return definitions
+
+
+def _agentic_parser_definitions():
+    from logsources.agentic_sources import source_registry
+
+    return [
+        {"parser_name": spec.parser, "parser_display": spec.parser_display,
+         "source_internal": spec.internal, "source_display": spec.display,
+         "field_mappings": spec.fields, "example": spec.sample}
+        for spec in source_registry().values()
+    ]
 
 
 def _field_type(field_name: str) -> str:
@@ -414,16 +426,21 @@ def validate_all_query_field_coverage(dictionary: dict[str, Any]) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate OCI Log Analytics field dictionary")
-    parser.add_argument("--out", default=str(OUTPUT_PATH), help="Output JSON path")
+    parser.add_argument("--out", type=Path, help="Override the output JSON path")
+    parser.add_argument("--agentic", action="store_true", help="Export the agentic source and parser bindings")
     parser.add_argument("--validate-query-fields", action="store_true", help="Fail if query fields are missing from the dictionary")
     args = parser.parse_args()
 
-    dictionary = build_field_dictionary()
+    payloads = [(path, query) for path, query in _load_query_payloads()
+                if path.startswith("agentic/") == args.agentic]
+    definitions = _agentic_parser_definitions() if args.agentic else None
+    dictionary = build_field_dictionary(parser_definitions=definitions, query_payloads=payloads)
     errors = validate_field_dictionary(dictionary)
     if args.validate_query_fields:
-        errors.extend(validate_all_query_field_coverage(dictionary))
+        errors.extend(error for path, payload in payloads
+                      for error in validate_query_field_coverage(path, payload, dictionary))
 
-    out_path = Path(args.out)
+    out_path = args.out or (AGENTIC_OUTPUT_PATH if args.agentic else OUTPUT_PATH)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(dictionary, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {dictionary['summary']['total_fields']} fields to {out_path}")

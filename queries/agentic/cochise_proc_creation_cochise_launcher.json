@@ -1,0 +1,35 @@
+{
+  "title": "Cochise AI Pentest Agent Launcher",
+  "description": "Detects the Cochise launchers: uv run cochise, the cochise console script in a virtual environment, python\nsrc/cochise.py from clones older than February 2026, and the cochise-replay and cochise-analyze-* scripts that read\nits run logs (pyproject.toml:21-25, README.md:103,116). Cochise drives a Kali VM over SSH with a model choosing the\ncommands, against Active Directory networks.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*/bin/cochise' or 'Command Line' like '*\\\\Scripts\\\\cochise.exe')) or (('Command Line' like '*uv run cochise*' or 'Command Line' like '*src/cochise.py*' or 'Command Line' like '*cochise.cli.cochise*' or 'Command Line' like '*/bin/cochise-replay *' or 'Command Line' like '*/bin/cochise-analyze-*' or 'Command Line' like '*uv run cochise-*')) ))",
+  "sigma_id": "a9ef7e9d-8998-55d6-961a-ed7197d6524d",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.006"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cochise",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized research runs of Cochise and replays of its logs"
+  ]
+}

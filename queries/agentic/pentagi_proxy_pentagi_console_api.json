@@ -1,0 +1,34 @@
+{
+  "title": "PentAGI Console API Requested Through a Proxy",
+  "description": "Detects requests to PentAGI's update endpoint or to console API paths that only PentAGI uses.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('Request URL' like '*/api/v1/proxy/updates/pentagi/check*') or ('HTTP Request Host' = 'update.pentagi.com') ))",
+  "sigma_id": "4aa64139-4b2a-5e14-8e9d-6da00255e620",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "pentagi",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Approved PentAGI deployments"
+  ]
+}

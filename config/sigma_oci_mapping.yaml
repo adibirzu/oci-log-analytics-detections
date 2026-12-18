@@ -107,6 +107,11 @@ field_mappings:
   ObjectType: "'Object Type'"
   Properties: "'Properties'"
   TargetObject: "'Target Object'"
+  eventSource: "'AWS Event Source'"
+  eventName: "'Event Name'"
+  errorCode: "'AWS Error Code'"
+  errorMessage: "'AWS Error Message'"
+  requestParameters.filterPattern: "'AWS Filter Pattern'"
   Details: Details
 
   # ─── Sysmon Registry Fields (Event ID 12/13/14) ─────────
@@ -184,6 +189,37 @@ field_mappings:
   # ─── Sysmon Process Access Fields (Event ID 10) ───────────────────
   GrantedAccess: "'Granted Access'"
   CallTrace: "'Call Trace'"
+
+  CurrentDirectory: "'Current Directory'"
+  Details: "'Registry Details'"
+  cs-uri-query: "'Query String'"
+  cs-uri-stem: "'URI Path'"
+  cs-method: "'HTTP Method'"
+  cs-host: "'HTTP Request Host'"
+  cs-user-agent: "'User Agent'"
+  cs-referer: "'Referrer'"
+  cs-headers: "'Request Headers'"
+  c-ip: "'Client IP'"
+  sc-status: "'Response Code'"
+  c-uri: "'Request URL'"
+  c-uri-query: "'Query String'"
+  c-uri-stem: "'URI Path'"
+  c-useragent: "'User Agent'"
+  r-dns: "'DNS Query'"
+  cs-cookie: "'HTTP Cookie'"
+  properties.message: "'Azure Audit Message'"
+  ResultType: "'Azure Result Type'"
+  operationName: "'Azure Operation Name'"
+  userAgent: "'User Agent'"
+
+# Keep legacy converter output for the older registry rule.
+agentic_field_mappings:
+  TargetObject: "'Target Object'"
+  eventSource: "'AWS Event Source'"
+  eventName: "'Event Name'"
+  errorCode: "'AWS Error Code'"
+  errorMessage: "'AWS Error Message'"
+  requestParameters.filterPattern: "'AWS Filter Pattern'"
 
 logsource_mappings:
   # Sigma Category/Product -> ordered OCI Log Source candidates.
@@ -324,3 +360,32 @@ logsource_mappings:
     - Windows Sysmon Events
     - Windows Sysmon Operational Logs
     - SOC Windows Sysmon Logs
+
+
+  # Agentic rules require parser-backed candidates and endpoint event-family filters.
+  agentic_process_creation: &agentic_endpoint
+    - SOC Windows Sysmon Logs
+    - SOC Linux Syslog Logs
+  agentic_windows_process_creation: &agentic_windows
+    - SOC Windows Sysmon Logs
+  agentic_linux_process_creation: &agentic_linux
+    - SOC Linux Syslog Logs
+  agentic_file_event: *agentic_endpoint
+  agentic_windows_file_event: *agentic_windows
+  agentic_linux_file_event: *agentic_linux
+  agentic_dns_query: *agentic_endpoint
+  agentic_windows_registry_set: *agentic_windows
+  agentic_webserver:
+    - SOC Web Application Logs
+    - SOC Load Balancer Access Logs
+  proxy: &sigma_proxy
+    - SOC Proxy Logs
+  agentic_proxy: *sigma_proxy
+  agentic_azure_activitylogs:
+    - Azure Activity Logs
+  agentic_azure_auditlogs:
+    - Azure Entra ID Audit Logs
+  agentic_azure_signinlogs:
+    - Azure Entra ID Sign-in Logs
+  agentic_aws_cloudtrail:
+    - SOC AWS CloudTrail Logs

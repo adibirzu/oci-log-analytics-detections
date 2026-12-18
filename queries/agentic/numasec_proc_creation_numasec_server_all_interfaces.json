@@ -1,0 +1,35 @@
+{
+  "title": "numasec API Server Started on All Interfaces",
+  "description": "Detects numasec started with its HTTP API on a non-loopback address: --hostname 0.0.0.0, or --mdns, which\nchanges the default address to 0.0.0.0 and announces numasec-<port> on numasec.local. The API has no\nauthentication unless NUMASEC_SERVER_PASSWORD is set, and it gives shell, file and agent access to anyone who\nreaches it. A server bound to one specific address (--hostname 192.0.2.10) is not matched.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/numasec' or 'Process Name' like '*\\\\numasec.exe')) and (('Command Line' like '*--hostname 0.0.0.0*' or 'Command Line' like '*--hostname=0.0.0.0*' or 'Command Line' like '*--mdns*')) ))",
+  "sigma_id": "0e01c1a8-3edd-5ebc-b83d-8a47cece546e",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1219"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1219"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "numasec",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "A tester who serves numasec to a second machine on a trusted network"
+  ]
+}

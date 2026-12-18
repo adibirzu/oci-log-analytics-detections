@@ -1,0 +1,36 @@
+{
+  "title": "VulnBot CLI Started",
+  "description": "Detects the VulnBot command line: python cli.py init, cli.py start -a (knowledge base API on 7861 and Streamlit\npage on 8501), cli.py vulnbot -m <interactions> [-t <timeout>] (the agent) and the experiment commands\ncli.py pentestgpt and cli.py base (cli.py:20-39, pentest.py:82-86 at 9a12effa). The rule needs the word vulnbot on\nthe command line, from the subcommand or from the default clone folder VulnBot/.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Command Line' like '*cli.py*' and 'Command Line' like '*vulnbot*')) and (('Command Line' like '*cli.py vulnbot*' or 'Command Line' like '*cli.py pentestgpt*' or 'Command Line' like '*cli.py start -a*' or 'Command Line' like '*cli.py init*' or 'Command Line' like '*cli.py base*')) ))",
+  "sigma_id": "e65e9d4a-1178-56b9-bc1f-7c920e1baf70",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "vulnbot",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Researchers reproducing the VulnBot paper (arXiv 2501.13411)",
+    "Authorized tests with VulnBot"
+  ]
+}

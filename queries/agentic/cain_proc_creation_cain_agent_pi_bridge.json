@@ -1,0 +1,38 @@
+{
+  "title": "Cain Pi Backend Bridge and Its Shell Commands",
+  "description": "Detects Cain's second execution engine (cain-agent run --backend pi): the Python side starts\nnode <clone>/toolchain/pi/bridge.mjs (src/cain_agent/pi_executor.py:48-50,153-160), and the bridge runs every shell\ncommand the model asks for as bash -c <command> (toolchain/pi/bridge.mjs:86) once Cain's scope check allowed it.\nThe second selection shows those commands, which are the model's reconnaissance and testing steps (curl, nmap,\nsqlmap and the like). Strings are in cdxiaodong/cain-agent at 2e3f4f1c.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (( (('Process Name' like '*/node' or 'Process Name' like '*\\\\node.exe') and ('Command Line' like '*/toolchain/pi/bridge.mjs' or 'Command Line' like '*\\\\toolchain\\\\pi\\\\bridge.mjs')) or (('Parent Command Line' like '*/toolchain/pi/bridge.mjs' or 'Parent Command Line' like '*\\\\toolchain\\\\pi\\\\bridge.mjs') and 'Command Line' like '* -c *') ))",
+  "sigma_id": "49b9fde8-9907-57fb-a6ab-863656728f4e",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.t1059.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059.004",
+      "T1059.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cain",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests and research with Cain",
+    "Another project that keeps a pi bridge at toolchain/pi/bridge.mjs"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "agentic-webserver (part 02 of 02)",
+  "description": "Events matching agentic webserver detections.",
+  "query": "(('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like '*RedAmon*') or (('Query String' like '*rEdAm0n1337XsS*' or 'Query String' like '*rdmncb=cb*')) or ('Referrer' like '*rEdAm0n1337XsS*') ))) or (('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('User Agent' like 'Vigilo-Greybox/*' or 'User Agent' like 'Vigilo-Preflight/*')) or (('Query String' like '*vigilo-probe-*' or 'Query String' like '*vigilo-callback-*' or 'Query String' like '*vigilo-control-*')) or (('URI Path' like '*vigilo-callback-*' or 'URI Path' like '*vigilo-control-*')) ))) or (('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('URI Path' like '*xalgorix-nonexistent-*' or 'URI Path' like '*xalgorix-missing-*')) or ('Query String' like '*XALG0R1XTEST*') or ('User Agent' like 'xalgorix*') ))) or (('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( (('Query String' like '*osec123xss*' or 'Query String' like '*ZERO-INJ-OK*')) or ('HTTP Method' = 'ZERO') )))",
+  "level": "informational",
+  "logsource": {
+    "product": "agentic",
+    "candidates": [
+      "Azure Activity Logs",
+      "Azure Entra ID Audit Logs",
+      "Azure Entra ID Sign-in Logs",
+      "SOC AWS CloudTrail Logs",
+      "SOC Linux Syslog Logs",
+      "SOC Load Balancer Access Logs",
+      "SOC Proxy Logs",
+      "SOC Web Application Logs",
+      "SOC Windows Sysmon Logs"
+    ]
+  }
+}

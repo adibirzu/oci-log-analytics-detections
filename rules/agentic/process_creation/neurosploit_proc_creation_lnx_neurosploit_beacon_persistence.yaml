@@ -44,4 +44,5 @@ detection:
 falsepositives:
 - Authorized tests with NeuroSploit
 level: high
+sigma_value_escapes: true
 version: 1

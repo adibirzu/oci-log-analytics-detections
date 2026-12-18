@@ -1,0 +1,35 @@
+{
+  "title": "RAPTOR Web Scanner User Agent or Probe Markers in Web Logs",
+  "description": "Detects requests from the web scanner of RAPTOR (gadievron/raptor, an autonomous security research framework that\nruns on Claude Code): its fixed user agent \"RAPTOR Security Scanner (Authorized Testing)\", and the fixed probe values\nits checks put in paths and query strings (error-page probes, random control paths, the CL.0 smuggling probe, the\nparameter-mining baseline, the cache-buster, the XSS execution canary, the prototype pollution sentinel, the OAuth\nprobe host and state, and the baseline values). All of these strings are in the code at commit ac734352.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and (( ('User Agent' like 'RAPTOR Security Scanner*') or (('URI Path' like '*does-not-exist-raptor*' or 'URI Path' like '*/raptor-clzero-probe*')) or ('URI Path' like '/raptor-*' and ('URI Path' like '*-does-not-exist' or 'URI Path' like '*/nonexistent.css')) or (('Query String' like '*raptornosuchparam=*' or 'Query String' like '*raptorcb=*' or 'Query String' like '*__raptor_hits*' or 'Query String' like '*raptor_pp_probe_value_8472*' or 'Query String' like '*evil-raptor-probe.example.com*' or 'Query String' like '*state=raptor_probe*' or 'Query String' like '*=raptor-baseline*' or 'Query String' like '*raptor%40example.invalid*' or 'Query String' like '*raptor@example.invalid*')) ))",
+  "sigma_id": "f9797aae-db3c-5085-a08f-5cbacd34dd85",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "raptor",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with RAPTOR"
+  ]
+}

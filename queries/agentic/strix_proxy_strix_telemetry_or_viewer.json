@@ -1,0 +1,34 @@
+{
+  "title": "Strix Telemetry or Results Viewer API in Proxy Logs",
+  "description": "Detects Strix's telemetry calls (POST /scan_started/, /finding_reported/ and /scan_ended/ on strix.gateway.scarf.sh)\nand requests to the Strix results viewer's agent steering API.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ((('HTTP Request Host' = 'strix.gateway.scarf.sh') or ('HTTP Request Host' like '*.strix.gateway.scarf.sh'))) or ('Request URL' like '*/api/agents/steer*') ))",
+  "sigma_id": "f1843b28-3a9b-53c5-9f55-ca93f9d46d01",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "strix",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with Strix"
+  ]
+}

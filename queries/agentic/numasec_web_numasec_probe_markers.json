@@ -1,0 +1,41 @@
+{
+  "title": "numasec Probe Markers in Web Server Logs",
+  "description": "Detects numasec's built-in probes against a web server: the AppSec probe user agent numasec-appsec-probe/ (with\n' OR 1=1--, <script>numasec-xss</script>, a login as numasec-probe@example.invalid and Origin https://evil.example),\nthe page fetch fallback user agent numasec, the directory fuzzer's /numasec_404_check_<epoch ms> baseline, and the\nservice prober's request with the host header target.\n",
+  "query": "'Log Source' = 'SOC Web Application Logs' and (( ('User Agent' = 'numasec') or ('User Agent' like 'numasec-appsec-probe/*') or ('URI Path' like '/numasec_404_check_*') or ('Query String' like '*numasec-xss*') or ('HTTP Request Host' = 'target' and 'URI Path' = '/') ))",
+  "sigma_id": "af595a98-eec8-5530-a2b4-5bbf124f69e3",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.t1595.003",
+    "attack.discovery",
+    "attack.t1046"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "discovery"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1595.003",
+      "T1046"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "numasec",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized tests with numasec",
+    "A host or virtual host literally named target (selection_service_probe)"
+  ]
+}

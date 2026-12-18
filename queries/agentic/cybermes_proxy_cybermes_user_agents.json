@@ -1,0 +1,42 @@
+{
+  "title": "Cybermes User Agents in Proxy Logs",
+  "description": "Detects the user agents hard-coded in Cybermes, a Hermes Agent based AI pentest framework (Zyrexnn/Cybermes at\n149b9a66), leaving through a forward proxy. Its Go MCP server (cybermes-mcp) sends \"... Cybermes/2.1 (Recon Crawler)\",\n\"... Cybermes/2.1 (Security Assessment)\" and \"... Cybermes/3.2 (API Fuzzer)\" when katana, httpx or ffuf are not\ninstalled, and \"... Cybermes/3.2 (Subdomain Recon)\" to crt.sh. Its bundled audit scripts send\nCybermes-AIGateway-Auditor/1.0 and Cybermes-ExamAuditor/1.0, its .cursorrules tells coding agents to use\nCybermes-Security-Auditor/1.0 in scripts, and the npm launcher checks for updates as cybermes-mcp-updater/<version>.\nMost of this traffic is HTTPS, so a proxy sees the user agent only with TLS inspection.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('User Agent' like '* Cybermes/2.1 (Recon Crawler)' or 'User Agent' like '* Cybermes/2.1 (Security Assessment)' or 'User Agent' like '* Cybermes/3.2 (API Fuzzer)' or 'User Agent' like '* Cybermes/3.2 (Subdomain Recon)')) or (('User Agent' like 'Cybermes-AIGateway-Auditor/*' or 'User Agent' like 'Cybermes-ExamAuditor/*' or 'User Agent' like 'Cybermes-Security-Auditor/*' or 'User Agent' like 'cybermes-mcp-updater/*')) ))",
+  "sigma_id": "2512cdbf-c8d9-561a-944d-935f7511d5e1",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594",
+    "attack.t1595.003",
+    "attack.t1596.003",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1594",
+      "T1595.003",
+      "T1596.003",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cybermes",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests and bug bounty work with Cybermes run from your network"
+  ]
+}

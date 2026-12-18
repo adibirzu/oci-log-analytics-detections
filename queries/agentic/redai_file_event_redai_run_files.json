@@ -1,0 +1,36 @@
+{
+  "title": "RedAI Run, Report or Validator Environment Files Written",
+  "description": "Detects the files RedAI (kpolley/redai) writes under its home folder ~/.redai/: scan runs in runs/<runId>/ (run.json,\nevents.ndjson, state.json, report.md, report.json, report.html, agent transcripts and validation evidence under\nartifacts/), the copied browser profile, and validator environments in validator-environments/<id>/environment.json.\nREDAI_HOME moves the folder.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and ((('Target Filename' like '*/.redai/runs/*' or 'Target Filename' like '*/.redai/validator-environments/*' or 'Target Filename' like '*/.redai/artifacts/*' or 'Target Filename' like '*\\\\.redai\\\\runs\\\\*' or 'Target Filename' like '*\\\\.redai\\\\validator-environments\\\\*' or 'Target Filename' like '*\\\\.redai\\\\artifacts\\\\*')))",
+  "sigma_id": "9f30b245-12fd-50bf-8b2e-e580e4e7291d",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "redai",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized application security tests with RedAI",
+    "Another program that keeps a folder named .redai in the home directory"
+  ]
+}

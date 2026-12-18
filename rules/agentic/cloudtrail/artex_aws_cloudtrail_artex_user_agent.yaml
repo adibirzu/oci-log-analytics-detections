@@ -1,0 +1,44 @@
+title: ARTEX User Agent in AWS CloudTrail
+id: ea96b8da-687c-502e-b65b-938836e55638
+status: experimental
+description: 'Detects AWS API calls whose user agent names ARTEX.
+
+  '
+references:
+- https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+- https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/artex/sigma/cloud/aws/aws_cloudtrail_artex_user_agent.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-20
+tags:
+- attack.discovery
+- attack.t1580
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    userAgent|contains:
+    - artex-readonly/
+    - artex-pentest/
+    - artex-audit/
+    - artex-verify/
+    - artex-spawn/
+    - ARTEX-worker/
+    - artex-enrich/
+    - artex-i21861-canary
+    - artex-agent
+    - artex-judge-
+    - ARTeX-authorized-pentest
+    - Mozilla/5.0 ARTeX
+    - Mozilla/5.0 (ARTEX)
+    - ArtExVerify/
+    - ArtEx/1.0
+    - scopeweaver
+    - spa-api-recon
+  condition: selection
+falsepositives:
+- Authorized penetration tests that use ARTEX
+level: high
+sigma_value_escapes: true
+version: 1

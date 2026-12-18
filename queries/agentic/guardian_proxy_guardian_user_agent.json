@@ -1,0 +1,34 @@
+{
+  "title": "Guardian Screenshot User Agent in Proxy Logs",
+  "description": "Detects a host on your network running the playwright_screenshot tool of Guardian (zakirkun/guardian-cli), an AI\npentest CLI. Headless Chromium loads each target URL, and every resource on the page, with the user agent\n\"Guardian-CLI/4 (security testing; +authorized engagement)\". Most targets are HTTPS, so a proxy sees the user agent\nonly with TLS inspection; the destination host is still logged.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (('User Agent' = 'Guardian-CLI/4 (security testing; +authorized engagement)'))",
+  "sigma_id": "600f6baf-0738-55e6-b3f9-d0e9ebef5c49",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1594"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1594"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "guardian",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with Guardian"
+  ]
+}

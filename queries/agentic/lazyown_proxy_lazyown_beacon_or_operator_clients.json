@@ -1,0 +1,43 @@
+{
+  "title": "LazyOwn Beacon Route, Beacon User Agents or Operator Clients in Proxy Logs",
+  "description": "Detects LazyOwn traffic in proxy logs. Beacon side: requests to the LazyOwn C2's default malleable route\n/gmail/v1/users/ on a host that is not Google, the user agents of the beacon configuration LazyOwn ships\n(LAzyOwnRedTeam, and a Windows string with both Chrome/120.0.0.0 and Firefox/120.0), and beacon paths through a\nCloudflare quick tunnel, which LazyOwn's redirector uses. Operator side: LazyOwn/1.0 on exploitalert.com searches and\nlazyown-depconfuse/1.0 on PyPI checks. HTTPS needs TLS inspection.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( ('Request URL' like '*/gmail/v1/users/*') and not (((('HTTP Request Host' like '*.googleapis.com' or 'HTTP Request Host' like '*.google.com')) or (('HTTP Request Host' = 'googleapis.com' or 'HTTP Request Host' = 'google.com')))) ) or ( (('User Agent' like '*LAzyOwnRedTeam*' or 'User Agent' like '*Chrome/120.0.0.0 Firefox/120.0*')) or ((('User Agent' = 'LazyOwn/1.0') or ('User Agent' like 'lazyown-depconfuse/*'))) ) or ('HTTP Request Host' like '*.trycloudflare.com' and ('Request URL' like '*/gmail/v1/users/*' or 'Request URL' like '*/command/*' or 'Request URL' like '*/api/poll/*' or 'Request URL' like '*/stage/beacon*' or 'Request URL' like '*/stage/config*')))",
+  "sigma_id": "96a44ca9-833e-5697-83de-8b1367e40e3d",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001",
+    "attack.t1001.003",
+    "attack.t1572",
+    "attack.resource-development",
+    "attack.t1588.005"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1071.001",
+      "T1001.003",
+      "T1572",
+      "T1588.005"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "lazyown",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests with LazyOwn",
+    "A Gmail API client that goes through a self-hosted gateway on another host name (selection_route)"
+  ]
+}

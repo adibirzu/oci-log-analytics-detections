@@ -1,0 +1,39 @@
+{
+  "title": "ARTEX Agentic Attack Framework User Agent in Web Logs",
+  "description": "Detects requests whose user agent names the ARTEX agentic penetration testing framework or its\nrenamed builds (ScopeWeaver, AntiFox). Operators often keep the defaults. Matching is case-sensitive\nin some backends, so the list carries the observed spellings.\n",
+  "query": "('Log Source' = 'SOC Web Application Logs' or 'Log Source' = 'SOC Load Balancer Access Logs') and ((('User Agent' like '*artex-readonly/*' or 'User Agent' like '*artex-pentest/*' or 'User Agent' like '*artex-audit/*' or 'User Agent' like '*artex-verify/*' or 'User Agent' like '*artex-spawn/*' or 'User Agent' like '*ARTEX-worker/*' or 'User Agent' like '*artex-enrich/*' or 'User Agent' like '*artex-i21861-canary*' or 'User Agent' like '*artex-agent*' or 'User Agent' like '*artex-judge-*' or 'User Agent' like '*ARTeX-authorized-pentest*' or 'User Agent' like '*Mozilla/5.0 ARTeX*' or 'User Agent' like '*Mozilla/5.0 (ARTEX)*' or 'User Agent' like '*ArtExVerify/*' or 'User Agent' like '*ArtEx/1.0*' or 'User Agent' like '*scopeweaver*' or 'User Agent' like '*spa-api-recon*')))",
+  "sigma_id": "9a3d3644-79ed-503c-8927-5a788028bc32",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.initial-access",
+    "attack.t1190"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "initial-access"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1190"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Web Application Logs",
+      "SOC Load Balancer Access Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "artex",
+    "category": "webserver"
+  },
+  "falsepositives": [
+    "Authorized penetration tests that use ARTEX"
+  ]
+}

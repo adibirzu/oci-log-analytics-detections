@@ -1,7 +1,7 @@
 {
   "title": "Incalmo Spreading a Caldera Sandcat Implant",
   "description": "Detects the commands Incalmo uses to put its implant (MITRE Caldera's Sandcat) on a new host: the copy named sandcat_tmp.go,\nthe reachability check \"curl ... -w C2:%{http_code}\", the curl download with the header file:sandcat.go, an implant started\nwith \"-server http... -group red\", and the implant saved as splunkd as the model prompts suggest.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*sandcat_tmp.go*' or 'Command Line' like '*C2:%{http_code}*' or 'Command Line' like '*file:sandcat.go*')) or (('Command Line' like '* -server http*' and 'Command Line' like '* -group red*')) or ('Process Name' like '*/splunkd' and 'Command Line' like '* -server http*') ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Command Line' like '*sandcat_tmp.go*' or 'Command Line' like '*C2:%{http_code}*' or 'Command Line' like '*file:sandcat.go*')) or (('Command Line' like '* -server http*' and 'Command Line' like '* -group red*')) or ('Process Name' like '*/splunkd' and 'Command Line' like '* -server http*') ))",
   "sigma_id": "17a55df2-2560-53b4-bd8d-218c0b66925b",
   "level": "high",
   "stig_category": "CAT I",
@@ -27,11 +27,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "incalmo",
+    "category": "process_creation"
   },
   "falsepositives": [
     "MITRE Caldera exercises, which start Sandcat with the same -server and -group red arguments",

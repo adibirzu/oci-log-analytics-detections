@@ -1,0 +1,40 @@
+{
+  "title": "hackingBuddyGPT Web API Report, Generated Spec or Benchmark Trace Written",
+  "description": "Detects files hackingBuddyGPT writes: the WebAPITesting report (reports/<name>/report_<timestamp>.md) and the\nOpenAPI document it builds from a target (openapi_spec/<strategy>/<name>/<timestamp>/<name>_spec.yaml), both inside\nthe installed hackingBuddyGPT/usecases/web_api package folder, and the per-run traces of its benchmark launcher under\nbenchmark_results/<timestamp>/traces/.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/hackingBuddyGPT/usecases/web_api/reports/*' or 'Target Filename' like '*/hackingBuddyGPT/usecases/web_api/openapi_spec/*' or 'Target Filename' like '*\\\\hackingBuddyGPT\\\\usecases\\\\web_api\\\\reports\\\\*' or 'Target Filename' like '*\\\\hackingBuddyGPT\\\\usecases\\\\web_api\\\\openapi_spec\\\\*')) or (('Target Filename' like '*/benchmark_results/*' and 'Target Filename' like '*/traces/*') and ('Target Filename' like '*.jsonl' or 'Target Filename' like '*/console.log')) ))",
+  "sigma_id": "9421ba54-f030-5fcc-ac07-57e6029b8333",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.execution",
+    "attack.t1059.006",
+    "attack.reconnaissance",
+    "attack.t1595.003"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1059.006",
+      "T1595.003"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "hackingbuddygpt",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Researchers running hackingBuddyGPT",
+    "Another project with a benchmark_results/<run>/traces/ layout"
+  ]
+}

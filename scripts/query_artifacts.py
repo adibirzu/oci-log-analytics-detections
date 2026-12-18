@@ -7,6 +7,7 @@ from pathlib import Path
 
 GENERATED_QUERY_ARTIFACT_FILENAMES = {
     "catalog.json",
+    "agentic_field_dictionary.json",
     "forge_detection_catalog.json",
     "hunting_integration_bundle.json",
     "migrated_siem_20_queries.json",

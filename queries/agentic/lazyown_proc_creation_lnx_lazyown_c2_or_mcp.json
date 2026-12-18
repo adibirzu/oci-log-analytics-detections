@@ -1,7 +1,7 @@
 {
   "title": "LazyOwn C2 Server, MCP Server or Launcher Started",
   "description": "Detects the LazyOwn red team framework on a host: the C2 server (python3 -W ignore lazyc2.py <port> <user> <password>,\nwhich puts the operator password on the command line), the MCP server an AI agent drives (skills/lazyown_mcp.py,\nskills/lazyown_mcp_opencode.py, or with --sse on 127.0.0.1:9871), the CLI (lazyown.py) and the all-in-one launcher\nfast_run_as_r00t.sh with its tmux session lazyown_sessions and sessions/c2_launch.sh. Also the documented install\n(curl of raw.githubusercontent.com/grisuno/LazyOwn/main/bootstrap.sh) and the container ghcr.io/grisuno/lazyown.\n",
-  "query": "('Log Source' = 'SOC Linux Syslog Logs' or 'Log Source' = 'Linux Secure Logs' or 'Log Source' = 'Linux Syslog Logs' or 'Log Source' = 'Linux Audit Logs') and (( (('Command Line' like '*lazyc2.py*' or 'Command Line' like '*lazyown_mcp.py*' or 'Command Line' like '*lazyown_mcp_opencode.py*' or 'Command Line' like '*fast_run_as_r00t.sh*' or 'Command Line' like '*sessions/c2_launch.sh*')) or (('Command Line' like '*python3*' and 'Command Line' like '*lazyown.py*')) or (('Command Line' like '*tmux*' and 'Command Line' like '*lazyown_sessions*')) or (('Command Line' like '*raw.githubusercontent.com/grisuno/LazyOwn/*' or 'Command Line' like '*ghcr.io/grisuno/lazyown*')) ))",
+  "query": "('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation') and (( (('Command Line' like '*lazyc2.py*' or 'Command Line' like '*lazyown_mcp.py*' or 'Command Line' like '*lazyown_mcp_opencode.py*' or 'Command Line' like '*fast_run_as_r00t.sh*' or 'Command Line' like '*sessions/c2_launch.sh*')) or (('Command Line' like '*python3*' and 'Command Line' like '*lazyown.py*')) or (('Command Line' like '*tmux*' and 'Command Line' like '*lazyown_sessions*')) or (('Command Line' like '*raw.githubusercontent.com/grisuno/LazyOwn/*' or 'Command Line' like '*ghcr.io/grisuno/lazyown*')) ))",
   "sigma_id": "452f7d09-5501-559c-814d-555ec58d6773",
   "level": "high",
   "stig_category": "CAT I",
@@ -29,11 +29,12 @@
     "product": "linux",
     "service": "",
     "candidates": [
-      "SOC Linux Syslog Logs",
-      "Linux Secure Logs",
-      "Linux Syslog Logs",
-      "Linux Audit Logs"
+      "SOC Linux Syslog Logs"
     ]
+  },
+  "agentic": {
+    "framework": "lazyown",
+    "category": "process_creation"
   },
   "falsepositives": [
     "Authorized tests with LazyOwn",

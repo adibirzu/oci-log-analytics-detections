@@ -1,0 +1,40 @@
+{
+  "title": "Guardian Tool Wrapper Markers in a Command Line",
+  "description": "Detects fixed values that Guardian (zakirkun/guardian-cli), an AI pentest CLI, puts on the command lines of the\ntools it runs. ffuf gets \"-w /tmp/guardian_ffuf_wordlist.txt\" when none of the usual SecLists or dirb wordlists\nexist (a 16-entry list Guardian writes itself), Prowler gets \"-F guardian-prowler\" as its output file name, and\nOWASP dependency-check ends with \"--project guardian\" unless the workflow names another project.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (('Command Line' like '*/tmp/guardian_ffuf_wordlist.txt*') or ('Command Line' like '* -F guardian-prowler*') or ( ('Command Line' like '*dependency-check*') and ('Command Line' like '* --project guardian') ))",
+  "sigma_id": "2ba5eb49-9713-5e7a-bb88-ddb8b80e0e90",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.003",
+    "attack.discovery",
+    "attack.t1580"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "discovery"
+    ],
+    "techniques": [
+      "T1595.003",
+      "T1580"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "guardian",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests with Guardian",
+    "A dependency-check run for a project that is really named guardian"
+  ]
+}

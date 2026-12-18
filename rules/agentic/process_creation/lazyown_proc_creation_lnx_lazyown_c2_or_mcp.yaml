@@ -58,4 +58,5 @@ falsepositives:
 - Authorized tests with LazyOwn
 - Developers working on the LazyOwn code
 level: high
+sigma_value_escapes: true
 version: 1

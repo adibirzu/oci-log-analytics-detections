@@ -1,0 +1,55 @@
+title: NyxStrike User Agent or Probe Marker in Web Logs
+id: d5a3cdd4-f7ef-5aac-9e9c-e5c4192c5c1f
+status: experimental
+description: 'Detects NyxStrike testing a web application: its hard-coded user agents
+  (NyxStrike/1.0 from the decision engine,
+
+  Security-HTTP-Framework/1.0 and Security-BrowserAgent/1.0, and commonhuman-core/openapi-discover
+  from its OpenAPI
+
+  discovery), the <xssTest123> probe of its browser agent, and the markers of the
+  StingXSS and BreachSQL scanners it
+
+  installs and drives (StingXSS_<6>, BreachSQL_<6>, stingxss_redir_marker, stingxss_jsonp_probe,
+
+  stingxss-crlf-detected). StingXSS and BreachSQL also run on their own, so their
+  markers mean those scanners, not
+
+  necessarily NyxStrike.
+
+  '
+references:
+- https://github.com/CommonHuman-Lab/nyxstrike
+- https://github.com/CommonHuman-Lab/stingxss
+- https://github.com/ThreatDefence/agentic-attack-detections
+- https://github.com/ThreatDefence/agentic-attack-detections/blob/4fe185e671b52d94acdb1007372f72862d1df5c3/frameworks/nyxstrike/sigma/web/web_nyxstrike_user_agents_or_probe_markers.yml
+author: ThreatDefence Pty Ltd and contributors (MIT)
+date: 2026-11-26
+tags:
+- attack.reconnaissance
+- attack.t1595.002
+- attack.initial-access
+- attack.t1190
+logsource:
+  category: webserver
+detection:
+  selection_ua:
+    cs-user-agent|startswith:
+    - NyxStrike/
+    - Security-HTTP-Framework/
+    - Security-BrowserAgent/
+    - commonhuman-core/openapi-discover
+  selection_query:
+    cs-uri-query|contains:
+    - xssTest123
+    - StingXSS_
+    - BreachSQL_
+    - stingxss_redir_marker
+    - stingxss_jsonp_probe
+    - stingxss-crlf-detected
+  condition: 1 of selection_*
+falsepositives:
+- Authorized tests with NyxStrike, StingXSS or BreachSQL
+level: high
+sigma_value_escapes: true
+version: 1

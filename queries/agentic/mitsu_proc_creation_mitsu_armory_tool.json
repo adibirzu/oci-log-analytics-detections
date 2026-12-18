@@ -1,0 +1,35 @@
+{
+  "title": "Offensive Tool Started Directly by Mitsu",
+  "description": "Detects one of Mitsu's Red Team Armory tools started directly by the Mitsu Python process. Each Armory MCP tool\nruns its executable without a shell, with the model's arguments, no standard input and a timeout of 120 seconds\nby default (600 at most), so the scanner's parent is the mitsu process itself rather than a shell. The list\nbelow is the part of Mitsu's 165-tool catalog that sends traffic to a target. Mitsu's vulnerability search also\nruns searchsploit --json <query> and vulnx search <query> --limit 8 --json --silent the same way.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Process Name' like '*/nmap' or 'Process Name' like '*/masscan' or 'Process Name' like '*/rustscan' or 'Process Name' like '*/naabu' or 'Process Name' like '*/httpx' or 'Process Name' like '*/nuclei' or 'Process Name' like '*/nikto' or 'Process Name' like '*/sqlmap' or 'Process Name' like '*/ffuf' or 'Process Name' like '*/feroxbuster' or 'Process Name' like '*/gobuster' or 'Process Name' like '*/dirsearch' or 'Process Name' like '*/wpscan' or 'Process Name' like '*/whatweb' or 'Process Name' like '*/wafw00f' or 'Process Name' like '*/dalfox' or 'Process Name' like '*/commix' or 'Process Name' like '*/hydra' or 'Process Name' like '*/medusa' or 'Process Name' like '*/ncrack' or 'Process Name' like '*/netexec' or 'Process Name' like '*/nxc' or 'Process Name' like '*/kerbrute' or 'Process Name' like '*/certipy' or 'Process Name' like '*/evil-winrm' or 'Process Name' like '*/msfconsole' or 'Process Name' like '*/searchsploit' or 'Process Name' like '*/vulnx' or 'Process Name' like '*/subfinder' or 'Process Name' like '*/amass' or 'Process Name' like '*/katana' or 'Process Name' like '*/testssl')) and ( (('Parent Command Line' like '*/bin/mitsu' or 'Parent Command Line' like '* -m mitsu')) or ('Parent Command Line' like '*/uv/tools/mitsu/*') ))",
+  "sigma_id": "5032704b-d355-53db-a850-ea5da873acaa",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "mitsu",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with Mitsu"
+  ]
+}

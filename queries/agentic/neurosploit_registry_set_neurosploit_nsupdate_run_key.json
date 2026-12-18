@@ -1,0 +1,34 @@
+{
+  "title": "NeuroSploit Beacon Run Key Value NSUpdate",
+  "description": "Detects a Run value named NSUpdate, which NeuroSploit's C2 writes under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\nto start its PowerShell beacon at logon.\n",
+  "query": "('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '13') and (('Target Object' like '*\\\\CurrentVersion\\\\Run\\\\NSUpdate'))",
+  "sigma_id": "5f5a6160-f5ee-5a15-849d-c1c1ade4fa4e",
+  "level": "high",
+  "stig_category": "CAT I",
+  "tags": [
+    "attack.persistence",
+    "attack.t1547.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "persistence"
+    ],
+    "techniques": [
+      "T1547.001"
+    ]
+  },
+  "logsource": {
+    "product": "windows",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "neurosploit",
+    "category": "registry_set"
+  },
+  "falsepositives": [
+    "Software that really names its Run value NSUpdate"
+  ]
+}

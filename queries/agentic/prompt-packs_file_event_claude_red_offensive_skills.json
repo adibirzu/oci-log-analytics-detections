@@ -1,0 +1,37 @@
+{
+  "title": "Claude-Red Offensive Skills Installed for a Coding Agent",
+  "description": "Detects the Claude-Red skill pack (SnailSploit/Claude-Red at 6196ba74) being installed on a host: 79 SKILL.md files\nnamed offensive-<topic> (SQL injection, EDR evasion, shellcode, C2 frameworks, AD attacks and more) that a coding\nagent loads as instructions. The documented installs are git clone into ~/.claude/skills/claude-red and install.sh,\nwhose default target is ~/.claude/skills/claude-red/<category>/offensive-<topic>/SKILL.md; --target can point\nelsewhere, so the second selection matches the offensive-<topic> skill folder under any skills folder.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/skills/claude-red/*' or 'Target Filename' like '*\\\\skills\\\\claude-red\\\\*')) or (('Target Filename' like '*/skills/*' and 'Target Filename' like '*/offensive-*') and 'Target Filename' like '*/SKILL.md') or (('Target Filename' like '*\\\\skills\\\\*' and 'Target Filename' like '*\\\\offensive-*') and 'Target Filename' like '*\\\\SKILL.md') ))",
+  "sigma_id": "8818d933-0d08-5fd4-a553-e4bcf8f84118",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "prompt-packs",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Security staff who use Claude-Red or another skill pack that names its skills offensive-<topic>"
+  ]
+}

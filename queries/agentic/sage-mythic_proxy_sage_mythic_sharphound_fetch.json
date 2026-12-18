@@ -1,0 +1,38 @@
+{
+  "title": "Sage (Mythic) SharpHound 2.13.0 Download by python-requests",
+  "description": "Detects the SharpHound release that Sage's SharpHound card names being downloaded by a Python client. Sage, the AI\noperator for the Mythic C2 framework, fetches\nhttps://github.com/SpecterOps/SharpHound/releases/download/v2.13.0/SharpHound_v2.13.0_windows_x86.zip with requests.get\nfrom the Mythic server before uploading SharpHound to a callback.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (('Request URL' like '*/SpecterOps/SharpHound/releases/download/v2.13.0/SharpHound_v2.13.0_windows_x86.zip*' and 'User Agent' like 'python-requests/*'))",
+  "sigma_id": "e756eef2-c8fc-56e2-b5d8-91797b510a6f",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1105",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1105",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "sage-mythic",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Other scripts that download this SharpHound release with python-requests"
+  ]
+}

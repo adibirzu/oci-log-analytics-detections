@@ -1,0 +1,38 @@
+{
+  "title": "cyber-harness Web Hub Traffic or Release Download Through a Proxy",
+  "description": "Detects traffic to a cyber-harness Web Hub, the console that cyber-scan and cyber-audit agent nodes connect to: the\nnode WebSocket /api/aop/node/ws, the browser WebSocket /api/aop/application/ws and its ConnectRPC services\n/cyber.rpc.<pkg>.<Service>/. Also detects a download of a cyber-harness or AIScan release from GitHub, directly or\nthrough the ghfast.top mirror that the Hub's Quick Connect offers, which is how a new node is installed.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('Request URL' like '*/api/aop/node/ws*' or 'Request URL' like '*/api/aop/application/ws*' or 'Request URL' like '*/cyber.rpc.aop.AOPService/*' or 'Request URL' like '*/cyber.rpc.chat.SessionService/*' or 'Request URL' like '*/cyber.rpc.scan.ScanService/*' or 'Request URL' like '*/cyber.rpc.config.ConfigService/*' or 'Request URL' like '*/cyber.rpc.agent.AgentService/*' or 'Request URL' like '*/cyber.rpc.system.SystemService/*' or 'Request URL' like '*/cyber.rpc.artifact.ArtifactService/*')) or (('Request URL' like '*github.com/chainreactors/cyber-harness/releases/download/*' or 'Request URL' like '*github.com/chainreactors/cyber-harness/releases/latest/download/*' or 'Request URL' like '*github.com/chainreactors/aiscan/releases/download/*')) ))",
+  "sigma_id": "a871d699-8c24-54a5-a72f-c894ff5b3065",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.command-and-control",
+    "attack.t1071.001",
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "command-and-control",
+      "resource-development"
+    ],
+    "techniques": [
+      "T1071.001",
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "cyber-harness",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Security teams running or installing cyber-harness for authorized tests"
+  ]
+}

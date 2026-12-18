@@ -38,4 +38,5 @@ falsepositives:
 - People playing OverTheWire who add the host keys by hand (the ssh-keyscan selection
   only)
 level: medium
+sigma_value_escapes: true
 version: 1

@@ -1,0 +1,41 @@
+{
+  "title": "ARIA-X Engine, Console or Sandbox Command",
+  "description": "Detects ARIA-X (01NGVI-QINGYI/ARIA-X at 015e197) running on a host: the engine started as python -m aria_x (the\ncontainer entry point is python -m aria_x serve --host 0.0.0.0 --port 8787) or through its aria-x command with the\nserve, run or demo subcommand; the one-shot Docker sandbox it starts for every model command,\ndocker run --rm -i --name aria-x-<12 hex> ... -v <run>/work:/work -w /work <image> bash -lc <command> (interactive\nsessions use --name aria-x-sess-<8 hex>); and, with the default local sandbox, bash -lc <command> as a child of the\nARIA-X Python process.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (('Command Line' like '* -m aria_x *') or (('Command Line' like '*/aria-x serve*' or 'Command Line' like '*/aria-x run *' or 'Command Line' like '*/aria-x demo*')) or (('Command Line' like 'aria-x serve*' or 'Command Line' like 'aria-x run *' or 'Command Line' like 'aria-x demo*')) or (('Command Line' like '* run --rm -i *' and 'Command Line' like '*--name aria-x-*' and 'Command Line' like '*:/work -w /work*' and 'Command Line' like '*bash -lc*')) or ( (('Parent Command Line' like '* -m aria_x *' or 'Parent Command Line' like '*/aria-x run *' or 'Parent Command Line' like '*/aria-x serve*')) and (('Command Line' like 'bash -lc *' or 'Command Line' like '/bin/bash -lc *')) ))",
+  "sigma_id": "7f6d76af-d992-54e8-9470-fa4afe2f2753",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.execution",
+    "attack.t1059.004",
+    "attack.t1610"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "execution"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1059.004",
+      "T1610"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "aria-x",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Authorized use of ARIA-X"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "ARIA-X Database, Run Evidence or Working Folders",
+  "description": "Detects files ARIA-X (01NGVI-QINGYI/ARIA-X at 015e197) writes: its SQLite database aria-x.db (WAL mode, with\naria-x.db-wal and aria-x.db-shm) in the data folder, the HTTP evidence records of a run in\nruns/run_<12 hex>/work/evidence/http_<date>_<time>_<n>.json, the run reports runs/run_<12 hex>/report.html and\nreport.md, its configuration configs/aria-x.toml, and the temporary folders aria-x-work-, aria-x-doctor-, aria-x-tools-\nand aria-x-demo-target-.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/aria-x.db' or 'Target Filename' like '*/aria-x.db-wal' or 'Target Filename' like '*/aria-x.db-shm' or 'Target Filename' like '*/configs/aria-x.toml')) or (('Target Filename' like '*/runs/run_*' and 'Target Filename' like '*/work/evidence/http_*')) or ('Target Filename' like '*/runs/run_*' and ('Target Filename' like '*/report.html' or 'Target Filename' like '*/report.md' or 'Target Filename' like '*/report.json')) or (('Target Filename' like '*/aria-x-work-*' or 'Target Filename' like '*/aria-x-doctor-*' or 'Target Filename' like '*/aria-x-tools-*' or 'Target Filename' like '*/aria-x-demo-target-*')) ))",
+  "sigma_id": "ee1ec5c0-526b-536c-940d-c9ffc4a9ff50",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002",
+    "attack.reconnaissance",
+    "attack.t1595.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development",
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1588.002",
+      "T1595.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "aria-x",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Authorized use of ARIA-X",
+    "Other tools that keep runs in runs/run_<id>/ folders with report files"
+  ]
+}

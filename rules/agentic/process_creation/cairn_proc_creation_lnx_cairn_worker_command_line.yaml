@@ -37,4 +37,5 @@ detection:
 falsepositives:
 - Authorized red team use of Cairn
 level: high
+sigma_value_escapes: true
 version: 1

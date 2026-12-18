@@ -1,0 +1,35 @@
+{
+  "title": "KaliGPT Web Launcher Opens the KaliGPT Custom GPT",
+  "description": "Detects kaligpt --web, which starts a browser (chromium by default) on the author's custom GPT\nhttps://chatgpt.com/g/g-xouSQobsE-kaligpt/?prompt=<prompt>. The browser is started directly with the URL and the\noperator's prompt as its argument, so the prompt is in the command line.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and (('Command Line' like '*chatgpt.com/g/g-xouSQobsE-kaligpt*'))",
+  "sigma_id": "1f3ca833-8fdb-5d54-8493-a2ee94034c89",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.007"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.007"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "kaligpt",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "A user opening the KaliGPT custom GPT from a link"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Clearwing User Agents in Proxy Logs",
+  "description": "Detects the user agents Clearwing (Lazarus-AI-OSS/clearwing) sets in its own code: Clearwing/1.0 in its headless\nbrowser and JavaScript bundle analyzer, clearwing-asm/0.5 for attack-surface probes and threat-intel downloads,\n\"clearwing (aiohttp openai fallback)\" for model gateways and \"codex_cli_rs/0.0.0 (clearwing)\" for a reused ChatGPT\nsubscription. The last two need TLS inspection when the model endpoint uses HTTPS.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and (( (('User Agent' like '*Clearwing/1.0*' or 'User Agent' like '*codex_cli_rs/0.0.0 (clearwing)*')) or (('User Agent' like 'clearwing-asm/*' or 'User Agent' like 'clearwing (aiohttp openai fallback)*')) ))",
+  "sigma_id": "789234ac-255a-5c6e-8f95-973b33f8c65e",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.command-and-control",
+    "attack.t1071.001"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance",
+      "command-and-control"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1071.001"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "clearwing",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Security teams and researchers running Clearwing"
+  ]
+}

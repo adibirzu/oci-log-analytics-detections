@@ -55,4 +55,5 @@ falsepositives:
 - Node maintenance scripts that enter the host namespaces and download or schedule
   something
 level: high
+sigma_value_escapes: true
 version: 1

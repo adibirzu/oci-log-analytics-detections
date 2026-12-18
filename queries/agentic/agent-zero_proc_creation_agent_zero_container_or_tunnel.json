@@ -1,0 +1,35 @@
+{
+  "title": "Agent Zero Container, UI or Tunnel Started",
+  "description": "Detects the Agent Zero image being run, its UI starting inside the container, and its tunnel server that publishes the\nUI to the internet. Agent Zero ships a hacker profile on a Kali base; GTIG reported threat-actor experimentation with it.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '1') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'process_creation')) and ((('Command Line' like '*agent0ai/agent-zero*' or 'Command Line' like '*self_update_manager.py docker-run-ui*' or 'Command Line' like '*/a0/run_tunnel.py*')))",
+  "sigma_id": "454f6966-95ee-57f4-9ab3-d7d6798ab637",
+  "level": "low",
+  "stig_category": "CAT III",
+  "tags": [
+    "attack.execution",
+    "attack.t1059"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "execution"
+    ],
+    "techniques": [
+      "T1059"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "agent-zero",
+    "category": "process_creation"
+  },
+  "falsepositives": [
+    "Developers and researchers running Agent Zero"
+  ]
+}

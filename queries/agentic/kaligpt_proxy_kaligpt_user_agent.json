@@ -1,0 +1,37 @@
+{
+  "title": "KaliGPT Tool User Agent in Proxy Logs",
+  "description": "Detects the fixed user agents of KaliGPT's HTTP tools leaving your network. \"HackerX WebRequestFramework/1.0\" is\nset by web_request_analysis (a header, cookie, CORS, caching and content check of one URL) and get_raw_response,\nboth called by the model against targets. \"LocalScraper/1.0\" is set by get_local_server_content, meant for local\nservers but callable with any URL. The model can override the user agent through the headers argument of the\nfirst two tools. HTTPS targets need TLS inspection for the user agent to show.\n",
+  "query": "'Log Source' = 'SOC Proxy Logs' and ((('User Agent' = 'HackerX WebRequestFramework/1.0' or 'User Agent' = 'LocalScraper/1.0')))",
+  "sigma_id": "102217b3-2b8e-561d-b153-7d2d086b6e71",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.reconnaissance",
+    "attack.t1595.002",
+    "attack.t1594"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "reconnaissance"
+    ],
+    "techniques": [
+      "T1595.002",
+      "T1594"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Proxy Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "kaligpt",
+    "category": "proxy"
+  },
+  "falsepositives": [
+    "Authorized tests, CTF and lab work with KaliGPT",
+    "Another scraper that uses the user agent LocalScraper/1.0"
+  ]
+}

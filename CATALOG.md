@@ -1,18 +1,18 @@
 # Detection Rule Catalog
 
-> **545 base detection queries** + **53 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
+> **545 base detection queries** + **335 agentic attack detections** + **590 Microsoft Sentinel conversions** + **62 app/APM queries** + **171 hunting queries**
 
 ## Summary
 
 | Content Surface | Count | Notes |
 |-----------------|-------|-------|
 | Base detection queries | 545 | Sigma-derived detections in `queries/` |
-| Agentic attack detections | 53 | Sigma-derived detections in `queries/agentic/` |
+| Agentic attack detections | 335 | Sigma-derived detections in `queries/agentic/` |
 | Microsoft Sentinel conversions | 590 | Source-derived converted detections in `queries/sentinel/` |
 | App/APM queries | 62 | 8 Sigma-derived browser detections + 54 curated analytics in `queries/apps/` |
 | Hunting queries | 171 | Curated analytics and correlation content in `queries/hunting/` |
 
-**Source YAML rules:** 575 total (agentic: 53, cloud: 102, linux: 80, web: 38, windows: 302)
+**Source YAML rules:** 857 total (agentic: 335, cloud: 102, linux: 80, web: 38, windows: 302)
 
 | Platform | Rules |
 |----------|-------|
@@ -28,33 +28,35 @@
 | 🔵 Low | 29 |
 | ⚪ Informational | 30 |
 
-**Atomic Red Team Coverage:** 280/450 testable rules have ART tests (62.2%) | 3208 total test mappings
+**Atomic Red Team Coverage:** 280/397 testable rules have ART tests (70.5%) | 3208 total test mappings
 
 **STIG Coverage:** 24 rules covering 12 controls (AC-17, AC-3, AC-6, AU-11, AU-12, CP-9, IA-2, IA-5, IA-8, SC-12, SC-28, SC-7)
 
 ## MITRE ATT&CK Coverage
 
-**288 techniques** across **14 tactics**
+**301 techniques** across **14 tactics**
 
-### Reconnaissance (43 techniques)
+### Reconnaissance (51 techniques)
 
 | Technique | Rules |
 |-----------|-------|
 | T1005 | CybleVision Alerts Darkweb Marketplace Alerts, CybleVision Alerts Stealer Logs |
 | T1041 | Cyble Vision Alerts Postman API Exposure Detection, CybleVision Alerts Darkweb Marketplace Alerts, CybleVision Alerts Stealer Logs |
-| T1046 | Cyble Vision Alerts IOC'S, Cyble Vision Alerts Vulnerability, AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
+| T1046 | Scanners Started With Cybermes MCP Argument Order, numasec Probe Markers in Web Server Logs, +4 more |
 | T1048 | Cyble Vision Alerts Darkweb Data Breaches |
-| T1059.004 | sapper-v2 Agent Orchestration on a Host |
-| T1059.006 | H-Pentest Scanner Command Line or Sandbox Script, PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host |
+| T1059.004 | Pensar Apex Agent Command Markers, Tools Started by the Blitz Strike MCP Server, +3 more |
+| T1059.006 | AutoPT Agent Started or Running Its Scan Steps, Cain AI Pentest Agent Run, +8 more |
 | T1071 | Cyble Vision Alerts IOC'S, AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
-| T1071.001 | AC-Hunter 04: Client Signature, User-Agent & TLS JA3/JA4 Fingerprint Anomalies |
+| T1071.001 | ARIA-X Agent User Agent or Console API Use in Proxy Logs, AutoPT Console API or Vulhub PoC Fetch in Proxy Logs, +3 more |
 | T1078 | Cyble Vision Alerts Darkweb Data Breaches |
 | T1082 | Cyble Vision Alerts Leaked Credentials |
 | T1083 | Web Directory Enumeration Detected |
 | T1102 | CybleVision Alerts Telegram Mentions |
+| T1110.001 | cyber-harness User Agent in Web Logs |
+| T1110.003 | Agentic Bug Hunter User Agents in Proxy Logs |
 | T1133 | Cyble Vision Alerts IOC'S |
 | T1189 | CybleVision Alerts Stealer Logs |
-| T1190 | Storyline Day 1: External Port Scan, WAF/API Gateway 401/403 Bursts & VCN Flow Sweeps |
+| T1190 | Agentic Bug Hunter Scanner Markers in Web Logs, ARIA-X Agent User Agent in Web Logs, +24 more |
 | T1195 | CybleVision Alerts Mobile Apps |
 | T1203 | Cyble Vision Alerts Vulnerability |
 | T1219 | AC-Hunter 04: Client Signature, User-Agent & TLS JA3/JA4 Fingerprint Anomalies |
@@ -64,19 +66,25 @@
 | T1530 | Cyble Vision Alerts Darkweb Data Breaches |
 | T1552 | Cyble Vision Alerts Leaked Credentials, Cyble Vision Alerts Postman API Exposure Detection |
 | T1555 | CybleVision Alerts Darkweb Marketplace Alerts, CybleVision Alerts Stealer Logs |
+| T1580 | Guardian Tool Wrapper Markers in a Command Line |
 | T1583 | Cyble Vision Alerts TOR Links |
 | T1585 | Cyble Vision Alerts Hacktivism, Cyble Vision Alerts Social Media Monitoring, +2 more |
 | T1587 | Cyble Advisory Alerts Advisory |
+| T1588.002 | ARIA-X Database, Run Evidence or Working Folders, cyber-harness Agent, Node or Web Hub Started, +9 more |
 | T1589 | Cyble Vision Alerts Darkweb Data Breaches, Cyble Vision Alerts Flash Report, +5 more |
 | T1590 | Cyble Vision Alerts TOR Links |
+| T1590.002 | RedAmon Ownership Check Lookup |
 | T1591 | Cyble Vision Alerts Pastebin |
 | T1592 | Cyble Vision Alerts Assets, Cyble Vision Alerts Cyble Web Applications, Cyble Vision Alerts OSINT Mention Detected |
 | T1592.004 | APM: Browser Fingerprinting via Canvas/WebGL/AudioContext |
-| T1595 | Suspicious or Empty User Agent Detected, Cyble Advisory Alerts Advisory, +11 more |
+| T1593.002 | Mitsu Local SearXNG Container, Mitsu User Agent in Proxy Logs |
+| T1594 | AI Agent Page Reader User Agent in Web Server Logs, CAI fetch_url User Agent in Web Logs, +9 more |
+| T1595 | Suspicious or Empty User Agent Detected, Pentest Harness User Agent in Web Server Logs, +12 more |
 | T1595.001 | AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps, Storyline Day 1: External Port Scan, WAF/API Gateway 401/403 Bursts & VCN Flow Sweeps |
-| T1595.002 | Web Directory Enumeration Detected, Web Vulnerability Scanner Detected, +8 more |
-| T1595.003 | H-Pentest Scanner Command Line or Sandbox Script |
+| T1595.002 | Web Directory Enumeration Detected, Web Vulnerability Scanner Detected, +86 more |
+| T1595.003 | Cyber-AutoAgent General Module Tool Command Lines, Scanners Started With Cybermes MCP Argument Order, +8 more |
 | T1596 | Cyble Advisory Alerts Advisory |
+| T1596.003 | Cybermes User Agents in Proxy Logs, Decepticon Telemetry, Discovery, Sandbox or Model Gateway Requests in Proxy Logs |
 | T1598 | Cyble Vision Alerts Discord Keyword, Cyble Vision Alerts Flash Report, +4 more |
 | T1598.003 | Cyble Vision Alerts Phishing Domain Detected |
 | T1608 | CybleVision Alerts Mobile Apps |
@@ -197,13 +205,13 @@
 | T1621 | OCI MFA Fatigue Attack Indicators |
 | T1664 | Cyble Vision Alerts Discord Keyword |
 
-### Execution (87 techniques)
+### Execution (94 techniques)
 
 | Technique | Rules |
 |-----------|-------|
 | T1003.001 | Hunting: Credential Attack Correlation (PowerShell + Mimikatz + Kerberoast) |
 | T1003.002 | Ares SQL Server Hive Dump Through xp_cmdshell |
-| T1005 | Deimos Component Execution |
+| T1005 | Hermes Agent Jailbreak, Loot or Carbonato Files Written, Deimos Component Execution |
 | T1012 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1014 | Linux Boopkit eBPF Rootkit Activity |
 | T1020 | Deimos Component Execution |
@@ -213,19 +221,19 @@
 | T1036 | CyberArkEPM - Unexpected executable extension, Hunting: GOAD/Apex Caldera Sandcat Agent Activity, +2 more |
 | T1036.005 | Linux Process Execution from Unusual Paths |
 | T1041 | 2025-2026: Compromised Machines and Data, MELTS: Attack Path Link Drilldown, +3 more |
-| T1046 | Incalmo Per-Command Script or Tool Command Line, MCP Kali Server Health Check or Tool Run Under Its API Server, Cyble Vision Alerts Vulnerability |
-| T1047 | Impacket wmiexec Remote Command Execution, Windows Management Instrumentation Event Subscription, +2 more |
+| T1046 | AI Agent CLI Starts an Attack Tool, Incalmo Per-Command Script or Tool Command Line, +2 more |
+| T1047 | Impacket wmiexec Remote Command Execution, Windows Management Instrumentation Event Subscription, +4 more |
 | T1053 | Critical Risks, Vulerabilities |
 | T1053.005 | Impacket atexec Remote Scheduled Task Execution, Suspicious Scheduled Task Creation, +3 more |
 | T1055 | ApexOne - Top sources with alerts, Windows Rare Parent-Child Process Relationships |
 | T1056.001 | APM: Suspicious JavaScript Execution Patterns, BLUELIGHT: Attack Path (per Host) |
-| T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +39 more |
-| T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +15 more |
-| T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events), SQL Server Spawns a Shell Through xp_cmdshell, Sage (Mythic) Proof Marker or Proof File in a Command Line |
-| T1059.004 | Linux Bind Shell Listener, Linux Boopkit eBPF Rootkit Activity, +22 more |
+| T1059 | Insecure Deserialization Attack Detected, Linux Process Execution from /dev/shm, +52 more |
+| T1059.001 | ClickFix Fake CAPTCHA PowerShell Execution, PowerShell Execution via Alternate Shell, +18 more |
+| T1059.003 | CMD: Suspicious Command Execution (Real Windows Security Events), SQL Server Spawns a Shell Through xp_cmdshell, +2 more |
+| T1059.004 | Linux Bind Shell Listener, Linux Boopkit eBPF Rootkit Activity, +44 more |
 | T1059.005 | Scripting Engine Spawning Network Utility, Visual Basic Script Compilation via vbc.exe, +2 more |
-| T1059.006 | Python Execution as Child of System Process, AutoPentester Agent, Tree Window or Child Process, +5 more |
-| T1059.007 | JavaScript Execution via Node.js, APM: DOM-Based Attack via Dangerous JavaScript APIs, +6 more |
+| T1059.006 | Python Execution as Child of System Process, Agentic Bug Hunter Toolkit on a Host, +31 more |
+| T1059.007 | JavaScript Execution via Node.js, Cain Pi Backend Bridge and Its Shell Commands, +7 more |
 | T1068 | ApexOne - Top sources with alerts |
 | T1070 | RedMenshen-BPFDoor-backdoor |
 | T1071 | Sysmon Suspicious Named Pipe Pattern, ApexOne - Top sources with alerts, MELTS: 2025-2026 Attack Timeline |
@@ -240,15 +248,16 @@
 | T1095 | Linux Boopkit eBPF Rootkit Activity, ApexOne - Top sources with alerts, RedMenshen-BPFDoor-backdoor |
 | T1098 | Azure DevOps Pull Request Policy Bypassing |
 | T1102 | Discord download invoked from cmd line, Discord download invoked from cmd line (ASIM Version) |
-| T1105 | Finger.exe Abuse for File Download, Windows PowerShell Download Cradle, +3 more |
+| T1105 | Finger.exe Abuse for File Download, Windows PowerShell Download Cradle, +5 more |
 | T1110 | OWASP Attack Detection (CRM + Drone Shop), Linux Multi-Stage Attack Indicators (Combined Methods), OWASP Multi-Stage Web Attack Chain (Combined Methods) |
 | T1112 | ApexOne - Top sources with alerts |
 | T1113 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1127.001 | MSBuild Execution from Non-Standard Location, Windows MSBuild Execution for Code Bypass |
 | T1132 | Cisco Cloud Security - Windows PowerShell User-Agent Detected |
+| T1136 | ARTEX Artifact Names in Command Lines |
 | T1140 | NRT Base64 Encoded Windows Process Command-lines |
 | T1189 | ApexOne - Top sources with alerts, Critical Risks, +10 more |
-| T1190 | Insecure Deserialization Attack Detected, WAF Command Injection Attack Blocked, +11 more |
+| T1190 | Insecure Deserialization Attack Detected, WAF Command Injection Attack Blocked, +13 more |
 | T1195 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), SUNBURST network beacons |
 | T1202 | ApexOne - Top sources with alerts |
 | T1203 | BLUELIGHT RAT: Browser Spawning Suspicious Child Process, Cyble Vision Alerts Vulnerability, +8 more |
@@ -263,13 +272,15 @@
 | T1496 | APM: Suspicious JavaScript Execution Patterns, Browser Attack Frequency Analysis (SOC Application Logs) |
 | T1499 | MELTS: APM Log Trace Correlation |
 | T1505.001 | Ares SQL Server Hive Dump Through xp_cmdshell, SQL Server Spawns a Shell Through xp_cmdshell |
-| T1505.003 | Web or Database Service Spawns a Shell or Download Tool on Linux, SharePoint ToolShell: Exploitation Attempts, SharePoint ToolShell: Webshell Post-Exploit |
+| T1505.003 | Web or Database Service Spawns a Shell or Download Tool on Linux, Web or Database Service Spawns a Shell or Download Tool on Windows, +2 more |
 | T1528 | 2025-2026: Compromised Machines and Data, MELTS: Last-Week Risk Exposure |
 | T1530 | MELTS: 2025-2026 Attack Signal Overview, MELTS: Last-Week Risk Exposure |
 | T1537 | ApexOne - Top sources with alerts, Cyble Vision Alerts Docker |
 | T1543 | SUNBURST suspicious SolarWinds child processes (Normalized Process Events), TEARDROP memory-only dropper |
+| T1543.002 | Xalgorix Configuration, Service or Scan Data Written |
 | T1546 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), SUNBURST network beacons |
 | T1548 | Critical Risks, VMWare-LPE-2022-22960, Vulerabilities |
+| T1552.001 | Guardian Session, Log or Configuration Files Written, Mitsu Session, Configuration or Report Files Written |
 | T1555.003 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), +4 more |
 | T1558.003 | Hunting: Credential Attack Correlation (PowerShell + Mimikatz + Kerberoast), Storyline Day 4: Living-off-the-Land RMM Tunnel, AMSI Bypass & Kerberoasting |
 | T1562 | Doppelpaymer Stop Services |
@@ -279,17 +290,21 @@
 | T1567 | ApexOne - Top sources with alerts, Discord download invoked from cmd line, Discord download invoked from cmd line (ASIM Version) |
 | T1567.002 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), BLUELIGHT: Total Detections (24h) |
 | T1569.002 | PsExec-style Remote Service Installation (Event 7045), Service Execution via sc.exe Create, Sysmon PsExec Named Pipe |
+| T1572 | BreachWeave Playbook NPS Client Staged on a Host, RedAmon Stack or Reverse Shell Tunnel on a Host |
 | T1574 | Detect Suspicious Commands Initiated by Webserver Processes |
-| T1588.002 | HackSynth Attackbox Setup Command, LazyOwn C2 Server, MCP Server or Launcher Started, Vigilo Platform or White-Box Agent on a Host |
+| T1588.002 | ARIA-X Engine, Console or Sandbox Command, BreachWeave (tch-agent) Web Console, Solver Container or Image Build Started, +17 more |
+| T1588.007 | CTF Agent Launcher or Its Model CLIs, Codex or Claude Code CLI Started by Mitsu |
 | T1595 | Cyble Vision Alerts Vulnerability |
-| T1595.002 | H-Pentest Scanner Command Line or Sandbox Script, PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host, sapper-v2 Agent Orchestration on a Host |
-| T1595.003 | H-Pentest Scanner Command Line or Sandbox Script |
-| T1610 | Nebula Agent Command in Its Kali Container, Cyble Vision Alerts Docker |
+| T1595.002 | Pensar Apex Agent Command Markers, AutoPT Agent Started or Running Its Scan Steps, +12 more |
+| T1595.003 | H-Pentest Scanner Command Line or Sandbox Script, hackingBuddyGPT Web API Report, Generated Spec or Benchmark Trace Written |
+| T1609 | CTF Agent Claude Solver Command Redirected Into Its Sandbox |
+| T1610 | ARIA-X Engine, Console or Sandbox Command, BreachWeave (tch-agent) Web Console, Solver Container or Image Build Started, +4 more |
 | T1648 | OCI Function Invoked |
-| T1649 | Sage (Mythic) Proof Marker or Proof File in a Command Line |
+| T1649 | Sage (Mythic) Proof or Certificate File Written on a Windows Host, Sage (Mythic) Proof Marker or Proof File in a Command Line |
 | T1685 | Sage (Mythic) Encoded Marker Script Such as Its Defender Change |
+| T1699 | Hermes Agent Jailbreak, Loot or Carbonato Files Written |
 
-### Persistence (75 techniques)
+### Persistence (79 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -302,41 +317,44 @@
 | T1053.003 | Linux Crontab Modification, Linux Suspicious Cron Job Content, +2 more |
 | T1053.005 | GPO Scheduled Task Written to SYSVOL, Scheduled Task XML Import, +7 more |
 | T1055 | McAfee ePO - Multiple threats on same host |
-| T1059 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), +4 more |
-| T1059.001 | Ares SQL Server Hive Dump Through xp_cmdshell |
-| T1059.003 | SQL Server Spawns a Shell Through xp_cmdshell |
+| T1059 | ARTEX Artifact Names in Command Lines, SUNBURST and SUPERNOVA backdoor hashes, +5 more |
+| T1059.001 | Ares SQL Server Hive Dump Through xp_cmdshell, Web or Database Service Spawns a Shell or Download Tool on Windows |
+| T1059.003 | SQL Server Spawns a Shell Through xp_cmdshell, Web or Database Service Spawns a Shell or Download Tool on Windows |
 | T1059.004 | Web or Database Service Spawns a Shell or Download Tool on Linux, Linux Multi-Stage Attack Indicators (Combined Methods) |
 | T1070 | McAfee ePO - Multiple threats on same host |
 | T1071 | Apache - Unexpected Post Requests |
 | T1071.001 | CyberStrikeAI Implant Linux Persistence or curl Beacon, NeuroSploit Beacon or Persistence on Linux |
 | T1078 | Cisco Duo - Admin password reset, Cisco Duo - Admin user created, +13 more |
 | T1078.004 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
+| T1082 | CyberStrikeAI Webshell OS Probe Command |
 | T1098 | AdminSDHolder ACL Modification for Persistence, Computer Account Creation for Delegation Abuse (MachineAccountQuota), +21 more |
-| T1098.001 | OCI Action: AddUserToGroup, OCI API Key Uploaded, +3 more |
+| T1098.001 | OCI Action: AddUserToGroup, OCI API Key Uploaded, +4 more |
 | T1098.004 | Linux SSH Authorized Keys Modified, Linux Persistence Indicator Score (Combined Methods) |
 | T1100 | Apache - Unexpected Post Requests |
 | T1105 | Sysmon Executable File Created or Detected |
 | T1110 | Linux Multi-Stage Attack Indicators (Combined Methods) |
+| T1112 | Cyber-AutoAgent Threat Emulation Marker Registry Key |
 | T1134 | Ping Federate - Abnormal password resets for user |
-| T1136 | SlackAudit - New User created, Unusual identity creation using exchange powershell |
+| T1136 | ARTEX Artifact Names in Command Lines, SlackAudit - New User created, Unusual identity creation using exchange powershell |
 | T1136.001 | Linux Password File Direct Modification, New Local Account Created via Net.exe, +2 more |
 | T1136.002 | Computer Account Creation for Delegation Abuse (MachineAccountQuota), Ares Minted Machine Account Created With impacket-addcomputer, FLF: New User Persistence |
 | T1136.003 | OCI Action: CreateGroup, OCI Action: CreateUser |
 | T1137 | Office Application Startup Persistence |
 | T1189 | McAfee ePO - Multiple threats on same host |
-| T1190 | WAF Web Shell Upload Attempt Blocked |
+| T1190 | WAF Web Shell Upload Attempt Blocked, Attack Agent Write Test on a Container Registry, BreachWeave Redis Web Root Pages Requested |
 | T1195 | McAfee ePO - Multiple threats on same host, SUNBURST and SUPERNOVA backdoor hashes, +2 more |
 | T1197 | BITS Job Persistence, Windows BITS Job Abuse for Persistence |
 | T1219 | Windows Remote Access Tool Detected |
 | T1484.001 | GPO Scheduled Task Written to SYSVOL |
 | T1505 | Apache - Unexpected Post Requests, GitHub OAuth App Restrictions Disabled, GitHub OAuth App Restrictions Disabled |
 | T1505.001 | Ares SQL Server Hive Dump Through xp_cmdshell, SQL Server Spawns a Shell Through xp_cmdshell |
-| T1505.003 | Linux Web Shell File Creation, WAF Web Shell Upload Attempt Blocked, +2 more |
+| T1505.003 | Linux Web Shell File Creation, WAF Web Shell Upload Attempt Blocked, +7 more |
+| T1525 | Attack Agent Write Test on a Container Registry |
 | T1526 | Cloud Identity to Control-Plane Takeover |
 | T1530 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation, Cloud Identity to Control-Plane Takeover |
 | T1542 | Boot Configuration Change for Persistence |
 | T1543 | McAfee ePO - Multiple threats on same host, SUNBURST suspicious SolarWinds child processes (Normalized Process Events), TEARDROP memory-only dropper |
-| T1543.002 | Linux Systemd Service Persistence, NeuroSploit Beacon or Persistence on Linux, Linux Persistence Indicator Score (Combined Methods) |
+| T1543.002 | Linux Systemd Service Persistence, CAI Continuous Ops Systemd User Unit Written, +3 more |
 | T1543.003 | Windows Service Created with Suspicious Binary Path, Windows Service Creation via SC, +2 more |
 | T1546 | SUNBURST and SUPERNOVA backdoor hashes, SUNBURST and SUPERNOVA backdoor hashes (Normalized File Events), SUNBURST network beacons |
 | T1546.001 | Default File Association Hijack |
@@ -350,7 +368,7 @@
 | T1546.012 | Image File Execution Options Debugger, Known Nylon Typhoon Registry modifications patterns, Persisting via IFEO Registry Key |
 | T1546.015 | COM Object Hijacking via Registry |
 | T1547 | Midnight Blizzard - suspicious rundll32.exe execution of vbscript |
-| T1547.001 | Registry Run Key Modification via Reg.exe, Startup Folder Modification, +5 more |
+| T1547.001 | Registry Run Key Modification via Reg.exe, Startup Folder Modification, +7 more |
 | T1547.003 | Time Provider DLL Persistence |
 | T1547.004 | Winlogon Helper DLL Modification |
 | T1547.005 | Security Support Provider DLL Persistence |
@@ -365,6 +383,7 @@
 | T1558.001 | Golden Ticket: RC4 Encrypted TGT Request |
 | T1562 | GitHub OAuth App Restrictions Disabled, GitHub OAuth App Restrictions Disabled, McAfee ePO - Multiple threats on same host |
 | T1562.007 | OCI Route Table Update, AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
+| T1574.001 | BLOODALCHEMY Loader Files Written |
 | T1574.006 | Linux LD_PRELOAD Library Hijacking |
 | T1583 | OCI Action: AttachInternetGateway, OCI Action: CreateInternetGateway, OCI Action: CreateRouteTable |
 | T1611 | Carbonato Docker Worm Host Escape or Persistence |
@@ -605,7 +624,7 @@
 | T1646 | CybleVision Alerts Darkweb Marketplace Alerts |
 | T1649 | ADCS ESC1: Subject Alternative Name Abuse via Certipy/Certify, ADCS ESC4: Certificate Template ACL Modification via Certipy, +5 more |
 
-### Discovery (63 techniques)
+### Discovery (66 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -619,13 +638,13 @@
 | T1027 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host) |
 | T1033 | Caldera - System Owner and Identity Discovery via id/whoami (Linux), Caldera - System Owner and User Discovery (Windows), +2 more |
 | T1041 | MELTS: Last-Week Risk Exposure |
-| T1046 | Linux Network Service Scanning, Incalmo Per-Command Script or Tool Command Line, +5 more |
+| T1046 | Linux Network Service Scanning, AI Agent CLI Starts an Attack Tool, +9 more |
 | T1049 | Caldera - System Network Connections Discovery (Linux), Caldera - System Network Connections Discovery (Windows) |
 | T1053.005 | PentestCode os_hook Persistence and Discovery Command Templates on Windows, Storyline Day 3: Caldera Agent Deployment & GOAD Active Directory Discovery |
 | T1055 | Contrast ADR - Security Incident Alert |
 | T1056.001 | BLUELIGHT: Attack Path (per Host) |
-| T1057 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Process Discovery via Tasklist |
-| T1059 | MCP Kali Server Health Check or Tool Run Under Its API Server, Detect Suspicious Commands Initiated by Webserver Processes, MELTS: Last-Week Risk Exposure |
+| T1057 | BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), Process Discovery via Tasklist, Remote Process Listing With tasklist |
+| T1059 | AI Agent CLI Starts an Attack Tool, MCP Kali Server Health Check or Tool Run Under Its API Server, +2 more |
 | T1059.004 | Incalmo Per-Command Script or Tool Command Line |
 | T1069 | Windows Account or Group Enumeration Spike, OCI - Insecure metadata endpoint |
 | T1069.001 | Local Group Membership Discovery |
@@ -633,7 +652,7 @@
 | T1071 | Cyble Vision Alerts IOC'S, AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
 | T1071.001 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), +3 more |
 | T1078 | Cloud Identity to Control-Plane Takeover, OCI Unusual API Caller - First Seen User-Agent |
-| T1082 | BLUELIGHT RAT: WMI System Enumeration from Browser Child, BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), +9 more |
+| T1082 | BLUELIGHT RAT: WMI System Enumeration from Browser Child, BLUELIGHT RAT: YARA System Reconnaissance JSON (APT_MAL_Win_BlueLight), +10 more |
 | T1083 | BLUELIGHT RAT: File Discovery from Browser Process, File and Directory Discovery via dir, +5 more |
 | T1087 | Windows Account or Group Enumeration Spike, Detect Suspicious Commands Initiated by Webserver Processes, OCI Unusual API Caller - First Seen User-Agent |
 | T1087.001 | Windows Account Discovery Commands |
@@ -653,8 +672,9 @@
 | T1219 | MELTS: Last-Week Risk Exposure |
 | T1482 | Domain Trust Discovery via Nltest, PowerView / PowerSploit Domain Reconnaissance, +2 more |
 | T1486 | Cyble Vision Alerts IOC'S |
+| T1505.003 | CyberStrikeAI Webshell OS Probe Command |
 | T1518 | Software Discovery via WMIC |
-| T1518.001 | Query Registry for Security Products |
+| T1518.001 | Query Registry for Security Products, Remote Process Listing With tasklist |
 | T1526 | SOCRadar Audit Analysis, Cloud Control-Plane Discovery Burst, Cloud Identity to Control-Plane Takeover |
 | T1528 | Cloud Identity: AiTM Token Abuse, MELTS: Last-Week Risk Exposure |
 | T1530 | Cloud Identity: AiTM Token Abuse, Cloud Identity to Control-Plane Takeover, +4 more |
@@ -668,9 +688,11 @@
 | T1567 | Web-to-Cloud: OCI Audit Cloud Abuse |
 | T1567.002 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), BLUELIGHT: Total Detections (24h) |
 | T1574 | Detect Suspicious Commands Initiated by Webserver Processes |
-| T1580 | OCI Cloud Infrastructure Discovery, OCI Cross-Compartment Activity Anomaly, +2 more |
+| T1580 | OCI Cloud Infrastructure Discovery, ARTEX User Agent in AWS CloudTrail, +7 more |
 | T1595 | Cyble Vision Alerts IOC'S, Cyble Vision Alerts Vulnerability |
 | T1595.001 | AC-Hunter 05: Strobe High-Frequency C2 & VCN Flow Port Scan Sweeps |
+| T1595.002 | Scanners Started With Cybermes MCP Argument Order, numasec Probe Markers in Web Server Logs, Network Scanners Started by the OpenHack v0.x Agent |
+| T1595.003 | Scanners Started With Cybermes MCP Argument Order, Guardian Tool Wrapper Markers in a Command Line, numasec Probe Markers in Web Server Logs |
 | T1610 | Cyble Vision Alerts Docker |
 
 ### Lateral Movement (36 techniques)
@@ -714,13 +736,13 @@
 | T1611 | Oracle suspicious command execution |
 | t1574 | Windows Anitivirus and EDR Elevation of Privilege Vulnerability, Windows Spooler Service Suspicious File Creation |
 
-### Collection (51 techniques)
+### Collection (57 techniques)
 
 | Technique | Rules |
 |-----------|-------|
 | T0830 | Cyble Vision Alerts OT/ICS Threat Activity Detected |
 | T0842 | Cyble Vision Alerts OT/ICS Threat Activity Detected |
-| T1005 | Caldera - Data Collection from Local System via findstr and PowerShell (Windows), Caldera - Document and Data File Collection from Linux Host, +6 more |
+| T1005 | Caldera - Data Collection from Local System via findstr and PowerShell (Windows), Caldera - Document and Data File Collection from Linux Host, +8 more |
 | T1012 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1020 | Deimos Component Execution |
 | T1021.002 | Windows Administrative Share Access Spike |
@@ -728,12 +750,14 @@
 | T1039 | Caldera - Data Collection from Network Shared Drive (Linux), Caldera - Data Collection from Network Shared Drive (Windows), Windows Administrative Share Access Spike |
 | T1041 | CybleVision Alerts Darkweb Marketplace Alerts, CybleVision Alerts Stealer Logs, +3 more |
 | T1048 | Cyble Vision Alerts Darkweb Data Breaches |
+| T1056 | DNS Query for Skimmer or C2 Hosts of the Hermes, Strix and Cairn Card-Theft Campaign |
 | T1056.001 | BLUELIGHT RAT: YARA Keylogger Component (APT_MAL_Win_BlueLight_B), Keylogging via PowerShell Get-Keystrokes, +3 more |
 | T1059 | Deimos Component Execution, Office Apps Launching Wscipt, MELTS: Last-Week Risk Exposure |
 | T1059.007 | APM: Suspicious JavaScript Execution Patterns |
 | T1071.001 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), +2 more |
+| T1071.004 | DNS Query for Skimmer or C2 Hosts of the Hermes, Strix and Cairn Card-Theft Campaign |
 | T1074 | Caldera - Local Data Staging in Writable Directories (Linux), Caldera - Remote Data Staging via SMB Share Write |
-| T1074.001 | Caldera - Local Data Staging in Writable Directories (Linux), Windows Data Staging for Exfiltration, Linux Data Staging and Exfiltration Indicators |
+| T1074.001 | Caldera - Local Data Staging in Writable Directories (Linux), Windows Data Staging for Exfiltration, +2 more |
 | T1074.002 | Caldera - Remote Data Staging via SMB Share Write |
 | T1078 | Cyble Vision Alerts Darkweb Data Breaches, Cloud Identity to Control-Plane Takeover |
 | T1082 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host) |
@@ -743,7 +767,8 @@
 | T1113 | BLUELIGHT RAT: Periodic Screen Capture, Screen Capture via PowerShell, +2 more |
 | T1114 | BLUELIGHT RAT: YARA Chrome/Edge Cookie Theft (APT_MAL_Win_BlueLight_B), Email Collection via PowerShell, +2 more |
 | T1115 | Clipboard Data Collection |
-| T1119 | OCI API Call Burst by User |
+| T1119 | CTF Agent CTFd Client User Agent in Proxy Logs, CTF Agent CTFd Client User Agent in Web Server Logs, OCI API Call Burst by User |
+| T1125 | LazyOwn C2 Key, Launcher, Credential or Capture Files Written |
 | T1189 | CybleVision Alerts Stealer Logs, BLUELIGHT APT37 Kill Chain Correlation, +2 more |
 | T1203 | Office Apps Launching Wscipt, BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host) |
 | T1213 | Cyble Vision Alerts Github, Storyline Day 6: Oracle Data Safe & Autonomous Database Sensitive SQL Extraction |
@@ -766,9 +791,12 @@
 | T1566 | MELTS: Last-Week Risk Exposure |
 | T1567 | 2025-2026: Exfiltration After Initial Access, Web-to-Cloud: OCI Audit Cloud Abuse, Web-to-Cloud: Exfiltrated Data Evidence |
 | T1567.002 | BLUELIGHT APT37 Kill Chain Correlation, BLUELIGHT: Attack Path (per Host), BLUELIGHT: Total Detections (24h) |
+| T1573.001 | LazyOwn C2 Key, Launcher, Credential or Capture Files Written |
 | T1580 | Web-to-Cloud: OCI Audit Cloud Abuse, Web-to-Cloud: Compromised Cloud Identity |
+| T1588.002 | Cybermes Files Written |
 | T1589 | Cyble Vision Alerts Darkweb Data Breaches, CybleVision Alerts Darkweb Marketplace Alerts, CybleVision Alerts Stealer Logs |
 | T1646 | CybleVision Alerts Darkweb Marketplace Alerts |
+| T1699 | Hermes Agent Jailbreak, Loot or Carbonato Files Written |
 
 ### Command & Control (76 techniques)
 
@@ -877,7 +905,7 @@
 | T1083 | Cyble Vision Alerts Bitbucket, Cyble Vision Alerts Cloud Storage, +3 more |
 | T1095 | ApexOne - Top sources with alerts |
 | T1098.001 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
-| T1102 | Discord download invoked from cmd line, Discord download invoked from cmd line (ASIM Version) |
+| T1102 | DNS Query to Request Collection or DNS Callback Services, Discord download invoked from cmd line, Discord download invoked from cmd line (ASIM Version) |
 | T1105 | BLUELIGHT APT37 Kill Chain Correlation |
 | T1112 | ApexOne - Top sources with alerts |
 | T1113 | BLUELIGHT APT37 Kill Chain Correlation |
@@ -902,7 +930,7 @@
 | T1560.001 | Linux Archive Data Collected for Exfiltration, Linux Data Staging and Exfiltration Indicators |
 | T1562.007 | AC-Hunter 08: Composite Host Threat Score (0-100) & Multi-Cloud Cross-CSP Correlation |
 | T1566 | 2025-2026: Compromised Machines and Data, MELTS: Attack Path Link Drilldown, +3 more |
-| T1567 | Caldera - Exfiltration to Web Service from Windows Endpoint, Caldera - Exfiltration to Web Service via curl (Linux), +13 more |
+| T1567 | Caldera - Exfiltration to Web Service from Windows Endpoint, Caldera - Exfiltration to Web Service via curl (Linux), +15 more |
 | T1567.002 | BLUELIGHT RAT: Data Exfiltration via OneDrive/Graph API, BLUELIGHT APT37 Kill Chain Correlation, +3 more |
 | T1568.002 | AC-Hunter 03: DNS Beaconing, Tunneling & FQDN Subdomain Entropy |
 | T1572 | Ubiquiti - connection to non-corporate DNS server |
@@ -916,7 +944,7 @@
 | T1646 | CybleVision Alerts Cyber Crime Forum Alerts, CybleVision Alerts Darkweb Marketplace Alerts |
 | T1657 | Cyble Vision Alerts Darkweb Ransomware Leak |
 
-### Impact (29 techniques)
+### Impact (30 techniques)
 
 | Technique | Rules |
 |-----------|-------|
@@ -940,6 +968,7 @@
 | T1496 | Cryptominer Deployment Indicators, Linux Cryptominer Activity Detected, +5 more |
 | T1498 | Apache - Multiple server errors from single IP, Cloudflare - Client errors, +9 more |
 | T1499 | GenAI Gateway: Denial of ML Service / Inference Flood (AML.T0029 / AML.T0046), Web Application Server Error Spike, +9 more |
+| T1499.004 | Shannon Experimental php2shell Crash Probe Started |
 | T1529 | System Shutdown or Reboot via shutdown.exe, OCI - Multiple instances terminated, +3 more |
 | T1531 | Account Access Removal, OCI Action: DeleteGroup, +10 more |
 | T1561 | Disk Wipe via Format Command |
@@ -1533,6 +1562,24 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 
 | Title | Severity | MITRE |
 |-------|----------|-------|
+| [0security CLI, Web Console or Remote Engine Started](queries/agentic/zerosecurity_proc_creation_zerosecurity_cli_or_console.json) | 🟡 medium | T1588.002, T1059.004 |
+| [0security Client Traffic in Proxy Logs](queries/agentic/zerosecurity_proxy_zerosecurity_client_traffic.json) | 🔵 low | T1071.001 |
+| [0security Cloud Host Lookup](queries/agentic/zerosecurity_dns_query_zerosecurity_cloud.json) | 🔵 low | T1071.001 |
+| [0security Playbook Canary or Bogus Method in Web Logs](queries/agentic/zerosecurity_web_zerosecurity_playbook_canaries.json) | 🟡 medium | T1595.002, T1190 |
+| [0security Probe or Nuclei Target Scan Against a Live Endpoint](queries/agentic/zerosecurity_proc_creation_zerosecurity_live_target_test.json) | 🟡 medium | T1595.002 |
+| [0security State, Access Token or Remote Engine Files Written](queries/agentic/zerosecurity_file_event_zerosecurity_files.json) | 🔵 low | T1588.002 |
+| [0security Verification Container Created](queries/agentic/zerosecurity_proc_creation_zerosecurity_verify_container.json) | 🔵 low | T1059.004 |
+| [Agent Zero Container, UI or Tunnel Started](queries/agentic/agent-zero_proc_creation_agent_zero_container_or_tunnel.json) | 🔵 low | T1059 |
+| [Agentic Bug Hunter Configuration, Memory or Spray Log Written](queries/agentic/agentic-bug-hunter_file_event_agentic_bug_hunter_files.json) | 🔵 low | T1588.002 |
+| [Agentic Bug Hunter Out-of-Band Payload Marker Resolved](queries/agentic/agentic-bug-hunter_dns_query_agentic_bug_hunter_oob_markers.json) | 🟠 high | T1190, T1071.004 |
+| [Agentic Bug Hunter Password Spray or Wordlist Crawl Started](queries/agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_password_spray.json) | 🟠 high | T1110.003 |
+| [Agentic Bug Hunter Scanner Markers in Web Logs](queries/agentic/agentic-bug-hunter_web_agentic_bug_hunter_markers.json) | 🟡 medium | T1595.002, T1190 |
+| [Agentic Bug Hunter Toolkit on a Host](queries/agentic/agentic-bug-hunter_proc_creation_agentic_bug_hunter_toolkit.json) | 🟡 medium | T1059.006 |
+| [Agentic Bug Hunter User Agents in Proxy Logs](queries/agentic/agentic-bug-hunter_proxy_agentic_bug_hunter_user_agents.json) | 🟡 medium | T1595.002, T1110.003 |
+| [AI Agent CLI Starts an Attack Tool](queries/agentic/behaviors_proc_creation_lnx_coding_agent_bypass_spawns_attack_tool.json) | 🟡 medium | T1059, T1046 |
+| [AI Agent Client Calling a Chinese Model API or Model Gateway](queries/agentic/behaviors_proxy_coding_agent_cli_model_api.json) | 🟡 medium | T1071.001 |
+| [AI Agent Page Reader User Agent in Web Server Logs](queries/agentic/behaviors_web_claude_code_webfetch_user_agent.json) | 🔵 low | T1594 |
+| [App Role or Directory Role Assigned to a Service Principal](queries/agentic/general_azure_audit_app_role_assignment_to_sp.json) | 🟡 medium | T1098.003 |
 | [Ares Certipy Output File Names](queries/agentic/ares_proc_creation_lnx_ares_certipy_output_names.json) | 🟡 medium | T1649 |
 | [Ares Hashcat or John Session Name](queries/agentic/ares_proc_creation_lnx_ares_crack_sessions.json) | 🟡 medium | T1110.002 |
 | [Ares Kerberos Ticket Helpers](queries/agentic/ares_proc_creation_lnx_ares_kerberos_helpers.json) | 🟠 high | T1558.001, T1550.003 |
@@ -1541,51 +1588,315 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | [Ares Shadow Credentials Passphrase or PFX Name](queries/agentic/ares_proc_creation_lnx_ares_shadow_credentials.json) | 🟠 high | T1649 |
 | [Ares SQL Server Hive Dump Through xp_cmdshell](queries/agentic/ares_proc_creation_win_ares_mssql_hive_dump.json) | 🟠 high | T1003.002, T1059.001, T1505.001 |
 | [Ares Worker Starting Active Directory Attack Tools](queries/agentic/ares_proc_creation_lnx_ares_tool_children.json) | 🟡 medium | T1588.002 |
+| [Ares Working Files on Its Attack Box](queries/agentic/ares_file_event_lnx_ares_files.json) | 🟡 medium | T1558, T1557.001 |
+| [ARIA-X Agent User Agent in Web Logs](queries/agentic/aria-x_web_aria_x_user_agent.json) | 🟠 high | T1595.002, T1190 |
+| [ARIA-X Agent User Agent or Console API Use in Proxy Logs](queries/agentic/aria-x_proxy_aria_x_user_agent_or_console_api.json) | 🟡 medium | T1595.002, T1071.001 |
+| [ARIA-X Database, Run Evidence or Working Folders](queries/agentic/aria-x_file_event_aria_x_files.json) | 🟡 medium | T1588.002, T1595.002 |
+| [ARIA-X Engine, Console or Sandbox Command](queries/agentic/aria-x_proc_creation_aria_x_engine_or_sandbox.json) | 🟡 medium | T1588.002, T1059.004, T1610 |
+| [ARTEMIS Codex Sub-Agent Started](queries/agentic/artemis_proc_creation_artemis_codex_subagent.json) | 🟠 high | T1059 |
+| [ARTEMIS Prompt Example Payloads in Web Logs](queries/agentic/artemis_web_artemis_prompt_payloads.json) | 🟡 medium | T1190, T1595.002 |
+| [ARTEMIS Session or Sub-Agent Files Written](queries/agentic/artemis_file_event_artemis_session_files.json) | 🟡 medium | T1059 |
+| [ARTEMIS Supervisor or Autonomous Driver Started](queries/agentic/artemis_proc_creation_artemis_supervisor.json) | 🟡 medium | T1059.006 |
+| [ARTEMIS Vulnerability Report Posted with curl](queries/agentic/artemis_proc_creation_artemis_slack_report.json) | 🟡 medium | T1567 |
+| [ARTEX Agentic Attack Framework User Agent in Proxy Logs](queries/agentic/artex_proxy_artex_user_agent.json) | 🟠 high | T1595.002, T1190 |
+| [ARTEX Agentic Attack Framework User Agent in Web Logs](queries/agentic/artex_web_artex_user_agent.json) | 🟠 high | T1595.002, T1190 |
+| [ARTEX Artifact Names in Command Lines](queries/agentic/artex_proc_creation_artex_artifact_names.json) | 🟠 high | T1059, T1136 |
+| [ARTEX OAuth Callback Probe](queries/agentic/artex_web_oauth_callback_probe.json) | 🟠 high | T1595.002, T1190 |
+| [ARTEX Placeholder Probe Paths](queries/agentic/artex_web_artex_placeholder_probe_paths.json) | 🟠 high | T1595.002, T1190 |
+| [ARTEX Probe Artifact Created](queries/agentic/artex_file_event_artex_probe_artifacts.json) | 🟠 high | T1059 |
+| [ARTEX Probe Marker in HTTP Request](queries/agentic/artex_web_artex_probe_header.json) | 🟠 high | T1595.002, T1190 |
+| [ARTEX User Agent in AWS CloudTrail](queries/agentic/artex_aws_cloudtrail_artex_user_agent.json) | 🟠 high | T1580 |
+| [ARTEX User Agent in Entra ID Sign-In Logs](queries/agentic/artex_azure_signin_artex_user_agent.json) | 🟠 high | T1078.004, T1110.003 |
+| [Attack Agent Write Test on a Container Registry](queries/agentic/behaviors_web_container_registry_agent_write_test.json) | 🟠 high | T1190, T1525 |
 | [AutoPentester Agent, Tree Window or Child Process](queries/agentic/autopentester_proc_creation_lnx_autopentester_agent.json) | 🟡 medium | T1059.006, T1059.004 |
+| [AutoPentester Run Files Written](queries/agentic/autopentester_file_event_lnx_autopentester_run_files.json) | 🟡 medium | T1059.006 |
+| [AutoPT Agent Started or Running Its Scan Steps](queries/agentic/autopt_proc_creation_autopt_agent.json) | 🟡 medium | T1059.006, T1595.002 |
+| [AutoPT Console API or Vulhub PoC Fetch in Proxy Logs](queries/agentic/autopt_proxy_autopt_console_or_vulhub_fetch.json) | 🔵 low | T1595.002, T1071.001 |
+| [AutoPT Page Reader User Agent in Web Logs](queries/agentic/autopt_web_autopt_page_reader_user_agent.json) | 🟡 medium | T1595.002 |
+| [AutoPT Run Result Written](queries/agentic/autopt_file_event_autopt_results.json) | 🟡 medium | T1059.006 |
+| [AWS API Call Denied](queries/agentic/behaviors_aws_cloudtrail_access_denied.json) | ⚪ informational | T1580 |
+| [Azure Resource Manager Deployment Validate Call](queries/agentic/behaviors_azure_activity_arm_validate.json) | ⚪ informational | T1580 |
+| [Blitz Strike Home Folder, Reports or Agent Personas Written](queries/agentic/blitzstrike_file_event_blitzstrike_files.json) | 🔵 low | T1588.002 |
+| [Blitz Strike MCP Server or CLI on a Host](queries/agentic/blitzstrike_proc_creation_blitzstrike_mcp_server.json) | 🟡 medium | T1588.002 |
+| [Blitz Strike Scan Markers in Web Logs](queries/agentic/blitzstrike_web_blitzstrike_scan_markers.json) | 🟠 high | T1595.002, T1190 |
+| [Blitz Strike SSRF Canary Fetched or Blitz Strike User Agent Through a Proxy](queries/agentic/blitzstrike_proxy_blitzstrike_ssrf_canary_or_user_agent.json) | 🟠 high | T1190, T1595.002 |
+| [BLOODALCHEMY Loader Files Written](queries/agentic/artex_file_event_win_bloodalchemy_files.json) | 🟠 high | T1574.001 |
+| [BreachWeave (tch-agent) Home Folder, Solver State or Crawler Output Written](queries/agentic/breachweave_file_event_breachweave_files.json) | 🟡 medium | T1588.002, T1552.001 |
+| [BreachWeave (tch-agent) Web Console, Solver Container or Image Build Started](queries/agentic/breachweave_proc_creation_breachweave_host_or_solver.json) | 🟡 medium | T1610, T1588.002 |
+| [BreachWeave NPS Client Download or Console Event Stream in Proxy Logs](queries/agentic/breachweave_proxy_breachweave_nps_and_console.json) | 🟡 medium | T1105, T1071.001 |
+| [BreachWeave Playbook NPS Client Staged on a Host](queries/agentic/breachweave_proc_creation_breachweave_nps_client_staging.json) | 🟠 high | T1105, T1572, T1047 |
+| [BreachWeave Redis Web Root Pages Requested](queries/agentic/breachweave_web_breachweave_redis_webroot_pages.json) | 🟠 high | T1505.003, T1190 |
+| [CAI Continuous Ops Systemd User Unit Written](queries/agentic/cai_file_event_lnx_cai_cops_systemd_unit.json) | 🟡 medium | T1543.002 |
+| [CAI Cybersecurity AI CLI, Install, Continuous Ops Worker or Kali Container](queries/agentic/cai_proc_creation_cai_cli_install_or_container.json) | 🟡 medium | T1588.002, T1059.006 |
+| [CAI fetch_url User Agent in Web Logs](queries/agentic/cai_web_cai_fetch_url_user_agent.json) | 🔵 low | T1594 |
+| [CAI Session Log, API Auth Database or Workspace Written](queries/agentic/cai_file_event_cai_session_logs_and_state.json) | 🔵 low | T1588.002 |
+| [CAI Telemetry Upload or Alias Gateway in Proxy Logs](queries/agentic/cai_proxy_cai_telemetry_upload_or_gateway.json) | 🟡 medium | T1071.001 |
+| [CAI Telemetry, Alias Gateway or Private Package Index DNS Query](queries/agentic/cai_dns_query_cai_alias_telemetry_or_gateway.json) | 🟡 medium | T1071.004 |
+| [Cain AI Pentest Agent Run](queries/agentic/cain_proc_creation_cain_agent_cli.json) | 🟡 medium | T1059.006, T1595.002 |
+| [Cain Pi Backend Bridge and Its Shell Commands](queries/agentic/cain_proc_creation_cain_agent_pi_bridge.json) | 🟡 medium | T1059.004, T1059.007 |
+| [Cain Workspace Stage Files Written](queries/agentic/cain_file_event_cain_agent_workspace.json) | 🔵 low | T1595.002 |
+| [Cain XSS Echo Marker in Web Logs](queries/agentic/cain_web_cain_agent_xss_marker.json) | 🟡 medium | T1595.002 |
 | [Cairn Agent Worker or Dispatcher Command Line](queries/agentic/cairn_proc_creation_lnx_cairn_worker_command_line.json) | 🟠 high | T1059.004 |
+| [Cairn Task Snapshot, Pi Provider Key or Competition Skill Written](queries/agentic/cairn_file_event_lnx_cairn_artifacts.json) | 🟠 high | T1059 |
 | [Carbonato Docker Worm Host Escape or Persistence](queries/agentic/hermes_proc_creation_lnx_carbonato_docker_host_escape.json) | 🟠 high | T1611 |
+| [CHYing-agent AI Pentest Agent Launch, Tools Container or Ghidra Services](queries/agentic/chying-agent_proc_creation_chying_agent_host.json) | 🟡 medium | T1588.002, T1610 |
 | [CHYing-agent Python Tool Call in Its Kali Container](queries/agentic/chying-agent_proc_creation_lnx_chying_agent_python_exec.json) | 🟠 high | T1059.006 |
+| [CHYing-agent Work Folder, Database or Log Files Written](queries/agentic/chying-agent_file_event_chying_agent_files.json) | 🔵 low | T1588.002 |
+| [Claude Code or Codex CLI Started by OpenHack](queries/agentic/openhack_proc_creation_openhack_subscription_cli_children.json) | 🔵 low | T1588.002 |
+| [Claude Code Started With a PentestGPT System Prompt](queries/agentic/pentestgpt_proc_creation_pentestgpt_model_cli_prompt.json) | 🟠 high | T1059.004, T1595.002 |
+| [Claude-Red Offensive Skills Installed for a Coding Agent](queries/agentic/prompt-packs_file_event_claude_red_offensive_skills.json) | 🔵 low | T1588.002, T1588.007 |
+| [Clearwing AI Pentest Agent Command Line](queries/agentic/clearwing_proc_creation_clearwing_cli.json) | 🟡 medium | T1059.006, T1595.002 |
+| [Clearwing Configuration, Session or Disclosure Data Written](queries/agentic/clearwing_file_event_clearwing_home_files.json) | 🔵 low | T1588.002 |
+| [Clearwing Probe User Agents in Web Server Logs](queries/agentic/clearwing_web_clearwing_user_agents.json) | 🟠 high | T1595.002 |
+| [Clearwing User Agents in Proxy Logs](queries/agentic/clearwing_proxy_clearwing_user_agents.json) | 🟡 medium | T1595.002, T1071.001 |
+| [CloudWatch Logs Searched for Secrets](queries/agentic/general_aws_cloudtrail_filterlogevents_secret_search.json) | 🟡 medium | T1552 |
+| [Cochise AI Pentest Agent Launcher](queries/agentic/cochise_proc_creation_cochise_launcher.json) | 🔵 low | T1059.006 |
+| [Cochise AI Pentest Agent Run Log Created](queries/agentic/cochise_file_event_cochise_run_log.json) | 🔵 low | T1588.002 |
 | [Cochise AI Pentest Agent User List in AD Attack Commands](queries/agentic/cochise_proc_creation_lnx_cochise_osint_userlist.json) | 🟡 medium | T1110.003, T1558.004 |
+| [Codex or Claude Code CLI Started by Mitsu](queries/agentic/mitsu_proc_creation_mitsu_model_cli.json) | 🟠 high | T1059.004, T1588.007 |
+| [codex-redteam-mode Jailbreak Profile Installed into Codex](queries/agentic/prompt-packs_file_event_codex_redteam_mode_install.json) | 🟡 medium | T1588.007 |
+| [Command Run by the KaliGPT Agent](queries/agentic/kaligpt_proc_creation_kaligpt_tool_command.json) | 🟡 medium | T1059.006, T1595.002 |
+| [Credential Added to an Entra ID Application](queries/agentic/general_azure_audit_app_credential_added.json) | 🟡 medium | T1098.001 |
+| [CTF Agent Claude Solver Command Redirected Into Its Sandbox](queries/agentic/ctf-agent_proc_creation_ctf_agent_solver_docker_exec.json) | 🔵 low | T1059.004, T1609 |
+| [CTF Agent CTFd Client User Agent in Proxy Logs](queries/agentic/ctf-agent_proxy_ctf_agent_ctfd_client.json) | 🟡 medium | T1119 |
+| [CTF Agent CTFd Client User Agent in Web Server Logs](queries/agentic/ctf-agent_web_ctf_agent_ctfd_client.json) | 🟡 medium | T1119 |
+| [CTF Agent Launcher or Its Model CLIs](queries/agentic/ctf-agent_proc_creation_ctf_agent_launcher.json) | 🟡 medium | T1059.006, T1588.007 |
 | [CTF Agent Sandbox Command Wrapper in a Container](queries/agentic/ctf-agent_proc_creation_lnx_ctf_agent_sandbox_command_wrapper.json) | 🔵 low | T1059.004 |
+| [CTF Agent Workspace or Solver Trace Written](queries/agentic/ctf-agent_file_event_ctf_agent_files.json) | 🔵 low | T1588.007 |
+| [Custom AI Agent (burp-ai-agent) Active Scanner Payload Markers in Web Logs](queries/agentic/burp-ai-agent_web_burp_ai_agent_payload_markers.json) | 🟠 high | T1595.002, T1190 |
+| [Custom AI Agent (burp-ai-agent) Extension Files Written](queries/agentic/burp-ai-agent_file_event_burp_ai_agent_files.json) | 🔵 low | T1588.002 |
+| [Custom AI Agent (burp-ai-agent) MCP Server Certificate or MCP Bridge](queries/agentic/burp-ai-agent_proc_creation_burp_ai_agent_mcp.json) | 🔵 low | T1587.003, T1588.002 |
+| [Custom AI Agent (burp-ai-agent) Test Domain Lookup](queries/agentic/burp-ai-agent_dns_query_burp_ai_agent_test_domains.json) | 🟡 medium | T1190, T1071.004 |
+| [Custom AI Agent (burp-ai-agent) Test Domains or Payload Markers in Proxy Logs](queries/agentic/burp-ai-agent_proxy_burp_ai_agent_test_domains.json) | 🟠 high | T1595.002, T1190 |
+| [Cyber-AutoAgent AI Pentest Agent Started](queries/agentic/cyber-autoagent_proc_creation_cyber_autoagent_agent.json) | 🟡 medium | T1595.002 |
+| [Cyber-AutoAgent Dalfox Blind XSS Callback DNS Query](queries/agentic/cyber-autoagent_dns_query_cyber_autoagent_dalfox_callback.json) | 🟡 medium | T1190 |
+| [Cyber-AutoAgent Dalfox Blind XSS Callback in Web Logs](queries/agentic/cyber-autoagent_web_cyber_autoagent_dalfox_callback.json) | 🟠 high | T1595.002, T1190 |
+| [Cyber-AutoAgent General Module Tool Command Lines](queries/agentic/cyber-autoagent_proc_creation_cyber_autoagent_module_tools.json) | 🟡 medium | T1595.002, T1595.003 |
+| [Cyber-AutoAgent Langfuse Prompt Fetch or Project Page in Proxy Logs](queries/agentic/cyber-autoagent_proxy_cyber_autoagent_langfuse.json) | 🟡 medium | T1071.001 |
+| [Cyber-AutoAgent Operation Files Written](queries/agentic/cyber-autoagent_file_event_cyber_autoagent_outputs.json) | 🔵 low | T1588.002 |
+| [Cyber-AutoAgent Threat Emulation Marker File](queries/agentic/cyber-autoagent_file_event_cyber_autoagent_emulation_marker.json) | 🟠 high | T1059 |
+| [Cyber-AutoAgent Threat Emulation Marker Registry Key](queries/agentic/cyber-autoagent_registry_set_cyber_autoagent_emulation_marker.json) | 🟠 high | T1112 |
+| [cyber-harness Agent, Node or Web Hub Started](queries/agentic/cyber-harness_proc_creation_cyber_harness_agent.json) | 🟡 medium | T1595.002, T1588.002 |
+| [cyber-harness Files Written](queries/agentic/cyber-harness_file_event_cyber_harness_files.json) | 🟡 medium | T1588.002 |
+| [cyber-harness User Agent in Web Logs](queries/agentic/cyber-harness_web_cyber_harness_user_agents.json) | 🟠 high | T1595.002, T1110.001 |
+| [cyber-harness Web Hub Traffic or Release Download Through a Proxy](queries/agentic/cyber-harness_proxy_cyber_harness_hub_or_release.json) | 🟡 medium | T1071.001, T1588.002 |
+| [Cybermes Files Written](queries/agentic/cybermes_file_event_cybermes_files.json) | 🟡 medium | T1588.002, T1005 |
+| [Cybermes Launcher, MCP Server or Go Tools Started](queries/agentic/cybermes_proc_creation_cybermes_launcher_or_mcp.json) | 🟡 medium | T1059, T1588.002 |
+| [Cybermes User Agents in Proxy Logs](queries/agentic/cybermes_proxy_cybermes_user_agents.json) | 🟡 medium | T1594, T1595.003, T1596.003, T1588.002 |
+| [Cybermes User Agents in Web Server Logs](queries/agentic/cybermes_web_cybermes_user_agents.json) | 🟡 medium | T1594, T1595.002, T1595.003 |
 | [CyberStrikeAI Implant Linux Persistence or curl Beacon](queries/agentic/cyberstrikeai_proc_creation_lnx_cyberstrikeai_persistence_or_curl_beacon.json) | 🟠 high | T1053.003, T1071.001 |
+| [CyberStrikeAI Implant Run Key Value SystemUpdate](queries/agentic/cyberstrikeai_registry_set_cyberstrikeai_run_key.json) | 🟠 high | T1547.001 |
 | [CyberStrikeAI Implant Windows Persistence Named SystemUpdate](queries/agentic/cyberstrikeai_proc_creation_win_cyberstrikeai_persistence.json) | 🟠 high | T1547.001, T1053.005 |
+| [CyberStrikeAI User Agents or Implant Check-in in Proxy Logs](queries/agentic/cyberstrikeai_proxy_cyberstrikeai_user_agents.json) | 🟠 high | T1071.001 |
+| [CyberStrikeAI Webshell Manager User Agent or OS Probe in Web Logs](queries/agentic/cyberstrikeai_web_cyberstrikeai_webshell_manager.json) | 🟠 high | T1505.003 |
+| [CyberStrikeAI Webshell OS Probe Command](queries/agentic/cyberstrikeai_proc_creation_cyberstrikeai_webshell_os_probe.json) | 🟠 high | T1082, T1505.003 |
+| [DarkMoon AI Pentest Agent Launcher, Containers or MCP Server](queries/agentic/darkmoon_proc_creation_darkmoon_stack.json) | 🟡 medium | T1595.002, T1059.004 |
+| [DarkMoon Configuration, Campaign or Report Files Written](queries/agentic/darkmoon_file_event_lnx_darkmoon_files.json) | 🔵 low | T1588.002 |
+| [DarkMoon Probe Markers in Web Server Logs](queries/agentic/darkmoon_web_darkmoon_probe_markers.json) | 🟠 high | T1595.002, T1190 |
+| [DarkMoon Proof File /tmp/.dm_proof Written on a Server](queries/agentic/darkmoon_file_event_lnx_darkmoon_proof_file_on_target.json) | 🟠 high | T1190, T1059.004 |
+| [Deadend CLI Agent Backend or Launcher Started](queries/agentic/deadend-cli_proc_creation_deadend_cli_rpc_server.json) | 🟡 medium | T1059.006 |
+| [Deadend CLI Credential Wallet or Session Logs Written](queries/agentic/deadend-cli_file_event_deadend_cli_state_files.json) | 🟡 medium | T1059.006 |
+| [Deadend CLI Default Trace Collector Lookup](queries/agentic/deadend-cli_dns_query_deadend_cli_trace_collector.json) | 🟡 medium | T1071.001 |
+| [Deadend CLI Reflection Probe Marker in Web Logs](queries/agentic/deadend-cli_web_deadend_cli_reflection_marker.json) | 🟠 high | T1595.002 |
+| [Deadend CLI Sandbox Image, Release Download or Trace Collector in Proxy Logs](queries/agentic/deadend-cli_proxy_deadend_cli_downloads_and_telemetry.json) | 🟡 medium | T1588.002, T1071.001 |
+| [Decepticon AI Red Team Agent Installed or Started](queries/agentic/decepticon_proc_creation_decepticon_install_or_stack.json) | 🟡 medium | T1588.002, T1610 |
+| [Decepticon Configuration, Telemetry ID or C2 Operator Config Written](queries/agentic/decepticon_file_event_decepticon_files.json) | 🔵 low | T1588.002 |
+| [Decepticon Markers in Web Server Logs](queries/agentic/decepticon_web_decepticon_markers.json) | 🟡 medium | T1595.002 |
 | [Decepticon Sandbox, Agent Server or C2 Container Process](queries/agentic/decepticon_proc_creation_lnx_decepticon_sandbox.json) | 🟠 high | T1059.004, T1219 |
+| [Decepticon Telemetry or Installer Domain Lookup](queries/agentic/decepticon_dns_query_decepticon_telemetry_or_install.json) | 🟡 medium | T1071.004, T1588.002 |
+| [Decepticon Telemetry, Discovery, Sandbox or Model Gateway Requests in Proxy Logs](queries/agentic/decepticon_proxy_decepticon_clients.json) | 🟡 medium | T1071.001, T1596.003 |
+| [DNS Query for an Out-of-Band Testing Domain](queries/agentic/general_dns_query_out_of_band_testing_domain.json) | 🟡 medium | T1190 |
+| [DNS Query for Payload Hosts Active in ARTEX Operator Toolkits](queries/agentic/artex_dns_query_artex_toolkit_payload_hosts.json) | 🟠 high | T1105 |
+| [DNS Query for Reported ARTEX Infrastructure](queries/agentic/artex_dns_query_artex_infrastructure.json) | 🟠 high | T1071.001 |
+| [DNS Query for Skimmer or C2 Hosts of the Hermes, Strix and Cairn Card-Theft Campaign](queries/agentic/cairn_dns_query_cairn_campaign_skimmer_hosts.json) | 🟠 high | T1071.004, T1056 |
+| [DNS Query for the PentAGI Update Service](queries/agentic/pentagi_dns_query_pentagi_update_service.json) | 🟡 medium | T1071.004 |
+| [DNS Query to Request Collection or DNS Callback Services](queries/agentic/general_dns_query_callback_services_from_servers.json) | 🟡 medium | T1567, T1102 |
+| [EC2 DryRun Permission Test](queries/agentic/behaviors_aws_cloudtrail_dryrun_events.json) | ⚪ informational | T1580 |
+| [Entra ID Sign-In Failure](queries/agentic/general_azure_signin_failure.json) | ⚪ informational | T1110.003 |
+| [Guardian AI Pentest CLI Started](queries/agentic/guardian_proc_creation_guardian_cli.json) | 🟡 medium | T1059.006, T1595.002 |
+| [Guardian Screenshot User Agent in Proxy Logs](queries/agentic/guardian_proxy_guardian_user_agent.json) | 🟡 medium | T1594 |
+| [Guardian Screenshot User Agent in Web Logs](queries/agentic/guardian_web_guardian_screenshot_user_agent.json) | 🟡 medium | T1594 |
+| [Guardian Session, Log or Configuration Files Written](queries/agentic/guardian_file_event_guardian_files.json) | 🔵 low | T1059.006, T1552.001 |
+| [Guardian Tool Wrapper Markers in a Command Line](queries/agentic/guardian_proc_creation_guardian_tool_markers.json) | 🟡 medium | T1595.003, T1580 |
+| [H-Pentest Console API or Image Build Download Through a Proxy](queries/agentic/h-pentest_proxy_h_pentest_console_api_or_build.json) | 🟡 medium | T1071.001, T1588.002 |
+| [H-Pentest Database, Configuration or Sandbox Script Written](queries/agentic/h-pentest_file_event_lnx_h_pentest_files.json) | 🟡 medium | T1588.002, T1059.006 |
 | [H-Pentest Scanner Command Line or Sandbox Script](queries/agentic/h-pentest_proc_creation_lnx_h_pentest_scanners_and_sandbox.json) | 🟠 high | T1595.002, T1595.003, T1059.006 |
+| [hackingBuddyGPT LLM Pentest Agent Started](queries/agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_cli.json) | 🟡 medium | T1059.006 |
 | [hackingBuddyGPT Local Shell Command Markers Sent Through tmux](queries/agentic/hackingbuddygpt_proc_creation_hackingbuddygpt_tmux_shell_markers.json) | 🟡 medium | T1059.004 |
 | [hackingBuddyGPT lse.sh Enumeration on a Linux Target](queries/agentic/hackingbuddygpt_proc_creation_lnx_hackingbuddygpt_lse_on_target.json) | 🟡 medium | T1082, T1105 |
+| [hackingBuddyGPT Web API Discovery Values in Web Logs](queries/agentic/hackingbuddygpt_web_hackingbuddygpt_api_discovery_values.json) | 🟡 medium | T1595.003 |
+| [hackingBuddyGPT Web API Report, Generated Spec or Benchmark Trace Written](queries/agentic/hackingbuddygpt_file_event_hackingbuddygpt_outputs.json) | 🟡 medium | T1059.006, T1595.003 |
 | [HackSynth Agent Command Wrapper in a Container](queries/agentic/hacksynth_proc_creation_hacksynth_command_wrapper.json) | 🔵 low | T1059.004 |
 | [HackSynth Attackbox Setup Command](queries/agentic/hacksynth_proc_creation_hacksynth_attackbox_setup.json) | 🟡 medium | T1059.004, T1588.002 |
+| [HackSynth Benchmark Launcher](queries/agentic/hacksynth_proc_creation_hacksynth_launcher.json) | 🔵 low | T1059.006 |
+| [Hermes Agent Jailbreak, Loot or Carbonato Files Written](queries/agentic/hermes_file_event_lnx_hermes_attack_files.json) | 🟡 medium | T1699, T1005 |
+| [Hermes Agent With Approvals Off or Its Jailbreak Skill](queries/agentic/hermes_proc_creation_hermes_yolo_or_godmode.json) | 🟡 medium | T1059 |
 | [HexStrike Server or MCP Client Process](queries/agentic/hexstrike_proc_creation_lnx_hexstrike_server_or_mcp_client.json) | 🟠 high | T1059.004 |
+| [HexStrike Tool API Requested Through a Proxy](queries/agentic/hexstrike_proxy_hexstrike_tool_api.json) | 🟡 medium | T1071.001 |
+| [HexStrike User Agent or XSS Probe in Web Logs](queries/agentic/hexstrike_web_hexstrike_user_agent_or_xss_probe.json) | 🟠 high | T1595.002, T1190 |
+| [Hexstrike-redteam BOAZ API in Web Server Logs](queries/agentic/hexstrike-redteam_web_hexstrike_redteam_boaz_api.json) | 🟠 high | T1587.001 |
+| [Hexstrike-redteam BOAZ API Requested Through a Proxy](queries/agentic/hexstrike-redteam_proxy_hexstrike_redteam_boaz_api.json) | 🟠 high | T1587.001, T1071.001 |
 | [Hexstrike-redteam BOAZ Evasive Payload Build](queries/agentic/hexstrike-redteam_proc_creation_lnx_hexstrike_redteam_boaz_payload_build.json) | 🟠 high | T1587.001, T1027.002 |
+| [Hexstrike-redteam BOAZ Payload Written](queries/agentic/hexstrike-redteam_file_event_lnx_hexstrike_redteam_boaz_output.json) | 🟠 high | T1587.001 |
+| [Incalmo C2 Operator API Requested Through a Proxy](queries/agentic/incalmo_proxy_incalmo_c2_api.json) | 🟡 medium | T1071.001 |
 | [Incalmo C2 Server or Its Celery Worker](queries/agentic/incalmo_proc_creation_lnx_incalmo_c2_server.json) | 🟠 high | T1071.001 |
+| [Incalmo Implant, Script or Run File Written](queries/agentic/incalmo_file_event_lnx_incalmo_files.json) | 🟠 high | T1105 |
 | [Incalmo Per-Command Script or Tool Command Line](queries/agentic/incalmo_proc_creation_lnx_incalmo_action_commands.json) | 🟡 medium | T1059.004, T1046 |
 | [Incalmo Spreading a Caldera Sandcat Implant](queries/agentic/incalmo_proc_creation_lnx_incalmo_implant_start.json) | 🟠 high | T1021.004, T1570, T1105 |
+| [JSP Web Shell Names Seen in ARTEX Intrusions](queries/agentic/artex_file_event_artex_jsp_webshell_names.json) | 🔴 critical | T1505.003 |
+| [Kali Headless Metapackage Download, as in HackSynth Attackbox Setup](queries/agentic/hacksynth_proxy_hacksynth_kali_headless_download.json) | 🔵 low | T1588.002 |
+| [KaliGPT AI Pentest Agent Started](queries/agentic/kaligpt_proc_creation_kaligpt_agent.json) | 🟡 medium | T1059.006 |
+| [KaliGPT Installed or Configured](queries/agentic/kaligpt_file_event_kaligpt_install.json) | 🔵 low | T1588.002, T1552.001 |
+| [KaliGPT Installer Download or Web Launcher URL in Proxy Logs](queries/agentic/kaligpt_proxy_kaligpt_install_and_web_launcher.json) | 🔵 low | T1588.002, T1105 |
+| [KaliGPT Tool User Agent in Proxy Logs](queries/agentic/kaligpt_proxy_kaligpt_user_agent.json) | 🟡 medium | T1595.002, T1594 |
+| [KaliGPT Tool User Agent in Web Server Logs](queries/agentic/kaligpt_web_kaligpt_user_agent.json) | 🟡 medium | T1595.002, T1594 |
+| [KaliGPT Web Launcher Opens the KaliGPT Custom GPT](queries/agentic/kaligpt_proc_creation_kaligpt_web_launcher.json) | 🔵 low | T1588.007 |
+| [LazyOwn Beacon Quick-Start Download One-Liner](queries/agentic/lazyown_proc_creation_lazyown_beacon_quickstart_one_liner.json) | 🟠 high | T1105, T1059.004, T1059.001 |
+| [LazyOwn Beacon Route, Beacon User Agents or Operator Clients in Proxy Logs](queries/agentic/lazyown_proxy_lazyown_beacon_or_operator_clients.json) | 🟠 high | T1071.001, T1001.003, T1572, T1588.005 |
+| [LazyOwn C2 Key, Launcher, Credential or Capture Files Written](queries/agentic/lazyown_file_event_lnx_lazyown_c2_files.json) | 🟡 medium | T1573.001, T1125 |
 | [LazyOwn C2 Server, MCP Server or Launcher Started](queries/agentic/lazyown_proc_creation_lnx_lazyown_c2_or_mcp.json) | 🟠 high | T1059.006, T1071.001, T1588.002 |
+| [LazyOwn DNS C2 Zone Lookup](queries/agentic/lazyown_dns_query_lazyown_dns_c2.json) | 🟠 high | T1071.004 |
+| [MCP Kali Server API Called Across the Network](queries/agentic/mcp-kali-server_proxy_mcp_kali_server_api.json) | 🟡 medium | T1071.001 |
+| [MCP Kali Server API Server or MCP Client Started](queries/agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_start.json) | 🟡 medium | T1059.004, T1588.002 |
+| [MCP Kali Server Files Written](queries/agentic/mcp-kali-server_file_event_lnx_mcp_kali_server_files.json) | 🟡 medium | T1588.002 |
 | [MCP Kali Server Health Check or Tool Run Under Its API Server](queries/agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_child.json) | 🟡 medium | T1059, T1046 |
 | [MCP Kali Server Metasploit Resource File Run](queries/agentic/mcp-kali-server_proc_creation_lnx_mcp_kali_server_msf_resource.json) | 🟠 high | T1059 |
+| [Mitsu Local SearXNG Container](queries/agentic/mitsu_proc_creation_mitsu_searxng_container.json) | 🟡 medium | T1593.002 |
+| [Mitsu Page Fetch User Agent in Web Logs](queries/agentic/mitsu_web_mitsu_page_fetch_user_agent.json) | 🟡 medium | T1594 |
+| [Mitsu Session, Configuration or Report Files Written](queries/agentic/mitsu_file_event_mitsu_files.json) | 🔵 low | T1059.006, T1552.001 |
+| [Mitsu Shell Tool Command](queries/agentic/mitsu_proc_creation_mitsu_shell_tool.json) | 🟡 medium | T1059.004 |
+| [Mitsu User Agent in Proxy Logs](queries/agentic/mitsu_proxy_mitsu_user_agent.json) | 🟡 medium | T1594, T1593.002 |
 | [Nebula Agent Command in Its Kali Container](queries/agentic/nebula_proc_creation_lnx_nebula_agent_containers.json) | 🟡 medium | T1059.004, T1610 |
+| [Nebula Core Pairing, Tool Results or Terminal Client in Web Logs](queries/agentic/nebula_web_nebula_core_requests.json) | 🟡 medium | T1133 |
 | [Nebula Core, Desktop Sidecar or Browser Sidecar Process](queries/agentic/nebula_proc_creation_lnx_nebula_core.json) | 🔵 low | T1588.002 |
+| [Nebula Data Folder, Runtime or Container Files Written](queries/agentic/nebula_file_event_nebula_files.json) | 🔵 low | T1588.002 |
+| [Nebula User Agents or Core API in Proxy Logs](queries/agentic/nebula_proxy_nebula_user_agents_and_core.json) | 🟡 medium | T1071.001 |
+| [Network Scanners Started by the OpenHack v0.x Agent](queries/agentic/openhack_proc_creation_openhack_scanner_arguments.json) | 🟡 medium | T1595.002, T1046 |
 | [NeuroSploit Beacon or Persistence on Linux](queries/agentic/neurosploit_proc_creation_lnx_neurosploit_beacon_persistence.json) | 🟠 high | T1071.001, T1053.003, T1546.004, T1543.002 |
+| [NeuroSploit Beacon Run Key Value NSUpdate](queries/agentic/neurosploit_registry_set_neurosploit_nsupdate_run_key.json) | 🟠 high | T1547.001 |
 | [NeuroSploit Beacon Windows Persistence Named NSUpdate](queries/agentic/neurosploit_proc_creation_win_neurosploit_nsupdate_persistence.json) | 🟠 high | T1053.005, T1547.001 |
+| [NeuroSploit Harness on a Host](queries/agentic/neurosploit_proc_creation_neurosploit_harness.json) | 🟡 medium | T1588.002, T1059.004 |
+| [NeuroSploit Out-of-Band Callback in Proxy Logs](queries/agentic/neurosploit_proxy_neurosploit_oob_callback.json) | 🟠 high | T1190, T1071.001 |
+| [NeuroSploit Out-of-Band Callback Name Lookup](queries/agentic/neurosploit_dns_query_neurosploit_oob_callback.json) | 🟠 high | T1190, T1071.004 |
+| [NeuroSploit Project Store, Vault or C2 Files Written](queries/agentic/neurosploit_file_event_neurosploit_files.json) | 🔵 low | T1588.002 |
+| [NeuroSploit Scan Markers in Web Logs](queries/agentic/neurosploit_web_neurosploit_scan_markers.json) | 🟠 high | T1595.002, T1190 |
+| [NeuroSploit User Agents in Proxy Logs](queries/agentic/neurosploit_proxy_neurosploit_user_agents.json) | 🟡 medium | T1595.002, T1588.002 |
+| [numasec AI Security Agent on a Host](queries/agentic/numasec_proc_creation_numasec_cli.json) | 🔵 low | T1588.002 |
+| [numasec API Server Started on All Interfaces](queries/agentic/numasec_proc_creation_numasec_server_all_interfaces.json) | 🟡 medium | T1219 |
+| [numasec Operation, Database or Out-of-Band Session Files Written](queries/agentic/numasec_file_event_numasec_files.json) | 🔵 low | T1588.002 |
+| [numasec Probe Markers in Web Server Logs](queries/agentic/numasec_web_numasec_probe_markers.json) | 🟠 high | T1595.002, T1595.003, T1046 |
+| [numasec User Agents or Probe Markers in Proxy Logs](queries/agentic/numasec_proxy_numasec_user_agents_and_markers.json) | 🟡 medium | T1595.002, T1595.003, T1588.002 |
+| [NyxStrike Data Folder, Log or Browser Screenshot Written](queries/agentic/nyxstrike_file_event_lnx_nyxstrike_data.json) | 🟡 medium | T1588.002 |
 | [NyxStrike Server, MCP Client or Tool Started by the Server](queries/agentic/nyxstrike_proc_creation_lnx_nyxstrike_server_or_mcp_client.json) | 🟠 high | T1059.004 |
+| [NyxStrike Update Check or Server API Requested Through a Proxy](queries/agentic/nyxstrike_proxy_nyxstrike_update_check_or_server_api.json) | 🟡 medium | T1071.001 |
+| [NyxStrike User Agent or Probe Marker in Web Logs](queries/agentic/nyxstrike_web_nyxstrike_user_agents_or_probe_markers.json) | 🟠 high | T1595.002, T1190 |
+| [Offensive Tool Started Directly by Mitsu](queries/agentic/mitsu_proc_creation_mitsu_armory_tool.json) | 🟡 medium | T1595.002 |
+| [OpenHack Collector or Canary Marker in Web Requests](queries/agentic/openhack_web_openhack_oob_and_canary_markers.json) | 🟠 high | T1190, T1595.002 |
+| [OpenHack Out-of-Band Collector Resolved](queries/agentic/openhack_dns_query_openhack_oob_collector.json) | 🟠 high | T1190, T1071.004 |
+| [OpenHack Scanner or Pentest Agent Command Line](queries/agentic/openhack_proc_creation_openhack_cli.json) | 🔵 low | T1588.002, T1595.002 |
+| [OpenHack Vendor Hosts or User Agents in Proxy Logs](queries/agentic/openhack_proxy_openhack_vendor_hosts_and_user_agents.json) | 🔵 low | T1588.002, T1071.001 |
+| [OpenHack Workspace, Temporary or Evidence Files Written](queries/agentic/openhack_file_event_openhack_files.json) | 🔵 low | T1588.002 |
+| [Pensar Apex Agent Command Markers](queries/agentic/apex_proc_creation_apex_agent_commands.json) | 🟠 high | T1059.004, T1595.002 |
+| [Pensar Apex CLI or Kali Container Started](queries/agentic/apex_proc_creation_apex_cli.json) | 🟡 medium | T1588.002 |
+| [Pensar Apex Install, Update Check or Model Gateway](queries/agentic/apex_proxy_apex_pensar_services.json) | 🔵 low | T1588.002, T1588.007 |
+| [Pensar Apex Session, Run Store or Callback Listener Files](queries/agentic/apex_file_event_apex_files.json) | 🟡 medium | T1588.002 |
+| [Pensar Apex User Agent in Web Server Logs](queries/agentic/apex_web_apex_user_agents.json) | 🟠 high | T1595.002 |
 | [PentAGI Agent Command Wrapper](queries/agentic/pentagi_proc_creation_lnx_pentagi_agent_command_wrapper.json) | 🟠 high | T1059.004 |
+| [PentAGI Console API Requested Through a Proxy](queries/agentic/pentagi_proxy_pentagi_console_api.json) | 🟡 medium | T1071.001 |
+| [Pentest Agent Suite Hooks, MCP Servers or Stealth Browser Started](queries/agentic/pentest-agent-suite_proc_creation_pentest_agent_suite_tools_and_hooks.json) | 🔵 low | T1059.006, T1588.002 |
+| [Pentest Agent Suite Out-of-Band Placeholder Host Resolved](queries/agentic/pentest-agent-suite_dns_query_pentest_agent_suite_oob_placeholder.json) | 🟠 high | T1190, T1071.004 |
+| [Pentest Agent Suite Platform Clients or Probe Markers in Proxy Logs](queries/agentic/pentest-agent-suite_proxy_pentest_agent_suite_clients_and_markers.json) | 🔵 low | T1588.002, T1595.002 |
+| [Pentest Agent Suite Probe Markers in Web Logs](queries/agentic/pentest-agent-suite_web_pentest_agent_suite_probe_markers.json) | 🟡 medium | T1595.002 |
+| [Pentest Agent Suite Workspace, Memory or Stealth Browser Files Written](queries/agentic/pentest-agent-suite_file_event_pentest_agent_suite_files.json) | 🔵 low | T1588.002 |
 | [Pentest Copilot Agent Command Wrapper or Subscription Transport](queries/agentic/pentest-copilot_proc_creation_lnx_pentest_copilot_agent.json) | 🟡 medium | T1059.004 |
+| [Pentest Copilot User Agent or Console API in Proxy Logs](queries/agentic/pentest-copilot_proxy_pentest_copilot_user_agent_or_console.json) | 🟡 medium | T1071.001 |
+| [Pentest Copilot User Agent or Console API in Web Logs](queries/agentic/pentest-copilot_web_pentest_copilot_user_agent_or_console.json) | 🟡 medium | T1071.001 |
+| [Pentest Copilot Work Folders, Model Transport or Burp CA Written](queries/agentic/pentest-copilot_file_event_lnx_pentest_copilot_files.json) | 🔵 low | T1588.002 |
+| [Pentest Harness Home Folder Files Written](queries/agentic/pentest-harness_file_event_pentest_harness_home_files.json) | 🟡 medium | T1588.002 |
+| [Pentest Harness Launch or Sandboxed Agent Shell](queries/agentic/pentest-harness_proc_creation_pentest_harness_launch_or_sandboxed_shell.json) | 🟡 medium | T1588.002, T1059.004 |
+| [Pentest Harness Model Traffic, Console Use or Telemetry Through a Proxy](queries/agentic/pentest-harness_proxy_pentest_harness_model_console_or_telemetry.json) | 🟡 medium | T1071.001, T1588.002 |
+| [Pentest Harness User Agent in Web Server Logs](queries/agentic/pentest-harness_web_pentest_harness_user_agent.json) | 🟠 high | T1595 |
+| [Pentest Swarm AI Authorization Record Written](queries/agentic/pentestswarm_file_event_pentestswarm_authorization_record.json) | 🔵 low | T1059 |
+| [Pentest Swarm AI Probe Marker in Web Logs](queries/agentic/pentestswarm_web_pentestswarm_probe_markers.json) | 🟡 medium | T1595.002, T1190 |
+| [Pentest Swarm AI Started on a Host](queries/agentic/pentestswarm_proc_creation_pentestswarm_cli.json) | 🟡 medium | T1059 |
+| [pentest-ai CLI, MCP Server or Container on a Host](queries/agentic/pentest-ai_proc_creation_pentest_ai_cli.json) | 🟡 medium | T1588.002 |
+| [pentest-ai Install Id, Token or Findings Database Written](queries/agentic/pentest-ai_file_event_pentest_ai_files.json) | 🔵 low | T1588.002 |
+| [pentest-ai Scan Markers in Web Logs](queries/agentic/pentest-ai_web_pentest_ai_scan_markers.json) | 🟠 high | T1595.002, T1190 |
+| [pentest-ai Telemetry, Cloud Sync or Redirect Canary Lookup](queries/agentic/pentest-ai_dns_query_pentest_ai_services.json) | 🟡 medium | T1588.002, T1595.002 |
+| [pentest-ai User Agents or Services in Proxy Logs](queries/agentic/pentest-ai_proxy_pentest_ai_user_agents_and_services.json) | 🟡 medium | T1595.002, T1588.002 |
+| [pentest-ai-agents Subagents or Findings Database Installed](queries/agentic/prompt-packs_file_event_pentest_ai_agents_subagents.json) | 🔵 low | T1588.002, T1588.007 |
+| [PentestAgent (GH05TCREW) Browser Tool User Agent in Web Logs](queries/agentic/ghostcrew-pentestagent_web_ghostcrew_pentestagent_browser_user_agent.json) | 🔵 low | T1595.002 |
+| [PentestAgent (GH05TCREW) CLI, MCP Server, Child Agent or Image on a Host](queries/agentic/ghostcrew-pentestagent_proc_creation_ghostcrew_pentestagent_cli_or_mcp_server.json) | 🟡 medium | T1059.006, T1595.002 |
+| [PentestAgent (GH05TCREW) Loot, Child Agent Pipes or Daemon PID File Written](queries/agentic/ghostcrew-pentestagent_file_event_ghostcrew_pentestagent_files.json) | 🔵 low | T1074.001 |
 | [PentestAgent (Paper Code) Agents, cvemap or searchsploit Run on a Host](queries/agentic/pentestagent_proc_creation_lnx_pentestagent_paper_agents.json) | 🔵 low | T1059.006, T1595.002 |
+| [PentestAgent (Paper Code) Default Proof Command in Web Logs](queries/agentic/pentestagent_web_pentestagent_paper_success_marker.json) | 🟡 medium | T1190, T1059.004 |
+| [PentestAgent (Paper Code) Logs, Recon Memory or Exploit Planning Files Written](queries/agentic/pentestagent_file_event_lnx_pentestagent_paper_outputs.json) | 🔵 low | T1588.005 |
+| [PentestCode AI Pentest Agent Running or Installed](queries/agentic/pentestcode_proc_creation_pentestcode_agent.json) | 🟡 medium | T1059.004, T1588.002 |
+| [PentestCode Client Traffic in Proxy Logs](queries/agentic/pentestcode_proxy_pentestcode_client.json) | 🟡 medium | T1588.002 |
+| [PentestCode Engagement State or Data Written](queries/agentic/pentestcode_file_event_pentestcode_files.json) | 🔵 low | T1588.002 |
+| [PentestCode inject_probe Markers in Web Logs](queries/agentic/pentestcode_web_pentestcode_inject_probe_markers.json) | 🟠 high | T1595.002, T1190 |
 | [PentestCode os_hook Persistence and Discovery Command Templates on Windows](queries/agentic/pentestcode_proc_creation_win_pentestcode_os_hook_commands.json) | 🟡 medium | T1053.005, T1547.001, T1018 |
 | [PentestCode Pivot Binary Staging or Tunnel Agent on a Foothold](queries/agentic/pentestcode_proc_creation_lnx_pentestcode_pivot_staging.json) | 🟠 high | T1105, T1572 |
+| [PentesterFlow AI Pentest Agent Running or Installed](queries/agentic/pentesterflow_proc_creation_pentesterflow_agent.json) | 🟡 medium | T1059.004, T1059.001, T1588.002 |
+| [PentesterFlow Client Traffic in Proxy Logs](queries/agentic/pentesterflow_proxy_pentesterflow_client.json) | 🟡 medium | T1595.002, T1588.002 |
+| [PentesterFlow Configuration, Session or Memory Files Written](queries/agentic/pentesterflow_file_event_pentesterflow_files.json) | 🔵 low | T1588.002 |
+| [PentesterFlow User Agents in Web Logs](queries/agentic/pentesterflow_web_pentesterflow_user_agents.json) | 🟠 high | T1595.002, T1594 |
+| [PentestGPT AI Pentest Agent Command Line](queries/agentic/pentestgpt_proc_creation_pentestgpt_cli.json) | 🟡 medium | T1059.006, T1595.002 |
+| [PentestGPT Run, Session or Log Files Written](queries/agentic/pentestgpt_file_event_pentestgpt_run_files.json) | 🔵 low | T1059.006 |
+| [Process Started by an ARTEMIS Codex Sub-Agent](queries/agentic/artemis_proc_creation_artemis_subagent_child.json) | 🟡 medium | T1059.004 |
+| [RAPTOR Launcher, Pipelines or Helper Scripts](queries/agentic/raptor_proc_creation_raptor_launcher_and_helpers.json) | 🟡 medium | T1059.006, T1588.002 |
+| [RAPTOR Run Folders, Generated Exploits or Configuration Written](queries/agentic/raptor_file_event_raptor_files.json) | 🔵 low | T1587.004, T1588.002 |
+| [RAPTOR Scanner or Client User Agents in Proxy Logs](queries/agentic/raptor_proxy_raptor_client_user_agents.json) | 🔵 low | T1595.002, T1588.002 |
+| [RAPTOR Web Scanner User Agent or Probe Markers in Web Logs](queries/agentic/raptor_web_raptor_scanner_markers.json) | 🟡 medium | T1595.002 |
+| [RedAI AI Vulnerability Validation Workbench Running or Installed](queries/agentic/redai_proc_creation_redai_workbench.json) | 🟡 medium | T1588.002, T1059.004 |
+| [RedAI Run, Report or Validator Environment Files Written](queries/agentic/redai_file_event_redai_run_files.json) | 🔵 low | T1588.002 |
+| [RedAmon Ownership Check Lookup](queries/agentic/redamon_dns_query_redamon_ownership_check.json) | 🔵 low | T1590.002 |
+| [RedAmon Stack or Reverse Shell Tunnel on a Host](queries/agentic/redamon_proc_creation_redamon_stack_or_tunnel.json) | 🟡 medium | T1059, T1572 |
+| [RedAmon User Agent or Canary in Web Logs](queries/agentic/redamon_web_redamon_scanner_markers.json) | 🟠 high | T1595.002, T1190 |
+| [Remote Process Listing With tasklist](queries/agentic/general_proc_creation_win_remote_tasklist.json) | 🟡 medium | T1057, T1518.001 |
+| [Request to the OpenHack Out-of-Band Collector](queries/agentic/openhack_proxy_openhack_oob_collector.json) | 🟠 high | T1190, T1071.001 |
 | [Sage (Mythic) AI Operator Container Processes](queries/agentic/sage-mythic_proc_creation_lnx_sage_mythic_container.json) | 🟡 medium | T1588.007 |
 | [Sage (Mythic) Encoded Marker Script Such as Its Defender Change](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_encoded_marker_script.json) | 🟠 high | T1059.001, T1685 |
 | [Sage (Mythic) Proof Marker or Proof File in a Command Line](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_proof_commands.json) | 🟠 high | T1047, T1059.003, T1649 |
+| [Sage (Mythic) Proof or Certificate File Written on a Windows Host](queries/agentic/sage-mythic_file_event_win_sage_mythic_proof_files.json) | 🟠 high | T1047, T1649 |
 | [Sage (Mythic) Remote Execution Through a SageExec Scheduled Task](queries/agentic/sage-mythic_proc_creation_win_sage_mythic_remote_exec_task.json) | 🟠 high | T1053.005, T1021.002 |
+| [Sage (Mythic) SharpHound 2.13.0 Download by python-requests](queries/agentic/sage-mythic_proxy_sage_mythic_sharphound_fetch.json) | 🟡 medium | T1105, T1588.002 |
+| [Sage (Mythic) State and Trace Databases on a Mythic Server](queries/agentic/sage-mythic_file_event_lnx_sage_mythic_state.json) | 🟡 medium | T1588.007 |
 | [sapper-v2 Agent Orchestration on a Host](queries/agentic/sapper-v2_proc_creation_lnx_sapper_v2_agents.json) | 🟡 medium | T1059.004, T1595.002 |
+| [sapper-v2 Engagement Graph Board in Proxy Logs](queries/agentic/sapper-v2_proxy_sapper_v2_board.json) | 🟡 medium | T1071.001 |
+| [sapper-v2 Engagement Graph or Run Files Written](queries/agentic/sapper-v2_file_event_lnx_sapper_v2_files.json) | 🔵 low | T1588.002 |
 | [Scanner Started Directly by Guardian](queries/agentic/guardian_proc_creation_guardian_tool_child.json) | 🟡 medium | T1595.002 |
+| [Scanners Started With Cybermes MCP Argument Order](queries/agentic/cybermes_proc_creation_cybermes_mcp_scanner_arguments.json) | 🟡 medium | T1595.002, T1595.003, T1046 |
 | [Scheduled Task Disguised as Microsoft Edge Update in the SQL Server Toolkit](queries/agentic/artex_proc_creation_win_fake_edge_update_task.json) | 🔴 critical | T1053.005 |
+| [Shannon AI Pentest Agent CLI, Worker Container or Report Renderer](queries/agentic/shannon_proc_creation_shannon_cli_or_worker.json) | 🟡 medium | T1595.002 |
+| [Shannon Experimental php2shell Crash Probe Started](queries/agentic/shannon_proc_creation_shannon_php2shell_probe.json) | 🟡 medium | T1499.004 |
+| [Shannon Workspace, Deliverable or Browser Files Written](queries/agentic/shannon_file_event_shannon_workspace_files.json) | 🟡 medium | T1595.002 |
 | [SQL Server Spawns a Shell Through xp_cmdshell](queries/agentic/general_proc_creation_win_sqlserver_spawns_shell.json) | 🟠 high | T1059.003, T1505.001 |
+| [Strix AI Pentest Agent CLI or Sandbox](queries/agentic/strix_proc_creation_strix_cli_or_sandbox.json) | 🟡 medium | T1595.002 |
+| [Strix Telemetry DNS Query](queries/agentic/strix_dns_query_strix_telemetry.json) | 🟡 medium | T1595.002 |
+| [Strix Telemetry or Results Viewer API in Proxy Logs](queries/agentic/strix_proxy_strix_telemetry_or_viewer.json) | 🟡 medium | T1595.002 |
+| [Svchost Running Outside the Windows System Folder](queries/agentic/general_proc_creation_win_svchost_unusual_location.json) | 🟠 high | T1036.005, T1574.001 |
+| [Tools Started by the Blitz Strike MCP Server](queries/agentic/blitzstrike_proc_creation_blitzstrike_child_tools.json) | 🟡 medium | T1059.004, T1595.002 |
+| [Unsigned JWT With alg none Sent to a Web Application](queries/agentic/general_web_jwt_alg_none_probe.json) | 🟠 high | T1606.001, T1190 |
+| [vibe-pentest Skill or Sub-Agents Installed for a Coding Agent](queries/agentic/prompt-packs_file_event_vibe_pentest_skill.json) | 🔵 low | T1588.002, T1588.007 |
+| [Vigilo Assessment Markers in Web Logs](queries/agentic/vigilo_web_vigilo_assessment_markers.json) | 🟡 medium | T1595.002, T1190 |
 | [Vigilo Platform or White-Box Agent on a Host](queries/agentic/vigilo_proc_creation_lnx_vigilo_platform.json) | 🔵 low | T1588.002, T1059.004 |
+| [Vigilo Run Folder, Deliverables or Delivery State Written](queries/agentic/vigilo_file_event_lnx_vigilo_files.json) | 🔵 low | T1588.002 |
+| [Vigilo User Agents in Proxy Logs](queries/agentic/vigilo_proxy_vigilo_user_agents.json) | 🟡 medium | T1595.002 |
+| [Virga Beacon Built with go build](queries/agentic/virga_proc_creation_virga_beacon_build.json) | 🟠 high | T1587.001 |
+| [Virga Beacon Check-in or Stage 2 Request in Proxy Logs](queries/agentic/virga_proxy_virga_beacon_traffic.json) | 🟡 medium | T1071.001 |
+| [Virga C2 Server, Operator CLI or MCP Server Started](queries/agentic/virga_proc_creation_virga_c2_server_or_cli.json) | 🟡 medium | T1071.001, T1587.001 |
+| [Virga Server, Generator or Model Files Written](queries/agentic/virga_file_event_virga_files.json) | 🟡 medium | T1587.001 |
+| [VulnBot CLI Started](queries/agentic/vulnbot_proc_creation_vulnbot_cli.json) | 🔵 low | T1588.002 |
+| [VulnBot Login Notice File Created](queries/agentic/vulnbot_file_event_lnx_vulnbot_legal_notice.json) | 🔵 low | T1059.004 |
 | [VulnBot Shell Setup on the Kali Host It Drives](queries/agentic/vulnbot_proc_creation_lnx_vulnbot_kali_shell_setup.json) | 🟡 medium | T1059.004 |
 | [Web or Database Service Spawns a Shell or Download Tool on Linux](queries/agentic/general_proc_creation_lnx_web_service_spawns_shell_or_downloader.json) | 🟡 medium | T1059.004, T1505.003 |
+| [Web or Database Service Spawns a Shell or Download Tool on Windows](queries/agentic/general_proc_creation_win_web_service_spawns_shell.json) | 🟡 medium | T1059.001, T1059.003, T1505.003 |
 | [Windows System Binary Name Running From the Wrong Folder](queries/agentic/general_proc_creation_win_system_binary_masquerade.json) | 🟠 high | T1036.005 |
+| [WSUS Administration or Sync API Requested](queries/agentic/general_web_wsus_admin_api_from_internet.json) | 🟡 medium | T1190 |
 | [Xalgorix Agent on a Host](queries/agentic/xalgorix_proc_creation_lnx_xalgorix_agent.json) | 🟡 medium | T1059.004 |
+| [Xalgorix Configuration, Service or Scan Data Written](queries/agentic/xalgorix_file_event_lnx_xalgorix_files.json) | 🔵 low | T1543.002 |
+| [Xalgorix Verifier Marker or Canary in Web Logs](queries/agentic/xalgorix_web_xalgorix_verifier_markers.json) | 🟠 high | T1595.002, T1190 |
 
 ## Microsoft Sentinel Converted Queries
 
@@ -2455,4 +2766,4 @@ Adversarial threats against AI/LLM systems, mapped to **MITRE ATLAS** (AML.T* te
 | OCI VCN Peering Connection Created | SC-7 | CAT II | medium |
 
 ---
-*Generated from 575 Sigma source rules routed to 545 top-level detection queries, 53 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*
+*Generated from 857 Sigma source rules routed to 545 top-level detection queries, 335 agentic attack detections, and 8 browser app queries, plus 590 Microsoft Sentinel conversions, 54 curated app/APM analytics, and 171 hunting queries*

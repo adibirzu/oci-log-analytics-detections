@@ -1,0 +1,35 @@
+{
+  "title": "Pensar Apex Session, Run Store or Callback Listener Files",
+  "description": "Detects files Pensar Apex writes: a session folder under ~/.pensar/sessions/<id>/ (session.json, README.md,\nfindings/, scratchpad/, logs/, pocs/), the run store ~/.pensar/runtime/runs.sqlite, the staged callback listener\ncallback-listeners/listener-<32 hex>.cjs, and a prompt injection payload /tmp/apex_payload_<uuid>.txt\n(src/core/session/index.ts:393-437, src/core/runtime/runStorePath.ts:4-12, callbackListener.ts:693-697,\nexecuteCommand.ts:251-257). PENSAR_DATA_DIR moves the data folder.\n",
+  "query": "(('Log Source' = 'SOC Windows Sysmon Logs' and 'Event ID' = '11') or ('Log Source' = 'SOC Linux Syslog Logs' and 'Event Type' = 'file_event')) and (( (('Target Filename' like '*/.pensar/sessions/*' or 'Target Filename' like '*\\\\.pensar\\\\sessions\\\\*' or 'Target Filename' like '*/.pensar/runtime/runs.sqlite*' or 'Target Filename' like '*\\\\.pensar\\\\runtime\\\\runs.sqlite*')) or ('Target Filename' like '*callback-listeners*' and 'Target Filename' like '*.cjs') or ('Target Filename' like '*/tmp/apex_payload_*') ))",
+  "sigma_id": "c3503bd7-f892-5def-81b5-aea6a55e24fd",
+  "level": "medium",
+  "stig_category": "CAT II",
+  "tags": [
+    "attack.resource-development",
+    "attack.t1588.002"
+  ],
+  "mitre_attack": {
+    "tactics": [
+      "resource-development"
+    ],
+    "techniques": [
+      "T1588.002"
+    ]
+  },
+  "logsource": {
+    "product": "",
+    "service": "",
+    "candidates": [
+      "SOC Windows Sysmon Logs",
+      "SOC Linux Syslog Logs"
+    ]
+  },
+  "agentic": {
+    "framework": "apex",
+    "category": "file_event"
+  },
+  "falsepositives": [
+    "Developers and security teams that use Pensar Apex"
+  ]
+}
